@@ -125,6 +125,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
 .subjCard.g .big{color:var(--violet)}
 .tag.gdc{background:var(--gdc-bg);color:var(--violet)}
 #gNav .navbtn.on{border-color:var(--violet);background:var(--gdc-bg);color:var(--violet)}
+.teach{margin-top:12px;border:2px solid var(--amber);background:var(--amber-bg);border-radius:14px;padding:14px 14px 12px;font-size:16.5px;line-height:1.55}
+.teach h4{margin:0 0 8px;font-size:18.5px;font-weight:900}
+.teach p{margin:6px 0}
+.memline{margin-top:8px;background:var(--card);border:1.5px dashed var(--amber);border-radius:10px;padding:8px 10px;font-weight:700;font-size:15.5px}
+.praise{font-weight:800;color:var(--ok);margin-top:8px;font-size:16.5px}
+.teach .opt{background:var(--card)}
+.dsbtn.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.statusFix{margin-top:8px;font-size:15.5px;font-weight:800}
 @media (max-width:560px){.subjGrid{grid-template-columns:1fr}}
 @media (max-width:380px){.stats{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:24px}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -1088,6 +1096,560 @@ $("gBtnClearErr").addEventListener("click",function(){ gErrMap={}; gRenderErrs()
   });
 })();
 gRenderErrs(); gUpdateProgress();
+</script>
+<script>
+/* ============ CÔ GIÁO DẠY LẠI KHI SAI — mẹo nhớ + trả lời lại (cả 2 môn) ============ */
+var PRAISES=["🎉 Đúng rồi, giỏi lắm con!","🌟 Chính xác! Con nhớ bài rất tốt.","👏 Tuyệt vời! Cứ thế phát huy nhé con.","🎯 Chuẩn không cần chỉnh!","💪 Đúng rồi! Con làm được mà.","😊 Cô khen con — nhớ lâu lắm đấy!"];
+function praise(){ return PRAISES[Math.floor(Math.random()*PRAISES.length)]; }
+function memlineHTML(m){ return '<div class="memline">🧠 Mẹo nhớ nhanh: <b>'+m+'</b></div>'; }
+
+var MEM_MCQ=[
+"Vỏ – Man-ti – Nhân như quả trứng: vỏ, lòng trắng, lòng đỏ — càng vào trong càng nóng.",
+"Mac-ma như dòng sông nóng dưới lòng đất, trôi đến đâu là “kéo” mảng kiến tạo theo đến đó.",
+"7 giờ sáng ăn sáng đi học — Việt Nam ở khu vực giờ số 7.",
+"Một vòng tự quay = một ngày đêm = 24 giờ.",
+"Nội là TRONG: nội sinh sinh ra từ trong lòng Trái Đất.",
+"Núi là cuộc kéo co: nội sinh nâng lên, ngoại sinh bào mòn — hai bên cùng lúc.",
+"Hai khu vực giờ kề nhau như hai nhà hàng xóm, chỉ chênh nhau đúng 1 giờ.",
+"24 giờ trong một ngày — 24 khu vực giờ trên Trái Đất.",
+"Man-ti là lớp GIỮA dày nhất, như lòng trắng trứng ôm lấy lòng đỏ.",
+"Nhân ở sâu nhất nên nóng nhất: 5000°C — nhớ số 5 tròn trịa.",
+"Giếng “báo tin” trước: nước đổi lạ, nổi bong bóng là đất sắp rung.",
+"Núi trẻ còn “lớn” thêm vì lực nâng thắng lực bào mòn.",
+"Vỏ Trái Đất là đá rắn — đặt chân lên là biết ngay.",
+"Than đá ĐỐT được, sinh lửa → thuộc nhóm nhiên liệu.",
+"Sắt màu xám đen → kim loại ĐEN; đồng, chì → kim loại màu.",
+"Ngoại là NGOÀI: ngoại sinh xảy ra trên bề mặt Trái Đất.",
+"7 mảng kiến tạo lớn — nhớ như 7 ngày trong một tuần.",
+"Động đất = đất rung ĐỘT NGỘT và MẠNH — hai từ khoá phải có.",
+"Đồ kim loại sắc hơn đá → làm nhanh hơn, nhiều hơn → năng suất lao động tăng.",
+"Bắc – Trung – Nam: cả ba miền đều đã biết tới đồ đồng.",
+"Đồng Nai ở miền Nam — văn hoá Đồng Nai thuộc khu vực Nam Bộ.",
+"Có của DƯ thì sinh giàu – nghèo → xã hội nguyên thuỷ tan rã.",
+"Đồng ĐỎ là kim loại đầu tiên — đỏ như buổi bình minh của kim loại.",
+"Ai Cập là “tặng phẩm của sông Nin” — nhắc Ai Cập là nhớ sông Nin.",
+"Lưỡng = HAI: Lưỡng Hà nằm giữa hai sông Ti-gơ-rơ và Ơ-phơ-rát.",
+"Mê-nét — chữ M như “mở đầu”: người mở đầu nhà nước Ai Cập.",
+"60 phút = 1 giờ, 60 giây = 1 phút là di sản của Lưỡng Hà đấy!",
+"Một mình vua nắm hết mọi quyền = quân chủ chuyên chế.",
+"Vườn TREO Ba-bi-lon thuộc Lưỡng Hà; kim tự THÁP thuộc Ai Cập — đừng nhầm!",
+"Sông cho nước và phù sa → ruộng tốt → nông nghiệp phát triển.",
+"Bên sông lớn thì phải trị thuỷ, làm thuỷ lợi mới trồng trọt được.",
+"La Mã sát biển Địa Trung Hải → thuận lợi buôn bán qua đường biển.",
+"La Mã = I-ta-li-a (hình chiếc ủng); Hy Lạp = Ban-căng.",
+"Hy Lạp ở Ban-căng, La Mã ở I-ta-li-a — đừng đổi chỗ hai bạn này!",
+"Hy Lạp đất ít và xấu — “đồng bằng màu mỡ, rộng lớn” chính là câu bẫy.",
+"Cả Hy Lạp và La Mã đều “mê biển”: bờ biển dài, nhiều vũng, vịnh."
+];
+var MEM_GMCQ=[
+"Lá lành che lá rách — người khoẻ giúp người khó là yêu thương con người.",
+"Thờ ơ, bỏ mặc người gặp nạn là trái ngược hẳn với yêu thương.",
+"Thương thật là giúp ÂM THẦM, không cần ai khen, không cần trả ơn.",
+"Hiến máu cứu người — cho đi giọt máu là cho đi sự sống.",
+"Mẹ ốm thì đun nước, nấu cháo — yêu thương bắt đầu từ việc nhỏ ở nhà.",
+"Giúp bạn HIỂU bài mới là thương bạn; cho chép bài là hại bạn.",
+"Kiên trì là làm ĐẾN CÙNG dù gặp khó khăn.",
+"Siêng năng là làm ĐỀU, tự giác, đều đặn mỗi ngày.",
+"Chưa ai nhắc đã tự giác ôn bài — đó là siêng năng.",
+"Nắng mưa vẫn tập luyện mỗi ngày — bền bỉ đến cùng là kiên trì.",
+"Việc được giao mà TRỐN tránh là lười — trái ngược siêng năng, kiên trì.",
+"Sóng càng to càng giữ chặt tay chèo — khó mà không bỏ là kiên trì.",
+"Chưa làm bài thì dám nhận lỗi thật — tôn trọng sự thật bắt đầu từ dám nhận sai.",
+"Thấy tin lạ: dừng lại, kiểm tra nguồn, đúng sự thật mới chia sẻ.",
+"Nói đúng sự thật là “giải oan” cho người bị hiểu lầm.",
+"Nói có sách, mách có chứng — nói phải có căn cứ mới là trung thực.",
+"Phản ánh đúng THỰC TẾ khách quan, không thêm bớt chi tiết.",
+"Sai thì NHẬN, nhận rồi SỬA — đó là tôn trọng sự thật.",
+"Tự lực cánh sinh — dựa vào đôi cánh của chính mình.",
+"Chăn mình gấp, phòng mình dọn — tự lập bắt đầu từ việc của mình.",
+"Tự lập = tự tin, bản lĩnh, dám đương đầu với thử thách.",
+"Việc của mình thì chủ động làm, không đùn đẩy cho ai.",
+"Tự lập là TỰ LÀM LẤY các công việc của mình.",
+"Nghĩ “bố mẹ lo hết là đương nhiên” là ỷ lại, thiếu tự lập.",
+"Tự tin là tin vào khả năng tự lực của CHÍNH MÌNH.",
+"Tự lập không có nghĩa là không bao giờ nhận giúp đỡ — chỉ là không ỷ lại.",
+"Không trông chờ, không dựa dẫm, không ỷ lại, không phụ thuộc — bốn chữ “không” của người tự lập.",
+"Tự nhận thức là biết NHÌN NHẬN, đánh giá đúng về bản thân mình.",
+"Nhận thức bản thân là nhìn vào CHÍNH MÌNH: sở thích, thói quen, khả năng, hiểu biết…",
+"Biết mình vững kiến thức nhưng lúng túng khi xử lí tình huống = đánh giá về HIỂU BIẾT.",
+"Thức khuya nên sáng mệt mỏi — nhận ra thói quen chưa tốt là bước đầu sửa mình.",
+"Biết mình nói nhanh, hay vấp từ = nhận ra điểm yếu của bản thân.",
+"Vui tính, cẩn thận, hay quên, thích vẽ — toàn là đặc điểm của BẢN THÂN mình.",
+"Tóc xoăn = đặc điểm; hiền lành = tính cách; đọc sách mỗi tối = thói quen — đủ ba phương diện.",
+"Tự nhận thức = nhìn nhận, đánh giá ĐÚNG về bản thân mình.",
+"Hát chưa hay là điểm yếu, vẽ có năng khiếu là điểm mạnh — biết cả hai là tự nhận thức."
+];
+var MEM_DS=[
+"Dấu hiệu lạ ở giếng và động vật là “chuông báo” động đất — nói chúng vô ích là sai.",
+"Núi lửa hai mặt: hại trước mắt, nhưng dung nham phong hoá thành đất đỏ rất tốt cho trồng trọt.",
+"Cứ lên 100 m giảm 0,6°C: cao 1500 m giảm 9°C, 30 − 9 = 21°C chứ không phải 23°C.",
+"Lưỡng Hà viết trên ĐẤT SÉT, Ai Cập viết trên giấy PA-PI-RÚT — đừng nhầm hai bạn này!",
+"Kim tự tháp còn sừng sững đến nay — di sản Ai Cập chưa hề bị huỷ hoại hết.",
+"Đáy hình VUÔNG cạnh 230 m; xếp được đá 30 tấn chứng tỏ kĩ thuật rất CAO.",
+"Thấy chữ “tất cả” hay “không bao giờ” trong câu Đúng – Sai là phải nghi ngờ ngay.",
+"Chữ viết không “chỉ” để ghi chép — còn phục vụ tôn giáo, văn học, luật pháp.",
+"Đọc kĩ tư liệu: tư liệu nói “đã biết” mà ý hỏi ghi “chưa biết” thì ý đó SAI."
+];
+var MEM_GDS=[
+"Nói dối hộ bạn không phải giúp bạn — đó là che giấu sự thật.",
+"Tin chưa kiểm chứng thì không chia sẻ vội; lỡ đăng sai phải xoá và đính chính.",
+"Thấy sao kể vậy; chỗ nào chưa rõ thì nói “chưa rõ”, đừng đoán mò thêm.",
+"Im lặng trước bắt nạt là làm ngơ trước cái sai — phải báo cho người lớn.",
+"Giúp bạn đúng cách là HƯỚNG DẪN cho bạn tự làm, không phải làm thay.",
+"Chép bài của bạn là ỷ lại — nhanh một lúc mà hỏng lâu dài.",
+"Làm thay cho bạn khiến bạn càng ỷ lại; góp ý mới là giúp bạn thật.",
+"Đồ của mình thì mình tự xếp, tự giữ — tự lập mọi lúc, mọi nơi."
+];
+var MEM_SHORT=[
+"Dày hơn bao nhiêu = lấy số lớn TRỪ số bé: 35 − 7 = 28.",
+"Gấp mấy lần = lấy số lớn CHIA số bé: 70 ÷ 35 = 2.",
+"Phần trăm của một số: 1% của 1000 = 1000 × 1 ÷ 100 = 10.",
+"Tổng 120 trừ đi phần vỏ 35 là ra phần còn lại: 85.",
+"Gấp bao nhiêu lần thì CHIA: 78 ÷ 21 ≈ 3,7.",
+"Hơn bao nhiêu thì TRỪ: 78 − 21 = 57.",
+"3000 m giảm 18°C; 18 − 18 = 0°C — vừa tròn đẹp!",
+"4000 m giảm 24°C; 30 − 24 = 6°C."
+];
+var MEM_FLASH=[
+"Quả trứng: vỏ ở ngoài, lòng trắng ở giữa (man-ti), lòng đỏ trong cùng (nhân).",
+"24 khu vực giờ, Việt Nam giờ 7 — “7 giờ ăn sáng đi học”.",
+"78 – 21 – 1: Ni-tơ “anh cả” 78%, Ôxy 21%, còn lại chỉ 1%.",
+"Lên 100 m, nhiệt độ xuống 0,6°C — càng leo cao càng lạnh.",
+"7 mảng như 7 ngày trong tuần; mac-ma là “băng chuyền” đẩy các mảng đi.",
+"Nội = trong = nâng lên; Ngoại = ngoài = san bằng.",
+"Ghép theo cặp: Nin – Ai Cập · hai sông – Lưỡng Hà · Ấn/Hằng – Ấn Độ · Hoàng Hà/Trường Giang – Trung Quốc.",
+"60 phút = 1 giờ là di sản cơ số 60 của Lưỡng Hà đấy!",
+"Giáp cốt = chữ khắc trên mai rùa (giáp) và xương thú (cốt).",
+"Vườn treo Ba-bi-lon — khu vườn “treo” lơ lửng của Lưỡng Hà.",
+"Kê-ốp: đáy vuông 230 m, đá nặng tới 30 tấn — nhớ cặp số 230 và 30.",
+"Mê-nét — chữ M như “mở đầu” nhà nước Ai Cập.",
+"Đồng đỏ đầu tiên — đỏ như buổi bình minh của kim loại.",
+"Núi trên 500 m, đỉnh nhọn, sườn dốc; đồi không quá 200 m, đỉnh tròn, sườn thoải.",
+"Giếng đổi lạ, thú hoảng loạn — thiên nhiên “báo tin” trước khi đất rung.",
+"Đối lưu là tầng thời tiết: mây, mưa, gió, bão, sét đều sinh ra ở đây.",
+"Khí áp là “sức đè” của không khí; càng lên cao không khí càng loãng nên khí áp càng giảm.",
+"Gió chạy từ nơi áp CAO về nơi áp THẤP, như nước chảy về chỗ trũng.",
+"Bắc phải, Nam trái: nửa cầu Bắc lệch về bên phải, nửa cầu Nam lệch về bên trái.",
+"Than đá = nhiên liệu (đốt được); sắt = kim loại đen; đồng, chì = kim loại màu; đá vôi, thạch anh = phi kim loại."
+];
+var MEM_GFLASH=[
+"Siêng năng là làm ĐỀU.",
+"Kiên trì là làm ĐẾN CÙNG.",
+"Sự thật là những gì CÓ THẬT, đúng như nó diễn ra.",
+"Tự lập: việc của mình, tay mình làm.",
+"Tự nhận thức là “soi gương” nhìn lại chính mình một cách trung thực.",
+"Lá lành đùm lá rách — người khoẻ giúp người yếu là yêu thương.",
+"Sóng to mà không buông tay chèo — đó là kiên trì.",
+"Nói có sách, mách có chứng — nói phải có bằng chứng.",
+"Tự lực cánh sinh — tự bay bằng đôi cánh của mình.",
+"Sai thì nhận, nhận rồi sửa.",
+"Phản ánh đúng THỰC TẾ khách quan, không thêm bớt.",
+"Tự nhận thức là biết NHÌN NHẬN đúng về bản thân mình.",
+"“Bố mẹ lo hết là đương nhiên” — câu nói của người ỷ lại.",
+"Thờ ơ, bỏ mặc người gặp khó khăn là không có yêu thương.",
+"Cho chép bài là hại bạn; giảng cho bạn hiểu mới là thương bạn.",
+"Đếm đủ 8: sở thích – thói quen – khả năng – hiểu biết – tính cách – đặc điểm – điểm mạnh – điểm yếu."
+];
+var MEM_ESSAY=[
+"Không có sông Nin thì không có Ai Cập — dòng sông là “quà tặng” sự sống.",
+"Xu-me đến trước, lập nhà nước ở hạ lưu hai sông; người đứng đầu gọi là En-xi.",
+"Vẽ trục từ trái sang phải: nguyên thuỷ → Hạ → Thương → Chu → Tần (221 TCN).",
+"Chứng minh theo nhóm thành tựu: chữ viết – văn học – tư tưởng – sử học – lịch – y học – đúc đồng – kiến trúc.",
+"Núi trên 500 m, đỉnh nhọn; đồi dưới 200 m, đỉnh tròn. Số đo địa phương: Cô Tiên ~400 m, Chín Khúc 500 m, Hoàng Ngưu Sơn 792 m, Hòn Xanh 900 m.",
+"Nội sinh nâng lên, ngoại sinh bào mòn — hai quá trình cùng lúc nên núi mãi biến đổi.",
+"Động đất trong lớp: chui dưới bàn – che đầu, cổ – không chạy ra ngoài khi đang rung."
+];
+var MEM_GESSAY=[
+"Tôn trọng sự thật: nói đúng thực tế, biết nhận lỗi và sửa lỗi, không che giấu sự thật.",
+"Tự lập: tự làm lấy việc của mình, không trông chờ, dựa dẫm vào người khác.",
+"Tự nhận thức: nhìn nhận đúng điểm mạnh, điểm yếu của chính mình.",
+"Bác Hồ tranh thủ từng giờ, mang theo từ điển nhỏ — tự học đến cùng.",
+"Báo cáo đúng thực tế dù có thể bị trừ điểm — nói dối là che giấu sự thật."
+];
+function memForErr(k){
+  var m;
+  if((m=k.match(/^gmcq(\d+)$/))) return MEM_GMCQ[+m[1]]||"";
+  if((m=k.match(/^gds(\d+)_/))) return MEM_GDS[+m[1]]||"";
+  if((m=k.match(/^mcq(\d+)$/))) return MEM_MCQ[+m[1]]||"";
+  if((m=k.match(/^ds(\d+)_/))) return MEM_DS[+m[1]]||"";
+  if((m=k.match(/^sh(\d+)$/))) return MEM_SHORT[+m[1]]||"";
+  return "";
+}
+
+/* ---- Sổ lỗi sai: giữ mục đã sửa với trạng thái, không xoá (khoá lưu giữ nguyên) ---- */
+var _updOrig=updateProgress;
+updateProgress=function(){
+  _updOrig();
+  var un=Object.keys(errMap).filter(function(k){return !errMap[k].fixed}).length;
+  var el=$("stErr"); if(el) el.textContent=un;
+};
+var _gUpdOrig=gUpdateProgress;
+gUpdateProgress=function(){
+  _gUpdOrig();
+  var un=Object.keys(gErrMap).filter(function(k){return !gErrMap[k].fixed}).length;
+  var el=$("gStErr"); if(el) el.textContent=un;
+};
+addErr=function(key,label,correct){ errMap[key]={label:label,correct:correct,fixed:false}; renderErrs(); updateProgress(); };
+removeErr=function(key){ if(errMap[key]) errMap[key].fixed=true; renderErrs(); updateProgress(); };
+gAddErr=function(key,label,correct){ gErrMap[key]={label:label,correct:correct,fixed:false}; gRenderErrs(); gUpdateProgress(); };
+gRemoveErr=function(key){ if(gErrMap[key]) gErrMap[key].fixed=true; gRenderErrs(); gUpdateProgress(); };
+function markFixedLs(key){ if(errMap[key]) errMap[key].fixed=true; saveProgress(); renderErrs(); updateProgress(); }
+function markFixedG(key){ if(gErrMap[key]) gErrMap[key].fixed=true; gSave(); gRenderErrs(); gUpdateProgress(); }
+
+/* ---- Mẹo nhớ hiện sẵn trong phần giải thích Đúng–Sai / Tính toán / Tự luận ---- */
+DS.forEach(function(G,gi){ var ex=$("dsex-"+gi); if(ex&&MEM_DS[gi]) ex.insertAdjacentHTML("beforeend",memlineHTML(MEM_DS[gi])); });
+GDS.forEach(function(G,gi){ var ex=$("gdsex-"+gi); if(ex&&MEM_GDS[gi]) ex.insertAdjacentHTML("beforeend",memlineHTML(MEM_GDS[gi])); });
+SHORT.forEach(function(S,si){ var ex=$("sh-e-"+si); if(ex&&MEM_SHORT[si]) ex.insertAdjacentHTML("beforeend",memlineHTML(MEM_SHORT[si])); });
+document.querySelectorAll("#essayList details.essay").forEach(function(d,i){ if(MEM_ESSAY[i]){ var div=document.createElement("div"); div.innerHTML=memlineHTML(MEM_ESSAY[i]); var b=d.querySelector("button"); if(b) d.insertBefore(div.firstChild,b); } });
+document.querySelectorAll("#gEssayList details.essay").forEach(function(d,i){ if(MEM_GESSAY[i]){ var div=document.createElement("div"); div.innerHTML=memlineHTML(MEM_GESSAY[i]); var b=d.querySelector("button"); if(b) d.insertBefore(div.firstChild,b); } });
+
+/* ---- Mẹo nhớ trong giải thích trắc nghiệm mỗi lần vẽ lại danh sách ---- */
+var _rmOrig=renderMcq;
+renderMcq=function(){
+  _rmOrig();
+  document.querySelectorAll("#mcqList .card").forEach(function(card){
+    var opt=card.querySelector(".opt[data-q]"); if(!opt)return;
+    var qi=+opt.getAttribute("data-q"); var ex=card.querySelector(".explain");
+    if(ex&&ex.classList.contains("show")&&!ex.querySelector(".memline")) ex.insertAdjacentHTML("beforeend",memlineHTML(MEM_MCQ[qi]));
+  });
+};
+var _grmOrig=gRenderMcq;
+gRenderMcq=function(){
+  _grmOrig();
+  document.querySelectorAll("#gMcqList .card").forEach(function(card){
+    var opt=card.querySelector(".opt[data-gq]"); if(!opt)return;
+    var qi=+opt.getAttribute("data-gq"); var ex=card.querySelector(".explain");
+    if(ex&&ex.classList.contains("show")&&!ex.querySelector(".memline")) ex.insertAdjacentHTML("beforeend",memlineHTML(MEM_GMCQ[qi]));
+  });
+};
+renderMcq(); gRenderMcq();
+
+/* ---- Khối trả lời lại dùng chung ---- */
+function buildMcqRetry(area,subj,qi,onSuccess){
+  var Q=subj==="ls"?MCQ[qi]:GMCQ[qi];
+  var order=shuffle(Q.o.map(function(_,i){return i}));
+  area.innerHTML='<p style="font-weight:800;margin:4px 0 8px">Nghe cô giảng xong rồi, con chọn lại đáp án đúng nhé:</p><div class="opts"></div><div class="praise" style="display:none"></div>';
+  var opts=area.querySelector(".opts"), pr=area.querySelector(".praise");
+  order.forEach(function(oi){
+    var b=document.createElement("button"); b.className="opt"; b.type="button";
+    b.textContent=String.fromCharCode(65+oi)+". "+Q.o[oi];
+    b.addEventListener("click",function(){
+      if(oi===Q.c){
+        opts.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+        b.classList.add("right"); pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+        if(onSuccess)onSuccess();
+      }else{
+        b.classList.add("wrong"); b.disabled=true;
+        pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Nhớ lại mẹo nhớ của cô rồi chọn lại nhé!";
+      }
+    });
+    opts.appendChild(b);
+  });
+}
+function buildDsItemRetry(area,subj,gi,ii,onSuccess){
+  var G=subj==="ls"?DS[gi]:GDS[gi]; var it=G.items[ii]; var ans=it[1];
+  area.innerHTML='<p style="font-weight:700;margin:6px 0 6px">Ý '+String.fromCharCode(97+ii)+'): '+it[0]+'</p><div class="dsbtns"><button class="dsbtn" type="button" data-v="1">Đúng</button><button class="dsbtn" type="button" data-v="0">Sai</button></div><div class="praise" style="display:none"></div>';
+  var pr=area.querySelector(".praise");
+  area.querySelectorAll(".dsbtn").forEach(function(b){
+    b.addEventListener("click",function(){
+      var v=+b.getAttribute("data-v");
+      if(v===ans){
+        area.querySelectorAll(".dsbtn").forEach(function(x){x.disabled=true});
+        b.classList.add(ans===1?"selT":"selF");
+        pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+        if(subj==="ls"){ dsPick[gi+"_"+ii]=ans; var r=$("dsr-"+gi+"-"+ii); if(r){r.textContent="✓ Đúng rồi!"; r.className="res ok";} saveProgress(); }
+        else{ gDsPick[gi+"_"+ii]=ans; var r2=$("gdsr-"+gi+"-"+ii); if(r2){r2.textContent="✓ Đúng rồi!"; r2.className="res ok";} gSave(); }
+        if(onSuccess)onSuccess();
+      }else{
+        b.classList.add("wrong"); b.disabled=true;
+        pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Nghe lại lời cô giảng rồi chọn lại nhé!";
+      }
+    });
+  });
+}
+function buildShortRetry(area,si,onSuccess){
+  area.innerHTML='<div class="numrow"><input type="text" inputmode="decimal" placeholder="Nhập số…" aria-label="Trả lời lại câu tính toán"><button class="btn" type="button">Kiểm tra</button></div><div class="praise" style="display:none"></div>';
+  var inp=area.querySelector("input"), btn=area.querySelector("button"), pr=area.querySelector(".praise");
+  btn.addEventListener("click",function(){
+    var raw=inp.value.trim().replace(",",".").replace("%","").replace("°C","").trim();
+    var val=parseFloat(raw), S=SHORT[si];
+    if(!isNaN(val)&&Math.abs(val-S.a)<=Math.max(S.tol,0.001)){
+      pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+      shortDone[si]=true;
+      var r=$("sh-r-"+si); if(r){ r.textContent="🎉 Chính xác! Đáp án: "+String(S.a).replace(".",","); r.className="res ok"; }
+      var ex=$("sh-e-"+si); if(ex)ex.classList.add("show");
+      updateProgress();
+      if(onSuccess)onSuccess();
+    }else{
+      pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Xem lại phép tính cô ghi ở trên rồi nhập lại nhé!";
+    }
+  });
+}
+function teachBoxMCQ(subj,qi){
+  var Q=subj==="ls"?MCQ[qi]:GMCQ[qi];
+  var mem=subj==="ls"?MEM_MCQ[qi]:MEM_GMCQ[qi];
+  var pick=subj==="ls"?mcqAns["pick_"+qi]:gMcqAns["pick_"+qi];
+  var chosen=(pick!==undefined&&Q.o[pick])?Q.o[pick]:null;
+  var box=document.createElement("div"); box.className="teach";
+  box.innerHTML='<h4>👩‍🏫 Cô dạy lại nhé</h4>'
+    +'<p><b>Con sai ở chỗ này:</b> '+(chosen?('Con đã chọn “'+chosen+'”. Đáp án này nghe quen quen nên rất dễ nhầm, nhưng chưa đúng với ý của câu hỏi này đâu con.'):'Con chưa chọn được đáp án đúng cho câu này.')+'</p>'
+    +'<p><b>Đáp án đúng là: '+Q.o[Q.c]+'.</b> '+Q.e+'</p>'
+    +memlineHTML(mem)
+    +'<div class="retryArea"></div>'
+    +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con trả lời lại</button></div>';
+  var btn=box.querySelector("button");
+  btn.addEventListener("click",function(){
+    btn.parentElement.style.display="none";
+    buildMcqRetry(box.querySelector(".retryArea"),subj,qi,function(){ onMcqRetrySuccess(subj,qi); });
+  });
+  return box;
+}
+function onMcqRetrySuccess(subj,qi){
+  if(subj==="ls"){
+    mcqAns[qi]=true; mcqAns["pick_"+qi]=MCQ[qi].c; markFixedLs("mcq"+qi); renderMcq(); updateProgress();
+    setTimeout(function(){
+      var nb=document.querySelector('#mcqList .opt[data-q="'+qi+'"]'); if(!nb)return;
+      var card=nb.closest(".card"); var d=document.createElement("div"); d.className="teach";
+      d.innerHTML='<p class="praise" style="margin:0">✅ '+praise()+' Câu này con đã sửa đúng rồi!</p>'+memlineHTML(MEM_MCQ[qi]);
+      card.appendChild(d);
+    },0);
+  }else{
+    gMcqAns[qi]=true; gMcqAns["pick_"+qi]=GMCQ[qi].c; markFixedG("gmcq"+qi); gRenderMcq(); gUpdateProgress();
+    setTimeout(function(){
+      var nb=document.querySelector('#gMcqList .opt[data-gq="'+qi+'"]'); if(!nb)return;
+      var card=nb.closest(".card"); var d=document.createElement("div"); d.className="teach";
+      d.innerHTML='<p class="praise" style="margin:0">✅ '+praise()+' Câu này con đã sửa đúng rồi!</p>'+memlineHTML(MEM_GMCQ[qi]);
+      card.appendChild(d);
+    },0);
+  }
+}
+
+/* ---- Trắc nghiệm luyện tập: sai → cô dạy lại; đúng lần đầu → khen + mẹo ---- */
+$("mcqList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||!b.hasAttribute("data-q"))return;
+  var qi=+b.getAttribute("data-q"), oi=+b.getAttribute("data-o");
+  setTimeout(function(){
+    var nb=document.querySelector('#mcqList .opt[data-q="'+qi+'"]'); if(!nb)return;
+    var card=nb.closest(".card"); var ex=card.querySelector(".explain");
+    if(oi===MCQ[qi].c){
+      if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
+    }else{
+      if(!card.querySelector(".teach")) card.appendChild(teachBoxMCQ("ls",qi));
+    }
+  },0);
+});
+$("gMcqList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||!b.hasAttribute("data-gq"))return;
+  var qi=+b.getAttribute("data-gq"), oi=+b.getAttribute("data-go");
+  setTimeout(function(){
+    var nb=document.querySelector('#gMcqList .opt[data-gq="'+qi+'"]'); if(!nb)return;
+    var card=nb.closest(".card"); var ex=card.querySelector(".explain");
+    if(oi===GMCQ[qi].c){
+      if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
+    }else{
+      if(!card.querySelector(".teach")) card.appendChild(teachBoxMCQ("g",qi));
+    }
+  },0);
+});
+
+/* ---- Đúng – Sai: kiểm tra xong, ý nào sai cô dạy lại ý đó ---- */
+function handleDsCheck(subj,gi,btn){
+  var G=subj==="ls"?DS[gi]:GDS[gi];
+  var picks=subj==="ls"?dsPick:gDsPick;
+  var card=btn.closest(".card"); if(!card)return;
+  var old=card.querySelector(".teach"); if(old)old.remove();
+  var wrong=[], unchosen=[];
+  G.items.forEach(function(it,ii){
+    var p=picks[gi+"_"+ii];
+    if(p===undefined)unchosen.push(ii); else if(p!==it[1])wrong.push(ii);
+  });
+  if(!wrong.length&&!unchosen.length){
+    var ex=card.querySelector(".explain");
+    if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise()+" Cả 4 ý đều đúng hết!"; ex.appendChild(pr); }
+    return;
+  }
+  var mem=subj==="ls"?MEM_DS[gi]:MEM_GDS[gi];
+  var box=document.createElement("div"); box.className="teach";
+  var h='<h4>👩‍🏫 Cô dạy lại nhé</h4>';
+  wrong.forEach(function(ii){
+    h+='<p><b>Con sai ở chỗ này:</b> Ý '+String.fromCharCode(97+ii)+') con chọn <b>'+(picks[gi+"_"+ii]===1?"Đúng":"Sai")+'</b> nhưng đáp án đúng là <b>'+(G.items[ii][1]===1?"Đúng":"Sai")+'</b>.</p>';
+  });
+  unchosen.forEach(function(ii){
+    h+='<p><b>Ý '+String.fromCharCode(97+ii)+') con chưa chọn</b> — làm lại cùng cô ở dưới nhé.</p>';
+  });
+  h+='<p><b>Cô giảng lại:</b> '+G.e+'</p>'+memlineHTML(mem);
+  box.innerHTML=h;
+  var todo=wrong.concat(unchosen), remain=todo.length;
+  todo.forEach(function(ii){
+    var area=document.createElement("div"); area.className="retryArea"; box.appendChild(area);
+    buildDsItemRetry(area,subj,gi,ii,function(){
+      if(subj==="ls")markFixedLs("ds"+gi+"_"+ii); else markFixedG("gds"+gi+"_"+ii);
+      remain--;
+      if(remain===0){ var pr=document.createElement("p"); pr.className="praise"; pr.textContent="✅ "+praise()+" Con đã sửa đúng hết các ý sai của câu này rồi!"; box.appendChild(pr); }
+    });
+  });
+  card.appendChild(box);
+}
+$("dsList").addEventListener("click",function(e){ var c=e.target.closest("[data-check]"); if(c)handleDsCheck("ls",+c.getAttribute("data-check"),c); });
+$("gDsList").addEventListener("click",function(e){ var c=e.target.closest("[data-gcheck]"); if(c)handleDsCheck("g",+c.getAttribute("data-gcheck"),c); });
+
+/* ---- Tính toán: sai → cô dạy lại từng bước + nhập lại ---- */
+$("shortList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-sh]"); if(!b)return;
+  var si=+b.getAttribute("data-sh");
+  setTimeout(function(){
+    var r=$("sh-r-"+si); if(!r)return;
+    var ex=$("sh-e-"+si);
+    if(r.className.indexOf("ok")>=0){
+      if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
+      return;
+    }
+    if(r.className.indexOf("no")<0)return;
+    var raw=$("sh-in-"+si).value.trim();
+    if(raw===""||isNaN(parseFloat(raw.replace(",","."))))return;
+    var card=b.closest(".card"); if(!card||card.querySelector(".teach"))return;
+    var S=SHORT[si];
+    var box=document.createElement("div"); box.className="teach";
+    box.innerHTML='<h4>👩‍🏫 Cô dạy lại nhé</h4>'
+      +'<p><b>Con sai ở chỗ này:</b> Con vừa nhập số <b>'+raw+'</b> — chưa đúng rồi con. Đừng lo, mình tính lại từng bước với cô nhé.</p>'
+      +'<p><b>Cách tính đúng:</b> '+S.h+'</p>'
+      +memlineHTML(MEM_SHORT[si])
+      +'<div class="retryArea"></div>'
+      +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con tính lại</button></div>';
+    var btn=box.querySelector("button");
+    btn.addEventListener("click",function(){
+      btn.parentElement.style.display="none";
+      buildShortRetry(box.querySelector(".retryArea"),si,function(){
+        markFixedLs("sh"+si);
+        var pr=document.createElement("p"); pr.className="praise"; pr.textContent="✅ Câu tính toán này con đã sửa đúng rồi!"; box.appendChild(pr);
+      });
+    });
+    card.appendChild(box);
+  },0);
+});
+
+/* ---- Thi thử: xem lại kết quả, câu sai có cô dạy lại + trả lời lại ---- */
+function augmentExamResult(subj){
+  var resEl=subj==="ls"?$("examResult"):$("gExamResult"); if(!resEl)return;
+  var card=resEl.querySelector(".card"); if(!card)return;
+  var qs=subj==="ls"?examQs:gExamQs, ans=subj==="ls"?examAns:gExamAns;
+  var bank=subj==="ls"?MCQ:GMCQ, mems=subj==="ls"?MEM_MCQ:MEM_GMCQ;
+  qs.forEach(function(qi){
+    if(ans[qi]===bank[qi].c)return;
+    var Q=bank[qi];
+    var chosen=(ans[qi]!==undefined&&Q.o[ans[qi]])?Q.o[ans[qi]]:null;
+    var box=document.createElement("div"); box.className="teach";
+    box.innerHTML='<h4>👩‍🏫 Cô dạy lại câu này nhé</h4>'
+      +'<p><b>Câu hỏi:</b> '+Q.q+'</p>'
+      +'<p><b>Con sai ở chỗ này:</b> '+(chosen?('Con đã chọn “'+chosen+'” — đáp án này dễ nhầm nhưng chưa đúng đâu con.'):'Con chưa chọn đáp án cho câu này.')+'</p>'
+      +'<p><b>Đáp án đúng là: '+Q.o[Q.c]+'.</b> '+Q.e+'</p>'
+      +memlineHTML(mems[qi])
+      +'<div class="retryArea"></div>'
+      +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con trả lời lại</button></div>';
+    var btn=box.querySelector("button");
+    btn.addEventListener("click",function(){
+      btn.parentElement.style.display="none";
+      buildMcqRetry(box.querySelector(".retryArea"),subj,qi,function(){
+        if(subj==="ls")markFixedLs("mcq"+qi); else markFixedG("gmcq"+qi);
+        var n=document.createElement("p"); n.className="praise"; n.textContent="✅ Câu này đã được sửa trong Sổ lỗi sai rồi đấy con!"; box.appendChild(n);
+      });
+    });
+    card.appendChild(box);
+  });
+}
+var _seOrig=submitExam;
+submitExam=function(auto){ _seOrig(auto); augmentExamResult("ls"); };
+var _gseOrig=gSubmitExam;
+gSubmitExam=function(auto){ _gseOrig(auto); augmentExamResult("g"); };
+
+/* ---- Sổ lỗi sai: mẹo nhớ + trạng thái Đã sửa / Chưa sửa + Học lại câu này ---- */
+function afterErrFixed(subj){
+  if(subj==="ls"){ renderErrs(); var l=$("errList"); var d=document.createElement("div"); d.className="praise"; d.style.marginBottom="10px"; d.textContent="🎉 "+praise(); if(l)l.insertBefore(d,l.firstChild); }
+  else{ gRenderErrs(); var l2=$("gErrList"); var d2=document.createElement("div"); d2.className="praise"; d2.style.marginBottom="10px"; d2.textContent="🎉 "+praise(); if(l2)l2.insertBefore(d2,l2.firstChild); }
+}
+function buildErrRetry(area,key,subj){
+  var m;
+  if((m=key.match(/^g?mcq(\d+)$/))){
+    var qi=+m[1];
+    buildMcqRetry(area,subj,qi,function(){
+      if(subj==="ls"){ mcqAns[qi]=true; mcqAns["pick_"+qi]=MCQ[qi].c; saveProgress(); markFixedLs(key); }
+      else{ gMcqAns[qi]=true; gMcqAns["pick_"+qi]=GMCQ[qi].c; gSave(); markFixedG(key); }
+      afterErrFixed(subj);
+    });
+  }else if((m=key.match(/^g?ds(\d+)_(\d+)$/))){
+    buildDsItemRetry(area,subj,+m[1],+m[2],function(){
+      if(subj==="ls")markFixedLs(key); else markFixedG(key);
+      afterErrFixed(subj);
+    });
+  }else if((m=key.match(/^sh(\d+)$/))){
+    buildShortRetry(area,+m[1],function(){ markFixedLs(key); afterErrFixed("ls"); });
+  }
+}
+function augmentErrList(subj){
+  var listEl=subj==="ls"?$("errList"):$("gErrList"); if(!listEl)return;
+  var map=subj==="ls"?errMap:gErrMap;
+  var keys=Object.keys(map); if(!keys.length)return;
+  var cards=listEl.querySelectorAll(".card");
+  var unfixed=keys.filter(function(k){return !map[k].fixed});
+  var banner=document.createElement("div"); banner.className="teach"; banner.style.margin="0 0 12px";
+  if(unfixed.length===0){
+    banner.innerHTML='<p class="praise" style="margin:0">🎉 Con đã sửa hết mọi lỗi sai rồi! Cô tự hào về con — cứ giữ phong độ này đi thi nhé!</p>';
+  }else{
+    banner.innerHTML='<p style="margin:0"><b>⏳ Còn '+unfixed.length+' câu chưa sửa.</b> Bấm “Học lại câu này” để nghe cô dạy lại và trả lời lại cho nhớ nhé con.</p>';
+  }
+  var kindNames={mcq:"Trắc nghiệm",ds:"Đúng – Sai",sh:"Tính toán",gmcq:"Trắc nghiệm",gds:"Đúng – Sai"};
+  var kinds={};
+  keys.forEach(function(k){ var km=k.match(/^[a-z]+/)[0]; kinds[km]=kinds[km]||{all:true,any:false}; kinds[km].any=true; if(!map[k].fixed)kinds[km].all=false; });
+  Object.keys(kinds).forEach(function(km){ if(kinds[km].any&&kinds[km].all){ var p=document.createElement("p"); p.className="praise"; p.textContent="✅ Dạng "+(kindNames[km]||km)+": con đã sửa hết các câu sai — giỏi lắm!"; banner.appendChild(p); } });
+  listEl.insertBefore(banner,listEl.firstChild);
+  cards.forEach(function(card,idx){
+    var k=keys[idx]; if(!k)return; var E=map[k];
+    var st=document.createElement("p"); st.className="statusFix";
+    st.innerHTML=E.fixed?'<span style="color:var(--ok)">✅ Đã sửa</span>':'<span style="color:var(--bad)">⏳ Chưa sửa</span>';
+    card.appendChild(st);
+    var mem=memForErr(k);
+    if(mem){ var w=document.createElement("div"); w.innerHTML=memlineHTML(mem); card.appendChild(w.firstChild); }
+    if(!E.fixed){
+      var btn=document.createElement("button"); btn.className="btn warn small"; btn.type="button"; btn.textContent="📖 Học lại câu này"; btn.style.marginTop="10px";
+      var area=document.createElement("div"); area.className="retryArea";
+      card.appendChild(btn); card.appendChild(area);
+      btn.addEventListener("click",function(){ btn.style.display="none"; buildErrRetry(area,k,subj); });
+    }
+  });
+}
+var _reOrig=renderErrs;
+renderErrs=function(){ _reOrig(); augmentErrList("ls"); };
+var _greOrig=gRenderErrs;
+gRenderErrs=function(){ _greOrig(); augmentErrList("g"); };
+
+/* ---- Thẻ nhớ: bấm “Chưa thuộc” → cô nhắc lại thẻ đó + mẹo nhớ ---- */
+function showFlashTeach(subj){
+  var isG=subj==="g";
+  var order=isG?gFlashOrder:flashOrder, pos=isG?gFlashPos:flashPos;
+  var idx=order[pos]; if(idx===undefined)return;
+  var F=isG?GFLASH[idx]:FLASH[idx];
+  var mem=isG?MEM_GFLASH[idx]:MEM_FLASH[idx];
+  var panel=document.getElementById(isG?"teachFlashG":"teachFlashLs");
+  if(!panel){
+    panel=document.createElement("div");
+    panel.id=isG?"teachFlashG":"teachFlashLs"; panel.className="teach";
+    var flashEl=document.querySelector(isG?"#v-gflash .flash":"#v-flash .flash");
+    if(flashEl&&flashEl.parentNode)flashEl.parentNode.insertBefore(panel,flashEl.nextSibling);
+  }
+  panel.style.display="block";
+  panel.innerHTML='<h4>👩‍🏫 Cô nhắc lại thẻ vừa rồi nhé</h4>'
+    +'<p><b>Câu hỏi:</b> '+F[0]+'</p>'
+    +'<p><b>Đáp án:</b> '+F[1]+'</p>'
+    +memlineHTML(mem)
+    +'<div class="btnrow"><button class="btn sec2 small" type="button">Đã hiểu, cảm ơn cô!</button></div>';
+  panel.querySelector("button").addEventListener("click",function(){ panel.style.display="none"; });
+}
+document.addEventListener("click",function(e){
+  if(e.target.closest("#btnNotKnow")){ showFlashTeach("ls"); return; }
+  if(e.target.closest("#gBtnNotKnow")){ showFlashTeach("g"); }
+},true);
+
+renderErrs(); gRenderErrs(); updateProgress(); gUpdateProgress();
 </script>
 </body>
 </html>
