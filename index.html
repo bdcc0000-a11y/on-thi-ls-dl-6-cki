@@ -27,7 +27,7 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button{font-family:inherit;cursor:pointer}
 button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
-.wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 170px}
 .hero{background:linear-gradient(135deg,#0e7c61,#0a5c47 60%,#083f31);color:#fff;border-radius:22px;padding:22px 18px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .hero::after{content:"🌏";position:absolute;right:-6px;top:-14px;font-size:110px;opacity:.16}
 .hero .school{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
@@ -1385,6 +1385,10 @@ function buildShortRetry(area,si,onSuccess){
     }
   });
 }
+function scrollTeach(box){
+  if(!box||!box.scrollIntoView)return;
+  setTimeout(function(){ try{ box.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){ box.scrollIntoView(); } },80);
+}
 function teachBoxMCQ(subj,qi){
   var Q=subj==="ls"?MCQ[qi]:GMCQ[qi];
   var mem=subj==="ls"?MEM_MCQ[qi]:MEM_GMCQ[qi];
@@ -1434,7 +1438,7 @@ $("mcqList").addEventListener("click",function(e){
     if(oi===MCQ[qi].c){
       if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
     }else{
-      if(!card.querySelector(".teach")) card.appendChild(teachBoxMCQ("ls",qi));
+      if(!card.querySelector(".teach")){ var tb=teachBoxMCQ("ls",qi); card.appendChild(tb); scrollTeach(tb); }
     }
   },0);
 });
@@ -1447,7 +1451,7 @@ $("gMcqList").addEventListener("click",function(e){
     if(oi===GMCQ[qi].c){
       if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
     }else{
-      if(!card.querySelector(".teach")) card.appendChild(teachBoxMCQ("g",qi));
+      if(!card.querySelector(".teach")){ var tb2=teachBoxMCQ("g",qi); card.appendChild(tb2); scrollTeach(tb2); }
     }
   },0);
 });
@@ -1489,6 +1493,7 @@ function handleDsCheck(subj,gi,btn){
     });
   });
   card.appendChild(box);
+  scrollTeach(box);
 }
 $("dsList").addEventListener("click",function(e){ var c=e.target.closest("[data-check]"); if(c)handleDsCheck("ls",+c.getAttribute("data-check"),c); });
 $("gDsList").addEventListener("click",function(e){ var c=e.target.closest("[data-gcheck]"); if(c)handleDsCheck("g",+c.getAttribute("data-gcheck"),c); });
@@ -1525,6 +1530,7 @@ $("shortList").addEventListener("click",function(e){
       });
     });
     card.appendChild(box);
+    scrollTeach(box);
   },0);
 });
 
@@ -1609,12 +1615,10 @@ function augmentErrList(subj){
     card.appendChild(st);
     var mem=memForErr(k);
     if(mem){ var w=document.createElement("div"); w.innerHTML=memlineHTML(mem); card.appendChild(w.firstChild); }
-    if(!E.fixed){
-      var btn=document.createElement("button"); btn.className="btn warn small"; btn.type="button"; btn.textContent="📖 Học lại câu này"; btn.style.marginTop="10px";
-      var area=document.createElement("div"); area.className="retryArea";
-      card.appendChild(btn); card.appendChild(area);
-      btn.addEventListener("click",function(){ btn.style.display="none"; buildErrRetry(area,k,subj); });
-    }
+    var btn=document.createElement("button"); btn.className="btn warn small"; btn.type="button"; btn.textContent="📖 Học lại câu này"; btn.style.marginTop="10px";
+    var area=document.createElement("div"); area.className="retryArea";
+    card.appendChild(btn); card.appendChild(area);
+    btn.addEventListener("click",function(){ btn.style.display="none"; buildErrRetry(area,k,subj); });
   });
 }
 var _reOrig=renderErrs;
@@ -1643,6 +1647,7 @@ function showFlashTeach(subj){
     +memlineHTML(mem)
     +'<div class="btnrow"><button class="btn sec2 small" type="button">Đã hiểu, cảm ơn cô!</button></div>';
   panel.querySelector("button").addEventListener("click",function(){ panel.style.display="none"; });
+  scrollTeach(panel);
 }
 document.addEventListener("click",function(e){
   if(e.target.closest("#btnNotKnow")){ showFlashTeach("ls"); return; }
