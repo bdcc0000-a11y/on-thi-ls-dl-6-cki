@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Ôn thi Lịch sử &amp; Địa lí 6 — Cuối kì I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6f1; --bg2:#ffffff; --card:#ffffff; --ink:#13251f; --muted:#5a6d66;
+  --line:#d7e6dd; --teal:#0e7c61; --teal-d:#095c47; --amber:#e8930c; --amber-bg:#fff4dc;
+  --terra:#c0532a; --terra-bg:#fdeee6; --geo-bg:#e3f2ec; --ok:#12805c; --ok-bg:#dff5ea;
+  --bad:#c62828; --bad-bg:#fde8e8; --violet:#5b4bc4;
+  --shadow:0 6px 20px rgba(14,60,45,.10);
+  --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1d18; --bg2:#12261f; --card:#162e26; --ink:#eaf5ef; --muted:#a7bdb3;
+  --line:#2a463b; --teal:#2fbf9a; --teal-d:#7fe3c6; --amber-bg:#3a2c10; --terra-bg:#3a2115;
+  --geo-bg:#173a2f; --ok-bg:#14382a; --bad-bg:#3d1a1a; --shadow:0 6px 20px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+.hero{background:linear-gradient(135deg,#0e7c61,#0a5c47 60%,#083f31);color:#fff;border-radius:22px;padding:22px 18px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"🌏";position:absolute;right:-6px;top:-14px;font-size:110px;opacity:.16}
+.hero .school{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.hero h1{font-size:27px;line-height:1.2;margin:6px 0 6px;font-weight:900}
+.hero p{margin:0;font-size:15.5px;opacity:.95;max-width:92%}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700}
+.progressBox{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;box-shadow:var(--shadow)}
+.progressBox .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.progressBox .big{font-size:30px;font-weight:900;color:var(--teal)}
+.bar{height:16px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#35b58d);width:0%;transition:width .4s;border-radius:999px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:21px}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:700}
+.navgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.navbtn{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 6px;font-size:15px;font-weight:800;color:var(--ink);min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.navbtn .ic{font-size:22px}
+.navbtn.on{border-color:var(--teal);background:var(--geo-bg);color:var(--teal-d)}
+section.view{display:none;margin-top:16px}
+section.view.on{display:block}
+h2.sec{font-size:22px;margin:4px 0 4px;font-weight:900}
+.sub{color:var(--muted);font-size:15px;margin:0 0 12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.tag.geo{background:var(--geo-bg);color:var(--teal-d)}
+.tag.his{background:var(--terra-bg);color:var(--terra)}
+.qtext{font-weight:700;font-size:17.5px;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{width:100%;text-align:left;border:2px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:13px;padding:12px 14px;font-size:16px;font-weight:600;min-height:48px}
+.opt:active{transform:scale(.99)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{opacity:1;cursor:default}
+.explain{display:none;margin-top:10px;background:var(--amber-bg);border-radius:12px;padding:10px 12px;font-size:15px}
+.explain.show{display:block}
+.btn{border:none;border-radius:13px;padding:12px 18px;font-size:16px;font-weight:800;min-height:48px;background:var(--teal);color:#fff}
+.btn.sec2{background:var(--bg2);color:var(--ink);border:2px solid var(--line)}
+.btn.warn{background:var(--amber);color:#231600}
+.btn.small{min-height:44px;padding:8px 14px;font-size:14.5px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.flash{perspective:900px}
+.flashInner{position:relative;min-height:210px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flashInner.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px solid var(--line)}
+.face.front{background:var(--card)}
+.face.back{background:var(--geo-bg);transform:rotateY(180deg)}
+.face .q{font-size:20px;font-weight:800}
+.face .a{font-size:18px;font-weight:700}
+.face .hint{font-size:13px;color:var(--muted);margin-top:10px;font-weight:700}
+.dsitem{display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.dsitem p{flex:1;margin:2px 0;font-size:15.5px}
+.dsbtns{display:flex;gap:6px;flex-shrink:0}
+.dsbtn{border:2px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:800;font-size:14.5px;min-height:44px;min-width:56px}
+.dsbtn.selT{border-color:var(--ok);background:var(--ok-bg)}
+.dsbtn.selF{border-color:var(--violet);background:#e9e6ff}
+@media (prefers-color-scheme: dark){.dsbtn.selF{background:#2c2850}}
+.res{font-weight:800;font-size:14px;margin-top:6px}
+.res.ok{color:var(--ok)} .res.no{color:var(--bad)}
+.numrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.numrow input{flex:1;min-width:130px;font-size:19px;font-weight:700;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--ink)}
+details.essay{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:6px 14px 12px;margin-bottom:12px;box-shadow:var(--shadow)}
+details.essay summary{font-weight:800;font-size:16.5px;padding:10px 0;cursor:pointer;list-style:none}
+details.essay summary::-webkit-details-marker{display:none}
+details.essay ul{margin:6px 0 10px;padding-left:20px}
+details.essay li{margin-bottom:5px;font-size:15.5px}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px;text-align:left}
+table.cmp th{background:var(--geo-bg)}
+.knownBtn.on{background:var(--ok)}
+.timer{font-size:26px;font-weight:900;text-align:center;background:var(--amber-bg);border-radius:14px;padding:10px;margin-bottom:12px}
+.timer.low{color:var(--bad)}
+.stickybar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5px solid var(--line);padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:8px;justify-content:center;z-index:50}
+.stickybar button{flex:1;max-width:200px}
+.empty{color:var(--muted);text-align:center;padding:22px 10px;font-weight:600}
+.lesson h3{margin:2px 0 6px;font-size:17.5px}
+.lesson ul{margin:4px 0;padding-left:20px}
+.lesson li{margin-bottom:4px;font-size:15.5px}
+.lesson .mem{background:var(--amber-bg);border-radius:10px;padding:8px 10px;font-size:14.5px;font-weight:700;margin-top:8px}
+.plan{display:grid;gap:10px}
+.plan .step{display:flex;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.plan .n{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px}
+.plan p{margin:2px 0;font-size:15px}
+.plan b{font-size:16px}
+.scoreBig{font-size:34px;font-weight:900;text-align:center}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
+@media (max-width:380px){.stats{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:24px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="school">THCS Nha Trang · Năm học 2026–2027</div>
+    <h1>Ôn thi Lịch sử &amp; Địa lí 6<br>Cuối học kì I</h1>
+    <p>Học theo đúng đề cương của trường: 10 bài trọng tâm, luyện đủ 4 dạng câu hỏi trong đề thi. Mỗi buổi 25 phút, làm tới đâu nhớ tới đó!</p>
+    <div class="meta">
+      <span class="chip">📚 Lịch sử: Bài 6–10</span>
+      <span class="chip">🌏 Địa lí: Bài 7, 10, 11, 12, 15</span>
+      <span class="chip">⏱ Thi thử 15 phút</span>
+    </div>
+  </div>
+
+  <div class="progressBox">
+    <div class="row"><span style="font-weight:800">Tiến độ ôn tập của con</span><span class="big" id="progPct">0%</span></div>
+    <div class="bar"><i id="progBar"></i></div>
+    <div class="stats">
+      <div class="stat"><b id="stCard">0/16</b><span>Thẻ nhớ đã thuộc</span></div>
+      <div class="stat"><b id="stMcq">0/36</b><span>Trắc nghiệm đúng</span></div>
+      <div class="stat"><b id="stErr">0</b><span>Câu trong sổ lỗi sai</span></div>
+    </div>
+    <p style="margin:10px 0 0;font-size:14px;color:var(--muted)" id="progMsg">Bắt đầu bằng “Học bài” để nắm ý chính, rồi lật thẻ nhớ nhé!</p>
+  </div>
+
+  <nav class="navgrid" id="mainNav" aria-label="Mục ôn tập">
+    <button class="navbtn on" data-v="home"><span class="ic">🏠</span>Trang chính</button>
+    <button class="navbtn" data-v="learn"><span class="ic">📖</span>Học bài</button>
+    <button class="navbtn" data-v="flash"><span class="ic">🃏</span>Thẻ nhớ</button>
+    <button class="navbtn" data-v="mcq"><span class="ic">✅</span>Trắc nghiệm</button>
+    <button class="navbtn" data-v="ds"><span class="ic">⚖️</span>Đúng – Sai</button>
+    <button class="navbtn" data-v="short"><span class="ic">🔢</span>Tính toán</button>
+    <button class="navbtn" data-v="essay"><span class="ic">✍️</span>Tự luận</button>
+    <button class="navbtn" data-v="exam"><span class="ic">⏱</span>Thi thử</button>
+    <button class="navbtn" data-v="errors"><span class="ic">📕</span>Sổ lỗi sai</button>
+  </nav>
+
+  <!-- HOME -->
+  <section class="view on" id="v-home">
+    <h2 class="sec" style="margin-top:16px">Lộ trình 3 chặng — học đúng cách</h2>
+    <div class="plan">
+      <div class="step"><div class="n">1</div><div><b>Chặng 1 · Nắm ý chính (Học bài + Thẻ nhớ)</b><p>Đọc tóm tắt 10 bài, lật thẻ nhớ cho đến khi bấm “Đã thuộc” hết 16 thẻ. Chưa thuộc thẻ nào thì cứ để đó, quay lại sau.</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>Chặng 2 · Luyện theo dạng đề (Trắc nghiệm · Đúng–Sai · Tính toán · Tự luận)</b><p>Làm từng câu, xem giải thích ngay khi sai. Câu sai tự chui vào “Sổ lỗi sai” để ôn lại — đây là phần hay mất điểm nhất nếu bỏ qua.</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>Chặng 3 · Thi thử bấm giờ</b><p>Làm đề thi thử 20 câu trong 15 phút như thi thật. Trước ngày thi, chỉ cần ôn lại Sổ lỗi sai + 7 câu tự luận là đủ tự tin.</p></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin:0 0 6px">📌 Phạm vi thi (theo hướng dẫn của trường, 04/12/2026)</h3>
+      <p style="margin:4px 0;font-size:15.5px"><b>Lịch sử:</b> Bài 6 Xã hội nguyên thuỷ · Bài 7 Ai Cập &amp; Lưỡng Hà · Bài 8 Ấn Độ · Bài 9 Trung Quốc · Bài 10 Hy Lạp &amp; La Mã (mục 1).</p>
+      <p style="margin:4px 0;font-size:15.5px"><b>Địa lí:</b> Bài 7 Tự quay của Trái Đất · Bài 10 Cấu tạo Trái Đất · Bài 11 Nội sinh – ngoại sinh, tạo núi · Bài 12 Núi lửa &amp; động đất · Bài 15 Lớp vỏ khí (mục 1, 2) + các phép tính tỉ lệ, gấp, hơn – kém và nhiệt độ theo độ cao.</p>
+      <div class="btnrow"><button class="btn" onclick="go('learn')">Bắt đầu học bài →</button><button class="btn sec2" onclick="go('exam')">Thi thử ngay</button></div>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section class="view" id="v-learn">
+    <h2 class="sec">📖 Học bài — tóm tắt 10 bài trọng tâm</h2>
+    <p class="sub">Đọc kĩ từng bài, nhớ dòng “Mẹo nhớ nhanh” ở cuối mỗi bài — đó là ý chắc chắn có trong đề.</p>
+    <div id="lessons"></div>
+  </section>
+
+  <!-- FLASH -->
+  <section class="view" id="v-flash">
+    <h2 class="sec">🃏 Thẻ nhớ — chạm để lật thẻ</h2>
+    <p class="sub">Thẻ <span id="flashIdx">1</span>/16 · Đã thuộc: <b id="flashKnown">0</b> thẻ. Lật thẻ xem đáp án, rồi tự chấm mình trung thực nhé!</p>
+    <div class="flash"><div class="flashInner" id="flashInner" role="button" tabindex="0" aria-label="Lật thẻ nhớ">
+      <div class="face front"><div class="q" id="flashQ"></div><div class="hint">👆 Chạm vào thẻ để xem đáp án</div></div>
+      <div class="face back"><div class="a" id="flashA"></div><div class="hint">Chạm để lật lại mặt trước</div></div>
+    </div></div>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn warn" id="btnNotKnow" style="flex:1">😅 Chưa thuộc</button>
+      <button class="btn" id="btnKnow" style="flex:1">🎉 Đã thuộc!</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn sec2 small" id="btnPrevCard">← Thẻ trước</button>
+      <button class="btn sec2 small" id="btnNextCard">Thẻ sau →</button>
+      <button class="btn sec2 small" id="btnShuffleCard">🔀 Xáo thẻ</button>
+    </div>
+  </section>
+
+  <!-- MCQ -->
+  <section class="view" id="v-mcq">
+    <h2 class="sec">✅ Trắc nghiệm — 36 câu (Địa lí 18 · Lịch sử 18)</h2>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
+    <div class="btnrow"><button class="btn small" id="btnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="btnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="mcqScore"></span></div>
+    <div id="mcqList"></div>
+  </section>
+
+  <!-- DS -->
+  <section class="view" id="v-ds">
+    <h2 class="sec">⚖️ Đúng – Sai — 9 câu × 4 ý</h2>
+    <p class="sub">Đây là dạng câu “dễ mất điểm oan” nhất. Chọn Đúng/Sai cho từng ý a, b, c, d rồi bấm Kiểm tra.</p>
+    <div id="dsList"></div>
+  </section>
+
+  <!-- SHORT -->
+  <section class="view" id="v-short">
+    <h2 class="sec">🔢 Trả lời ngắn &amp; tính toán Địa lí — 8 câu</h2>
+    <p class="sub">Chỉ nhập <b>số</b> (không kèm đơn vị), giống cách ghi đáp án trong bài thi. Nhớ công thức vàng: <b>lên cao 100 m → nhiệt độ giảm 0,6°C</b>.</p>
+    <div id="shortList"></div>
+  </section>
+
+  <!-- ESSAY -->
+  <section class="view" id="v-essay">
+    <h2 class="sec">✍️ Tự luận — 7 câu có dàn ý mẫu</h2>
+    <p class="sub">Mở dàn ý ra học thuộc từng ý gạch đầu dòng. Học xong câu nào, bấm “Đã thuộc” cho câu đó.</p>
+    <div id="essayList"></div>
+  </section>
+
+  <!-- EXAM -->
+  <section class="view" id="v-exam">
+    <h2 class="sec">⏱ Thi thử — 20 câu · 15 phút</h2>
+    <p class="sub">20 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 36 câu. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <div id="examIntro"><button class="btn" id="btnStartExam" style="width:100%">▶ Bắt đầu thi thử</button></div>
+    <div id="examBody" style="display:none">
+      <div class="timer" id="examTimer">15:00</div>
+      <div id="examList"></div>
+      <button class="btn" id="btnSubmitExam" style="width:100%">Nộp bài</button>
+    </div>
+    <div id="examResult"></div>
+  </section>
+
+  <!-- ERRORS -->
+  <section class="view" id="v-errors">
+    <h2 class="sec">📕 Sổ lỗi sai của con</h2>
+    <p class="sub">Mọi câu con từng làm sai đều nằm ở đây. Trước ngày thi chỉ cần ôn lại sổ này là “vá” hết lỗ hổng.</p>
+    <div id="errList"></div>
+    <div class="btnrow"><button class="btn sec2 small" id="btnClearErr">Xoá sổ, bắt đầu lại</button></div>
+  </section>
+
+  <footer>Ôn tập theo Hướng dẫn ôn tập cuối HK I 2026–2027 · Trường THCS Nha Trang · Môn Lịch sử và Địa lí 6.<br>Tiến độ được lưu trên máy này — mở lại là học tiếp được ngay.</footer>
+</div>
+
+<div class="stickybar">
+  <button class="btn sec2" onclick="go('flash')">🃏 Thẻ nhớ</button>
+  <button class="btn" onclick="go('mcq')">✅ Luyện câu hỏi</button>
+  <button class="btn warn" onclick="go('exam')">⏱ Thi thử</button>
+</div>
+
+<script>
+/* ============ DỮ LIỆU ============ */
+var LESSONS=[
+ {s:"his",t:"Bài 6 · Sự chuyển biến & phân hoá của xã hội nguyên thuỷ",pts:["Khoảng 3500 năm TCN, con người phát hiện kim loại đầu tiên là <b>đồng đỏ</b>; sau đó biết dùng đồng thau, rồi sắt.","Công cụ kim loại sắc bén, cứng hơn đá → kết quả trực tiếp: <b>năng suất lao động tăng cao</b>, khai phá thêm đất, sản phẩm làm ra nhiều hơn nhu cầu.","Sản phẩm dư thừa → xuất hiện người giàu, người nghèo → <b>xã hội nguyên thuỷ tan rã</b> vì sự phân hoá giàu – nghèo.","Ở Việt Nam, cư dân <b>Bắc Bộ, Trung Bộ và Nam Bộ</b> đã biết tới đồ đồng từ khoảng 4000 năm trước; văn hoá Đồng Nai thuộc khu vực <b>Nam Bộ</b> ngày nay."],mem:"💡 Nhớ: Kim loại → năng suất tăng → có của dư → phân hoá giàu nghèo → xã hội nguyên thuỷ tan rã."},
+ {s:"his",t:"Bài 7 · Ai Cập & Lưỡng Hà cổ đại",pts:["<b>Ai Cập</b> hình thành bên sông <b>Nin</b>; vua <b>Mê-nét</b> thống nhất các công xã, lập nhà nước Ai Cập cổ đại. Công trình tiêu biểu: <b>Kim tự tháp Kê-ốp</b> (đáy vuông, cạnh 230 m, đá tảng 2,5–30 tấn).","<b>Lưỡng Hà</b> = vùng đất giữa hai sông <b>Ti-gơ-rơ và Ơ-phơ-rát</b>. Người Xu-me lập nhà nước từ thiên niên kỉ IV TCN, người đứng đầu gọi là <b>En-xi</b>.","Thành tựu Lưỡng Hà: chữ viết (viết trên <b>đất sét</b>), bộ luật <b>Ha-mu-ra-bi</b>, hệ đếm <b>cơ số 60</b>, <b>vườn treo Ba-bi-lon</b>.","Nhà nước Ai Cập và Lưỡng Hà đều là <b>quân chủ chuyên chế</b>; kinh tế chung: <b>nông nghiệp gắn với xây dựng hệ thống thuỷ lợi</b> nhờ các dòng sông lớn."],mem:"💡 Giấy pa-pi-rút là của Ai Cập; đất sét là của Lưỡng Hà — đừng nhầm hai bạn này!"},
+ {s:"his",t:"Bài 8 · Ấn Độ cổ đại",pts:["Ấn Độ hình thành bên lưu vực sông <b>Ấn</b> và sông <b>Hằng</b>; là nơi tôn giáo có thế lực và tầm ảnh hưởng rất lớn.","Chữ viết cổ nhất khắc trên con dấu ở lưu vực sông Ấn, hơn <b>2000 năm TCN</b>; khoảng thế kỉ VII TCN ra đời <b>chữ Phạn (San-xkrít)</b> — cơ sở của nhiều chữ viết ở Ấn Độ và Đông Nam Á (Chăm-pa, Khơ-me).","Toán học: biết tính diện tích hình vuông, chữ nhật, tam giác, đa giác; biết quan hệ giữa các cạnh của tam giác vuông; nhiều thành tựu đến nay vẫn dùng.","Tôn giáo Ấn Độ ảnh hưởng sang nhiều nước Đông Nam Á, trong đó có Việt Nam."],mem:"💡 Chữ Phạn → nền tảng chữ Chăm-pa và Khơ-me. Tôn giáo là “đặc sản” phải nhớ của Ấn Độ."},
+ {s:"his",t:"Bài 9 · Trung Quốc cổ đại",pts:["Trung Quốc là một trong những trung tâm văn minh lớn của thế giới cổ đại, hình thành bên Hoàng Hà và Trường Giang.","Chữ viết sớm: <b>giáp cốt văn</b> (chữ khắc trên mai rùa, xương thú). Văn học: <b>Kinh Thi, Sở Từ</b>.","Tư tưởng: Nho gia, Pháp gia, Đạo gia, Mặc gia. Sử học: Xuân Thu, Chiến Quốc sách, Tả truyện. Đặt ra <b>lịch âm – dương</b>.","Y học giỏi: châm cứu, bắt mạch; hai bộ sách quý là <b>Hoàng Đế nội kinh</b> và <b>Thần Nông bản thảo kinh</b>. Kĩ thuật đúc đồng đạt đỉnh cao; xây nhiều cung điện, thành quách, lăng mộ.","Trục thời gian: nguyên thuỷ → Hạ → Thương → Chu → <b>Tần thống nhất năm 221 TCN</b>."],mem:"💡 Chứng minh “trung tâm văn minh lớn” = kể thành tựu theo nhóm: chữ viết – văn học – tư tưởng – sử học – lịch – y học – đúc đồng – kiến trúc."},
+ {s:"his",t:"Bài 10 · Hy Lạp & La Mã cổ đại (mục 1)",pts:["<b>Hy Lạp</b> chủ yếu ở bán đảo <b>Ban-căng</b>: địa hình bị chia cắt bởi núi và biển, đất canh tác ít và không màu mỡ, bờ biển dài nhiều vũng vịnh → hợp với thủ công nghiệp và buôn bán biển.","<b>La Mã</b> khởi phát ở bán đảo <b>I-ta-li-a</b>; điều kiện tự nhiên thuận lợi cho <b>buôn bán qua đường biển</b>.","Điểm giống nhau của Hy Lạp và La Mã: <b>đường bờ biển dài, nhiều vũng, vịnh</b>.","Câu “bẫy”: nói Hy Lạp “có đồng bằng màu mỡ, rộng lớn” là <b>SAI</b> — đất Hy Lạp ít và xấu."],mem:"💡 Hy Lạp = Ban-căng, La Mã = I-ta-li-a. Cả hai đều “mê biển”: bờ biển dài, nhiều vũng vịnh."},
+ {s:"geo",t:"Bài 7 Địa lí · Chuyển động tự quay của Trái Đất & hệ quả",pts:["Trái Đất tự quay quanh trục hết một vòng trong <b>24 giờ</b>.","Để tiện sinh hoạt và giao dịch, người ta chia bề mặt Trái Đất thành <b>24 khu vực giờ</b>; hai khu vực giờ liền nhau chênh nhau <b>1 giờ</b>.","<b>Việt Nam nằm ở khu vực giờ số 7</b>.","Nhớ bộ ba số: 24 giờ quay – 24 khu vực giờ – chênh nhau 1 giờ."],mem:"💡 Việt Nam giờ 7 — “7 giờ sáng ăn sáng đi học” là nhớ ngay!"},
+ {s:"geo",t:"Bài 10 Địa lí · Cấu tạo Trái Đất & các mảng kiến tạo",pts:["Cấu tạo từ ngoài vào trong: <b>Vỏ → Man-ti → Nhân</b>.","<b>Vỏ</b>: vật chất chủ yếu ở trạng thái <b>rắn</b>; vỏ lục địa dày trung bình 35 km, vỏ đại dương 7 km; ở đồng bằng ~35 km, vùng núi tới 70 km.","<b>Man-ti</b>: dày khoảng 2900 km, trạng thái từ quánh dẻo đến rắn, nhiệt độ 1500–3700°C.","<b>Nhân</b>: nhiệt độ khoảng <b>5000°C</b> — nóng nhất!","Trên Trái Đất có <b>7 mảng kiến tạo lớn</b>; các mảng di chuyển nhờ tác động của <b>mac-ma trong lớp man-ti</b>."],mem:"💡 “Vỏ – Man-ti – Nhân” như quả trứng: vỏ trứng – lòng trắng – lòng đỏ, càng vào trong càng nóng."},
+ {s:"geo",t:"Bài 11 Địa lí · Nội sinh, ngoại sinh & hiện tượng tạo núi",pts:["<b>Nội sinh</b>: xảy ra <b>trong lòng Trái Đất</b>, làm uốn nếp, đứt gãy, nâng địa hình lên.","<b>Ngoại sinh</b>: xảy ra <b>ở bên ngoài, trên bề mặt Trái Đất</b> (phong hoá, xâm thực, bóc mòn, vận chuyển), có xu hướng san bằng địa hình.","<b>Tạo núi</b> là tác động <b>đồng thời</b> của cả nội sinh và ngoại sinh: nội sinh nâng lên, ngoại sinh bào mòn.","Núi trẻ vẫn tiếp tục cao lên vì ở đó <b>nội sinh mạnh hơn ngoại sinh</b>.","Phân biệt núi – đồi: núi cao trên 500 m, đỉnh nhọn, sườn dốc; đồi không quá 200 m so với xung quanh, đỉnh tròn, sườn thoải."],mem:"💡 Nội = trong = nâng lên; Ngoại = ngoài = san bằng. Núi là “cuộc thi kéo co” giữa hai quá trình này."},
+ {s:"geo",t:"Bài 12 Địa lí · Núi lửa & động đất",pts:["<b>Động đất</b>: rung chuyển đột ngột, mạnh mẽ của vỏ Trái Đất, sinh ra do quá trình nội sinh (dịch chuyển mảng, đứt gãy, núi lửa).","Dấu hiệu báo trước động đất: <b>mực nước giếng thay đổi</b>, nổi bong bóng; động vật hoảng loạn tìm nơi trú ẩn.","<b>Núi lửa</b> phun trào gây thiệt hại người và tài sản, nhưng dung nham phong hoá tạo <b>đất đỏ phì nhiêu</b> rất tốt cho nông nghiệp.","Khoáng sản: năng lượng/nhiên liệu = <b>than đá</b>; kim loại đen = <b>sắt</b> (đồng, chì là kim loại màu)."],mem:"💡 Động đất trong lớp: chui dưới bàn – che đầu cổ – không chạy ra ngoài khi đang rung!"},
+ {s:"geo",t:"Bài 15 Địa lí · Lớp vỏ khí (mục 1, 2)",pts:["Thành phần không khí: <b>Ni-tơ 78% · Ôxy 21% · khí khác 1%</b>.","<b>Tầng đối lưu</b>: không khí xáo trộn mạnh, là nơi sinh ra mây, mưa, gió, bão, sét — ảnh hưởng trực tiếp đến đời sống.","Trong tầng đối lưu, càng lên cao không khí càng loãng, giữ nhiệt kém → nhiệt độ giảm: <b>cứ lên 100 m giảm 0,6°C</b>.","Công thức tính nhanh: số độ giảm = (độ cao ÷ 100) × 0,6. Ví dụ cao 3000 m → giảm 18°C."],mem:"💡 78 – 21 – 1: Ni-tơ “anh cả” 78%, Ôxy 21%, phần còn lại chỉ 1%."}
+];
+var FLASH=[
+ ["Cấu tạo Trái Đất từ ngoài vào trong?","Vỏ → Man-ti → Nhân"],
+ ["Trái Đất chia thành mấy khu vực giờ? Việt Nam ở khu vực giờ số mấy?","24 khu vực giờ · Việt Nam: giờ số 7 · Hai khu vực liền nhau chênh 1 giờ"],
+ ["Thành phần không khí gồm những gì?","Ni-tơ 78% · Ôxy 21% · Hơi nước, khí carbonic và khí khác 1%"],
+ ["Lên cao 100 m, nhiệt độ giảm bao nhiêu?","Giảm 0,6°C (trong tầng đối lưu)"],
+ ["Trên Trái Đất có mấy mảng kiến tạo lớn? Vì sao chúng di chuyển?","7 mảng lớn · Di chuyển do tác động của mac-ma trong lớp man-ti"],
+ ["Nội sinh khác ngoại sinh thế nào?","Nội sinh: trong lòng Trái Đất, nâng địa hình lên · Ngoại sinh: trên bề mặt, san bằng địa hình"],
+ ["Ghép sông với nền văn minh: Nin – Ti-gơ-rơ/Ơ-phơ-rát – Ấn/Hằng – Hoàng Hà","Nin → Ai Cập · Ti-gơ-rơ & Ơ-phơ-rát → Lưỡng Hà · Ấn & Hằng → Ấn Độ · Hoàng Hà → Trung Quốc"],
+ ["Hệ đếm cơ số 60 là của ai?","Cư dân Lưỡng Hà cổ đại"],
+ ["Chữ viết sớm nhất của Trung Quốc tên là gì?","Giáp cốt văn — chữ khắc trên mai rùa, xương thú"],
+ ["Công trình nổi tiếng của Lưỡng Hà là gì?","Vườn treo Ba-bi-lon (+ bộ luật Ha-mu-ra-bi khắc trên cột đá)"],
+ ["Kim tự tháp Kê-ốp có gì đặc biệt?","Lớn nhất Ai Cập · Đáy hình vuông cạnh 230 m · Đá tảng nặng 2,5–30 tấn → trình độ kiến trúc, kĩ thuật rất cao"],
+ ["Ai thống nhất Ai Cập cổ đại?","Vua Mê-nét"],
+ ["Kim loại đầu tiên con người sử dụng (~3500 năm TCN)?","Đồng đỏ"],
+ ["Phân biệt núi và đồi trong 1 câu?","Núi: trên 500 m, đỉnh nhọn, sườn dốc · Đồi: không quá 200 m so với xung quanh, đỉnh tròn, sườn thoải"],
+ ["Dấu hiệu báo trước động đất?","Mực nước giếng thay đổi, nổi bong bóng · Động vật hoảng loạn tìm nơi trú ẩn"],
+ ["Tầng đối lưu là nơi sinh ra những hiện tượng gì?","Mây, mưa, gió, bão, sét — các hiện tượng thời tiết"]
+];
+var MCQ=[
+ /* ĐỊA LÍ */
+ {s:"geo",q:"Cấu tạo của Trái Đất từ ngoài vào trong gồm:",o:["Nhân, vỏ, man-ti","Vỏ, man-ti, nhân","Man-ti, nhân, vỏ","Vỏ, nhân, man-ti"],c:1,e:"Thứ tự ngoài → trong: Vỏ → Man-ti → Nhân. Nhớ hình quả trứng: vỏ, lòng trắng, lòng đỏ."},
+ {s:"geo",q:"Nguyên nhân làm cho các địa mảng di chuyển là do:",o:["Hoạt động của gió","Ánh sáng mặt trời","Vận động của nước biển","Tác động của mac-ma trong lớp man-ti"],c:3,e:"Mac-ma nóng trong man-ti chuyển động, kéo theo các mảng kiến tạo phía trên."},
+ {s:"geo",q:"Việt Nam nằm ở khu vực giờ số mấy?",o:["7","8","9","10"],c:0,e:"Việt Nam thuộc khu vực giờ số 7."},
+ {s:"geo",q:"Thời gian Trái Đất tự quay quanh trục hết một vòng được quy ước là:",o:["23 giờ","24 giờ","25 giờ","26 giờ"],c:1,e:"Một vòng tự quay = 24 giờ = một ngày đêm."},
+ {s:"geo",q:"Ý nào đúng khi nói về quá trình nội sinh?",o:["Xảy ra trong lòng Trái Đất","Phá vỡ, san bằng địa hình","Bồi tụ tạo đồng bằng","Di chuyển vật liệu đến nơi khác"],c:0,e:"Nội sinh = bên trong lòng Trái Đất (uốn nếp, đứt gãy, nâng lên). San bằng/bồi tụ là việc của ngoại sinh."},
+ {s:"geo",q:"Ý nào đúng khi nói về hiện tượng tạo núi?",o:["Chỉ do núi lửa tạo thành","Được tạo thành do ngoại sinh","Nội sinh và ngoại sinh tác động đồng thời","Xảy ra trên bề mặt, có xu hướng san bằng"],c:2,e:"Nội sinh nâng núi lên, ngoại sinh đồng thời bào mòn — hai quá trình diễn ra cùng lúc."},
+ {s:"geo",q:"Hai khu vực giờ liền nhau chênh nhau mấy giờ?",o:["1 giờ","2 giờ","3 giờ","4 giờ"],c:0,e:"Mỗi khu vực giờ rộng 15° kinh tuyến, liền nhau chênh đúng 1 giờ."},
+ {s:"geo",q:"Người ta chia bề mặt Trái Đất thành bao nhiêu khu vực giờ?",o:["20","21","23","24"],c:3,e:"24 khu vực giờ tương ứng 24 giờ trong một vòng tự quay."},
+ {s:"geo",q:"Lớp có trạng thái từ quánh dẻo đến rắn, dày 2900 km, nhiệt độ 1500°C – 3700°C là:",o:["Vỏ Trái Đất","Thạch quyển","Man-ti","Nhân Trái Đất"],c:2,e:"Đó là lớp man-ti — lớp giữa, dày nhất (~2900 km)."},
+ {s:"geo",q:"Nhân Trái Đất có nhiệt độ khoảng:",o:["1000°C","1500°C","3700°C","5000°C"],c:3,e:"Nhân là nơi nóng nhất: khoảng 5000°C."},
+ {s:"geo",q:"Một trong những dấu hiệu trước khi động đất xảy ra là:",o:["Mực nước giếng thay đổi","Mưa lớn","Lũ quét","Hạn hán"],c:0,e:"Nước giếng thay đổi bất thường, nổi bong bóng; động vật hoảng loạn — đó là dấu hiệu cảnh báo."},
+ {s:"geo",q:"Vì sao những vùng núi trẻ vẫn tiếp tục được nâng cao?",o:["Ngoại sinh mạnh hơn nội sinh","Nội sinh mạnh hơn ngoại sinh","Không chịu tác động của ngoại sinh","Không chịu tác động của nội sinh"],c:1,e:"Núi trẻ cao thêm vì lực nâng (nội sinh) vẫn thắng lực bào mòn (ngoại sinh)."},
+ {s:"geo",q:"Vật chất ở lớp vỏ Trái Đất tồn tại chủ yếu ở trạng thái nào?",o:["Rắn","Lỏng","Khí","Quánh dẻo"],c:0,e:"Vỏ Trái Đất chủ yếu là đá rắn. Quánh dẻo là trạng thái của man-ti."},
+ {s:"geo",q:"Khoáng sản nào thuộc nhóm khoáng sản năng lượng (nhiên liệu)?",o:["Sắt","Đồng","Đá vôi","Than đá"],c:3,e:"Than đá đốt cháy sinh năng lượng → nhóm nhiên liệu. Sắt/đồng là kim loại, đá vôi là phi kim loại."},
+ {s:"geo",q:"Khoáng sản nào thuộc nhóm khoáng sản kim loại đen?",o:["Sắt","Đồng","Chì","Thạch anh"],c:0,e:"Kim loại đen: sắt (và mangan, crôm…). Đồng, chì là kim loại màu."},
+ {s:"geo",q:"Quá trình ngoại sinh là những quá trình xảy ra ở đâu?",o:["Trong lòng Trái Đất","Trong lớp nhân","Ở bên ngoài, trên bề mặt Trái Đất","Trong lớp man-ti"],c:2,e:"Ngoại sinh diễn ra trên bề mặt: phong hoá, xâm thực, bóc mòn, vận chuyển, bồi tụ."},
+ {s:"geo",q:"Trên Trái Đất có mấy mảng kiến tạo lớn?",o:["5","6","7","8"],c:2,e:"Có 7 mảng kiến tạo lớn."},
+ {s:"geo",q:"Sự rung chuyển đột ngột, mạnh mẽ của vỏ Trái Đất từ một điểm dưới sâu trong lòng đất là hiện tượng:",o:["Núi lửa","Động đất","Sóng thần","Lũ lụt"],c:1,e:"Đó chính là động đất — rung chuyển đột ngột, mạnh mẽ của vỏ Trái Đất."},
+ /* LỊCH SỬ */
+ {s:"his",q:"Việc sử dụng công cụ bằng kim loại đã mang lại kết quả trực tiếp nào trong sản xuất?",o:["Làm giảm diện tích trồng trọt","Nâng cao năng suất lao động","Kinh tế công nghiệp phát triển","Xoá bỏ mọi nghề thủ công"],c:1,e:"Công cụ kim loại cứng, sắc hơn đá → làm nhanh và nhiều hơn → năng suất lao động tăng."},
+ {s:"his",q:"Ở Việt Nam, cư dân ở các vùng nào đã biết tới đồ đồng từ khoảng 4000 năm trước?",o:["Chỉ vùng ven biển miền Trung","Bắc Bộ, Trung Bộ và Nam Bộ","Chỉ vùng Tây Nguyên","Chỉ đồng bằng sông Hồng"],c:1,e:"Cả ba miền Bắc Bộ, Trung Bộ và Nam Bộ đều đã biết tới đồ đồng từ khoảng 4000 năm trước."},
+ {s:"his",q:"Nền văn hoá Đồng Nai ở khu vực nào của Việt Nam hiện nay?",o:["Bắc Bộ","Trung Bộ","Nam Bộ","Tây Nguyên"],c:2,e:"Văn hoá Đồng Nai thuộc khu vực Nam Bộ."},
+ {s:"his",q:"Xã hội nguyên thuỷ tan rã là do:",o:["Sự phân hoá giàu – nghèo trong xã hội","Sự chuyên môn hoá trong sản xuất","Con người có quan hệ bình đẳng","Công cụ bằng đá phổ biến"],c:0,e:"Có của dư thừa → phân hoá giàu – nghèo → xã hội nguyên thuỷ tan rã, nhà nước dần ra đời."},
+ {s:"his",q:"Khoảng 3500 năm TCN, con người phát hiện và sử dụng loại kim loại nào đầu tiên?",o:["Sắt","Đồng đỏ","Đồng thau","Vàng"],c:1,e:"Đồng đỏ là kim loại đầu tiên (khoảng 3500 năm TCN), vì dễ phát hiện và dễ nung chảy."},
+ {s:"his",q:"Nhà nước Ai Cập cổ đại được hình thành tại lưu vực của dòng sông nào?",o:["Sông Nin","Sông Ấn","Sông Hằng","Sông Ti-gơ-rơ"],c:0,e:"Ai Cập = sông Nin. Sông Nin bồi đắp phù sa, cho nước và đường giao thông."},
+ {s:"his",q:"Lưỡng Hà là tên gọi vùng đất giữa hai con sông nào?",o:["Hoàng Hà và Trường Giang","Sông Ấn và Hằng","Ơ-phơ-rát và Ti-gơ-rơ","Sông Hồng và Đà"],c:2,e:"“Lưỡng Hà” nghĩa là “giữa hai sông”: Ti-gơ-rơ và Ơ-phơ-rát."},
+ {s:"his",q:"Vị vua nào đã thống nhất các công xã, lập nên nhà nước Ai Cập cổ đại?",o:["Mê-nét","Ha-mu-ra-bi","Pê-ri-clét","Ốc-ta-vi-út"],c:0,e:"Vua Mê-nét thống nhất Ai Cập. Ha-mu-ra-bi là vua Ba-bi-lon ở Lưỡng Hà."},
+ {s:"his",q:"Hệ đếm lấy số 60 làm cơ sở là thành tựu văn hoá của cư dân:",o:["Ai Cập cổ đại","Ấn Độ cổ đại","Trung Quốc cổ đại","Lưỡng Hà cổ đại"],c:3,e:"Cơ số 60 của Lưỡng Hà còn sống đến nay: 60 phút = 1 giờ, 60 giây = 1 phút!"},
+ {s:"his",q:"Nhà nước được thành lập ở Ai Cập, Lưỡng Hà thời cổ đại là:",o:["Nhà nước quân chủ chuyên chế","Nhà nước cộng hoà","Nhà nước dân chủ chủ nô","Nhà nước dân chủ"],c:0,e:"Vua đứng đầu, nắm mọi quyền hành → quân chủ chuyên chế."},
+ {s:"his",q:"Công trình kiến trúc nổi tiếng của cư dân Lưỡng Hà cổ đại là:",o:["Kim tự tháp Kê-ốp","Vườn treo Ba-bi-lon","Đền Pác-tê-nông","Đấu trường Cô-lô-dê"],c:1,e:"Vườn treo Ba-bi-lon là của Lưỡng Hà. Kim tự tháp là Ai Cập; Pác-tê-nông là Hy Lạp; Cô-lô-dê là La Mã."},
+ {s:"his",q:"Việc hình thành bên các dòng sông đã mang lại thuận lợi gì cho Ai Cập và Lưỡng Hà cổ đại?",o:["Sớm hình thành nhà nước cổ đại","Tránh được chiến tranh xâm lược","Trở thành trung tâm buôn bán lớn","Kinh tế nông nghiệp phát triển"],c:3,e:"Sông cho nước tưới + phù sa màu mỡ → nông nghiệp phát triển, đó là thuận lợi trực tiếp nhất."},
+ {s:"his",q:"Đặc điểm chung về kinh tế của người Ai Cập và Lưỡng Hà cổ đại là:",o:["Nông nghiệp chuyên canh trong đồn điền lớn","Buôn bán trên đường bộ xuyên lục địa Á – Âu","Nông nghiệp gắn với xây dựng hệ thống thuỷ lợi","Buôn bán qua cảng biển Địa Trung Hải"],c:2,e:"Cả hai đều phải trị thuỷ, làm thuỷ lợi để trồng trọt bên các dòng sông lớn."},
+ {s:"his",q:"Điều kiện tự nhiên của La Mã cổ đại thuận lợi cho sự phát triển của ngành kinh tế nào?",o:["Nông nghiệp trồng lúa nước","Khai thác lâm sản","Buôn bán qua đường biển","Trồng cây gia vị"],c:2,e:"La Mã ở bán đảo I-ta-li-a, gần Địa Trung Hải → thuận lợi cho buôn bán đường biển."},
+ {s:"his",q:"Nơi khởi phát của nền văn minh La Mã cổ đại là:",o:["Bán đảo Đông Dương","Bán đảo Nam Á","Bán đảo I-ta-li-a","Bán đảo Ban-căng"],c:2,e:"La Mã khởi phát trên bán đảo I-ta-li-a (nước Ý ngày nay). Ban-căng là của Hy Lạp."},
+ {s:"his",q:"Lãnh thổ Hy Lạp cổ đại chủ yếu nằm ở:",o:["Bán đảo I-ta-li-a","Bán đảo Nam Âu","Bán đảo Đông Dương","Bán đảo Ban-căng"],c:3,e:"Hy Lạp cổ đại nằm ở bán đảo Ban-căng, phía nam châu Âu."},
+ {s:"his",q:"Nội dung nào KHÔNG đúng về điều kiện tự nhiên của Hy Lạp cổ đại?",o:["Địa hình bị chia cắt bởi núi, biển","Đất đai canh tác ít và không màu mỡ","Đường bờ biển dài, nhiều vũng vịnh","Có các đồng bằng màu mỡ, rộng lớn"],c:3,e:"Hy Lạp đất ít và không màu mỡ, KHÔNG có đồng bằng rộng lớn màu mỡ — đáp án D là ý sai về Hy Lạp."},
+ {s:"his",q:"Điểm giống nhau giữa điều kiện tự nhiên của Hy Lạp và La Mã cổ đại là gì?",o:["Có nhiều đồng bằng rộng lớn, màu mỡ","Có đường bờ biển dài, nhiều vũng, vịnh","Có khí hậu nhiệt đới ẩm gió mùa","Địa hình bằng phẳng, ít bị chia cắt"],c:1,e:"Cả hai đều giáp Địa Trung Hải với bờ biển dài, nhiều vũng vịnh → cùng thuận lợi cho giao thương biển."}
+];
+var DS=[
+ {s:"geo",t:"Câu Đ–S Địa lí 1 · Động đất",txt:"Động đất là các rung chuyển đột ngột, mạnh mẽ của vỏ Trái Đất, chủ yếu do hoạt động của núi lửa, sự dịch chuyển các mảng kiến tạo hoặc sự đứt gãy trong vỏ Trái Đất gây ra. Có dấu hiệu báo trước như: mực nước giếng thay đổi, nổi bong bóng; động vật hoảng loạn tìm nơi trú ẩn…",items:[["Động đất là các rung chuyển đột ngột, mạnh mẽ của vỏ Trái Đất.",1],["Động đất sinh ra do quá trình nội sinh.",1],["Động đất có thể ảnh hưởng đến cả những khu vực nằm ngoài nơi phát sinh rung chấn.",1],["Những biến đổi bất thường của mực nước giếng hoặc hành vi động vật không có giá trị cảnh báo trước động đất.",0]],e:"Ý d SAI: chính những dấu hiệu đó là tín hiệu cảnh báo quý giá trước động đất."},
+ {s:"geo",t:"Câu Đ–S Địa lí 2 · Núi lửa",txt:"Núi lửa phun trào gây thiệt hại cho các vùng lân cận. Tro bụi và dung nham vùi lấp thành thị, làng mạc, ruộng nương, gây thiệt hại về người và tài sản. Tuy nhiên, các vùng đất đỏ phì nhiêu do dung nham bị phong hoá lại rất thuận lợi cho sản xuất nông nghiệp.",items:[["Núi lửa phun trào gây thiệt hại về người và tài sản cho các vùng lân cận.",1],["Tro bụi và dung nham núi lửa không ảnh hưởng đến thành thị, làng mạc, ruộng nương.",0],["Sau một thời gian, vật liệu núi lửa bị phong hoá có thể tạo điều kiện thuận lợi cho nông nghiệp.",1],["Những vùng chịu ảnh hưởng của núi lửa thường không có điều kiện thuận lợi để phát triển nông nghiệp.",0]],e:"Núi lửa “hai mặt”: hại trước mắt, nhưng dung nham phong hoá thành đất đỏ rất tốt cho cây trồng."},
+ {s:"geo",t:"Câu Đ–S Địa lí 3 · Khí quyển & tầng đối lưu",txt:"Không khí trong tầng đối lưu bị xáo trộn mạnh và thường xuyên. Tầng đối lưu là nơi sinh ra hầu hết các hiện tượng thời tiết như: mây, mưa, gió, bão, sét… Càng lên cao, không khí càng loãng, giữ nhiệt kém nên nhiệt độ giảm dần. Trung bình cứ lên cao 100 m, nhiệt độ giảm 0,6°C.",items:[["Không khí trong tầng đối lưu bị xáo trộn mạnh và thường xuyên.",1],["Tầng đối lưu là nơi sinh ra các hiện tượng cực quang.",0],["Càng lên cao trong tầng đối lưu, nhiệt độ càng giảm vì không khí loãng, giữ nhiệt kém.",1],["Nếu nhiệt độ ở chân núi là 30°C thì ở độ cao 1500 m, nhiệt độ khoảng 23°C.",0]],e:"Ý d SAI: 1500 m → giảm 15 × 0,6 = 9°C → còn 30 − 9 = 21°C, không phải 23°C. Ý b SAI: cực quang không sinh ra ở tầng đối lưu."},
+ {s:"his",t:"Câu Đ–S Lịch sử 1 · Chữ viết Lưỡng Hà",txt:"“Khai quật những thành thị Lưỡng Hà, người ta tìm được hàng trăm cuốn sách cổ bằng đất sét với nội dung hết sức phong phú… Cột đá khắc bộ luật Ha-mu-ra-bi được tìm thấy năm 1902 là văn kiện có giá trị đặc biệt.”",items:[["Người Lưỡng Hà cổ đại đã sáng tạo ra chữ viết.",1],["Người Lưỡng Hà cổ đại viết chữ trên giấy pa-pi-rút.",0],["Bộ luật Ha-mu-ra-bi là văn kiện duy nhất có giá trị của Lưỡng Hà cổ đại.",0],["Văn minh Lưỡng Hà đã có nhiều đóng góp trực tiếp cho sự phát triển của nhiều lĩnh vực trong văn minh thế giới.",1]],e:"Ý b SAI: Lưỡng Hà viết trên đất sét; giấy pa-pi-rút là của Ai Cập. Ý c SAI: ngoài luật Ha-mu-ra-bi còn rất nhiều văn kiện giá trị khác."},
+ {s:"his",t:"Câu Đ–S Lịch sử 2 · Văn minh Ai Cập",txt:"“Có thể nói nền văn minh Ai Cập là một trong những nền văn minh cổ nhất và phát triển rực rỡ của thế giới cổ đại… văn hoá Ai Cập phát triển hết sức phong phú, đa dạng, độc đáo và đạt được những thành tựu quan trọng, cống hiến to lớn vào kho tàng văn hoá chung của loài người.”",items:[["Ai Cập là một trong những nơi đầu tiên xuất hiện nền văn minh của nhân loại.",1],["Văn hoá Ai Cập cổ đại phát triển phong phú, đa dạng và độc đáo.",1],["Ai Cập cổ đại đã để lại nhiều di sản văn hoá vật chất và tinh thần cho nhân loại.",1],["Các di sản của văn minh Ai Cập cổ đại đã bị huỷ hoại hoàn toàn theo thời gian.",0]],e:"Ý d SAI: kim tự tháp, tượng, chữ tượng hình… vẫn còn đến ngày nay."},
+ {s:"his",t:"Câu Đ–S Lịch sử 3 · Kim tự tháp Kê-ốp",txt:"“Kim tự tháp Kê-ốp xây thành hình tháp chóp, đáy là một hình vuông mỗi cạnh 230 m, bốn mặt là những hình tam giác… Toàn bộ được xây bằng những tảng đá vôi mài nhẵn, mỗi tảng nặng 2,5 tấn và có tảng nặng 30 tấn.”",items:[["Kim tự tháp Kê-ốp là một trong những công trình kiến trúc tiêu biểu của Ai Cập cổ đại.",1],["Kim tự tháp Kê-ốp có đáy hình chữ nhật, mỗi cạnh dài 230 m.",0],["Dùng những khối đá 2,5–30 tấn cho thấy người Ai Cập có trình độ kĩ thuật xây dựng còn rất hạn chế.",0],["Từ Kim tự tháp Kê-ốp, có thể thấy người Ai Cập đạt trình độ cao về kiến trúc, kĩ thuật và tổ chức lao động.",1]],e:"Ý b SAI: đáy là hình VUÔNG. Ý c SAI: vận chuyển và xếp được đá 30 tấn chứng tỏ kĩ thuật rất CAO."},
+ {s:"his",t:"Câu Đ–S Lịch sử 4 · Tôn giáo ở Ấn Độ",txt:"“Không có một đất nước nào mà tôn giáo lại có thế lực và tầm quan trọng như ở Ấn Độ. Người Hin-đu sở dĩ chấp nhận sự thống trị hết lần này đến lần khác, một phần vì đối với họ, vấn đề cốt yếu là tôn giáo chứ không phải chính trị…”",items:[["Ấn Độ là quê hương của tất cả các tôn giáo lớn trên thế giới.",0],["Trong lịch sử, Ấn Độ không bị ngoại bang xâm lược và thống trị.",0],["Đoạn tư liệu cho thấy sức mạnh to lớn của tôn giáo ở Ấn Độ.",1],["Một số tôn giáo ở Ấn Độ có ảnh hưởng đến các quốc gia Đông Nam Á, trong đó có Việt Nam.",1]],e:"Ý a SAI: Ấn Độ là quê hương của nhiều tôn giáo lớn (Hin-đu, Phật giáo…) nhưng không phải TẤT CẢ. Ý b SAI: Ấn Độ từng bị ngoại bang xâm lược, thống trị nhiều lần."},
+ {s:"his",t:"Câu Đ–S Lịch sử 5 · Chữ viết Ấn Độ",txt:"“Chữ viết cổ nhất của người Ấn Độ khắc trên các con dấu, phát hiện ở lưu vực sông Ấn, có từ hơn 2000 năm TCN. Khoảng thế kỉ VII TCN, chữ Phạn (San-xkrít) ra đời dựa trên việc cải biên những chữ viết cổ trước đó. Đây là cơ sở của nhiều loại chữ viết ở Ấn Độ và Đông Nam Á sau này.”",items:[["Chữ viết cổ nhất của người Ấn Độ có niên đại từ hơn 2000 năm TCN.",1],["Chữ Phạn ra đời khoảng thế kỉ VII TCN, cải biên từ các loại chữ viết cổ trước đó.",1],["Chữ viết của cư dân Ấn Độ cổ đại ra đời chỉ nhằm phục vụ nhu cầu ghi chép.",0],["Chữ Phạn là cơ sở để cư dân Chăm-pa và Khơ-me cổ sáng tạo chữ viết riêng của dân tộc mình.",1]],e:"Ý c SAI: chữ viết còn phục vụ tôn giáo, văn học, luật pháp… chứ không “chỉ” để ghi chép."},
+ {s:"his",t:"Câu Đ–S Lịch sử 6 · Hình học Ấn Độ",txt:"“Về hình học, người Ấn Độ cổ đại đã biết tính diện tích hình vuông, hình chữ nhật, hình tam giác và hình đa giác. Người Ấn Độ cũng đã biết được quan hệ giữa các cạnh của tam giác vuông.”",items:[["Người Ấn Độ cổ đại đã biết tính diện tích hình vuông, chữ nhật, tam giác và đa giác.",1],["Người Ấn Độ cổ đại chưa biết về mối quan hệ giữa các cạnh của tam giác vuông.",0],["Cư dân Ấn Độ cổ đại đạt được những thành tựu đáng kể trong lĩnh vực hình học.",1],["Một số thành tựu toán học của Ấn Độ cổ đại đến nay chúng ta vẫn đang sử dụng rộng rãi.",1]],e:"Ý b SAI: tư liệu nói rõ họ ĐÃ biết quan hệ giữa các cạnh của tam giác vuông."}
+];
+var SHORT=[
+ {q:"Vỏ lục địa dày trung bình 35 km, vỏ đại dương dày 7 km. Vỏ lục địa dày hơn vỏ đại dương bao nhiêu km?",a:28,tol:0,h:"Phép tính: 35 − 7 = 28 (km). Chỉ ghi số: 28"},
+ {q:"Độ dày vỏ Trái Đất ở đồng bằng là 35 km, ở vùng núi là 70 km. Ở vùng núi, vỏ Trái Đất dày gấp mấy lần vùng đồng bằng?",a:2,tol:0,h:"Phép tính: 70 ÷ 35 = 2 (lần)."},
+ {q:"Vỏ Trái Đất chiếm khoảng 1% thể tích Trái Đất. Giả sử thể tích Trái Đất là 1000 đơn vị, hãy tính thể tích của vỏ Trái Đất.",a:10,tol:0,h:"Phép tính: 1000 × 1% = 10 (đơn vị thể tích)."},
+ {q:"Tổng độ dày của vỏ Trái Đất và phần man-ti trên là 120 km. Vỏ Trái Đất dày 35 km. Phần man-ti trên dày bao nhiêu km?",a:85,tol:0,h:"Phép tính: 120 − 35 = 85 (km)."},
+ {q:"Tỉ lệ khí Ni-tơ là 78%, khí Ôxy là 21%. Tỉ lệ khí Ni-tơ gấp bao nhiêu lần tỉ lệ khí Ôxy? (Làm tròn đến một chữ số thập phân)",a:3.7,tol:0.06,h:"Phép tính: 78 ÷ 21 ≈ 3,7 (lần)."},
+ {q:"Tỉ lệ khí Ni-tơ (78%) cao hơn tỉ lệ khí Ôxy (21%) bao nhiêu phần trăm?",a:57,tol:0,h:"Phép tính: 78 − 21 = 57 (%)."},
+ {q:"Nhiệt độ ở chân núi là 18°C. Ở độ cao 3000 m, nhiệt độ khoảng bao nhiêu °C? (Lên 100 m giảm 0,6°C)",a:0,tol:0,h:"3000 m = 30 lần 100 m → giảm 30 × 0,6 = 18°C → 18 − 18 = 0°C."},
+ {q:"Nhiệt độ ở chân núi là 30°C. Ở độ cao 4000 m, nhiệt độ khoảng bao nhiêu °C? (Lên 100 m giảm 0,6°C)",a:6,tol:0,h:"4000 m = 40 lần 100 m → giảm 40 × 0,6 = 24°C → 30 − 24 = 6°C."}
+];
+var ESSAYS=[
+ {s:"his",t:"LS 1 · Tại sao nói “Ai Cập là tặng phẩm của dòng sông”?",pts:["Sông Nin cung cấp nguồn nước dồi dào và nguồn lợi sinh vật phong phú cho cư dân Ai Cập.","Hằng năm sông Nin bồi đắp phù sa, hình thành những đồng bằng rộng lớn, màu mỡ → nông nghiệp phát triển.","Sông Nin là tuyến đường giao thông huyết mạch, kết nối các vùng của Ai Cập.","Kết luận: không có sông Nin thì không có nền văn minh Ai Cập rực rỡ."]},
+ {s:"his",t:"LS 2 · Quá trình hình thành nhà nước của người Lưỡng Hà cổ đại",pts:["Khoảng thiên niên kỉ IV TCN, người Xu-me đã định cư ở hạ lưu sông Ơ-phơ-rát và Ti-gơ-rơ và xây dựng nhà nước.","Sau đó, người Ác-cát, Át-xi-ri, Ba-bi-lon… thay nhau làm chủ ở Lưỡng Hà.","Người đứng đầu nhà nước ở Lưỡng Hà gọi là En-xi."]},
+ {s:"his",t:"LS 3 · Vẽ trục thời gian: Trung Quốc cổ đại đến nhà Tần",pts:["Giai đoạn xã hội nguyên thuỷ trên lưu vực Hoàng Hà.","Nhà Hạ — nhà nước sơ khai đầu tiên.","Nhà Thương — có chữ giáp cốt.","Nhà Chu: Tây Chu → Đông Chu (Xuân Thu → Chiến Quốc, các nước chư hầu tranh giành).","Năm 221 TCN: nhà Tần thống nhất Trung Quốc.","Mẹo vẽ: kẻ một đường thẳng, ghi các mốc theo thứ tự thời gian từ trái sang phải, mốc 221 TCN ở cuối."]},
+ {s:"his",t:"LS 4 · Chứng minh “Trung Quốc là một trong những trung tâm văn minh lớn của thế giới cổ đại”",pts:["Chữ viết ra đời sớm: giáp cốt văn (chữ trên mai rùa, xương thú).","Văn học hình thành sớm: Kinh Thi, Sở Từ.","Tư tưởng phong phú: Nho gia, Pháp gia, Đạo gia, Mặc gia.","Sử học: Xuân Thu, Chiến Quốc sách, Tả truyện.","Khoa học: đặt ra lịch âm – dương.","Y học: chẩn đoán bằng nhìn, nghe, bắt mạch; châm cứu, sắc thuốc; hai bộ sách quý Hoàng Đế nội kinh và Thần Nông bản thảo kinh.","Kĩ thuật đúc đồng đạt đỉnh cao; xây dựng nhiều cung điện, thành quách, lăng mộ."]},
+ {s:"geo",t:"ĐL 1 · Phân biệt núi và đồi + núi ở địa phương (Nha Trang – Khánh Hoà)",pts:["Độ cao: núi nhô cao rõ rệt, thường trên 500 m so với mực nước biển; đồi thấp hơn, không quá 200 m so với vùng đất xung quanh.","Hình thái: núi có đỉnh nhọn, sườn dốc; đồi có đỉnh tròn, sườn thoải.","Một số đỉnh núi ở địa phương: núi Cô Tiên, núi Chín Khúc, Hoàng Ngưu Sơn…","Chúng được xếp vào dạng địa hình núi vì có độ cao lớn, nhô cao rõ rệt so với khu vực xung quanh, sườn tương đối dốc và có đỉnh rõ ràng."],table:true},
+ {s:"geo",t:"ĐL 2 · Tác động đồng thời của nội sinh và ngoại sinh trong hiện tượng tạo núi",pts:["Quá trình nội sinh làm các lớp đất đá bị uốn nếp, đứt gãy và nâng lên, góp phần hình thành núi.","Quá trình ngoại sinh tác động lên địa hình núi qua phong hoá, xâm thực, bóc mòn và vận chuyển vật liệu.","Hai quá trình tác động đồng thời làm địa hình núi không ngừng biến đổi: có nơi núi tiếp tục được nâng cao, có nơi bị bào mòn, hạ thấp.","Nhờ vậy địa hình núi liên tục biến đổi và có hình dạng đa dạng."]},
+ {s:"geo",t:"ĐL 3 · Đang trong lớp học mà có động đất xảy ra, em sẽ làm gì để bảo vệ mình?",pts:["Chui xuống dưới bàn học chắc chắn, cúi thấp người, che chắn đầu và cổ.","Tránh xa cửa kính và những vật dễ rơi, đổ.","Không chạy ra ngoài hoặc xuống cầu thang khi mặt đất đang rung lắc.","Khi rung lắc dừng lại, sơ tán theo hướng dẫn của giáo viên đến nơi an toàn."]}
+];
+/* ============ TRẠNG THÁI — tự động lưu trên máy này (localStorage) ============ */
+var knownCards={}, mcqAns={}, mcqOrder=[], dsPick={}, dsDone={}, shortDone={}, essayKnown={}, errMap={};
+/* ============ LƯU & KHÔI PHỤC TIẾN ĐỘ ============ */
+var SAVE_KEY="onthi_lsdl6_cki_v1";
+function saveProgress(){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify({knownCards:knownCards, mcqAns:mcqAns, dsPick:dsPick, dsDone:dsDone, shortDone:shortDone, essayKnown:essayKnown, errMap:errMap})); }catch(e){}
+}
+function loadProgress(){
+  try{ var raw=localStorage.getItem(SAVE_KEY); if(!raw)return; var d=JSON.parse(raw);
+    if(d.knownCards)knownCards=d.knownCards;
+    if(d.mcqAns)mcqAns=d.mcqAns;
+    if(d.dsPick)dsPick=d.dsPick;
+    if(d.dsDone)dsDone=d.dsDone;
+    if(d.shortDone)shortDone=d.shortDone;
+    if(d.essayKnown)essayKnown=d.essayKnown;
+    if(d.errMap)errMap=d.errMap;
+  }catch(e){}
+}
+loadProgress();
+var flashOrder=[], flashPos=0, flipped=false;
+var examTimer=null, examQs=[], examAns={}, examLeft=0, examDone=false;
+function $(id){return document.getElementById(id)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function go(v){
+  var vs=document.querySelectorAll("section.view");for(var i=0;i<vs.length;i++)vs[i].classList.remove("on");
+  $("v-"+v).classList.add("on");
+  var nb=document.querySelectorAll("#mainNav .navbtn");for(var j=0;j<nb.length;j++)nb[j].classList.toggle("on",nb[j].getAttribute("data-v")===v);
+  window.scrollTo({top:0,behavior:"smooth"}); updateProgress();
+}
+document.getElementById("mainNav").addEventListener("click",function(e){var b=e.target.closest(".navbtn");if(b)go(b.getAttribute("data-v"))});
+function addErr(key,label,correct){ if(!errMap[key]){errMap[key]={label:label,correct:correct};} renderErrs(); updateProgress(); }
+function removeErr(key){ if(errMap[key]){delete errMap[key]; renderErrs(); updateProgress();} }
+function updateProgress(){
+  var kc=Object.keys(knownCards).filter(function(k){return knownCards[k]}).length;
+  var mc=Object.keys(mcqAns).filter(function(k){return mcqAns[k]===true}).length;
+  var dsOk=0; Object.keys(dsDone).forEach(function(g){ DS[g].items.forEach(function(it,ii){ if(dsPick[g+"_"+ii]===it[1]) dsOk++; }); });
+  var sh=Object.keys(shortDone).filter(function(k){return shortDone[k]}).length;
+  var es=Object.keys(essayKnown).filter(function(k){return essayKnown[k]}).length;
+  var total=16+36+36+8+7, done=kc+mc+dsOk+sh+es, pct=Math.round(done/total*100);
+  $("progPct").textContent=pct+"%"; $("progBar").style.width=pct+"%";
+  $("stCard").textContent=kc+"/16"; $("stMcq").textContent=mc+"/36"; $("stErr").textContent=Object.keys(errMap).length;
+  $("flashKnown").textContent=kc;
+  var msg = pct===0 ? "Bắt đầu bằng “Học bài” để nắm ý chính, rồi lật thẻ nhớ nhé!" :
+    pct<40 ? "Tốt lắm! Cứ học tiếp theo lộ trình: Học bài → Thẻ nhớ → Luyện câu hỏi." :
+    pct<75 ? "Đã đi được hơn nửa đường rồi. Nhớ ghé “Sổ lỗi sai” để vá lỗ hổng nhé!" :
+    pct<100 ? "Sắp về đích! Làm một bài Thi thử bấm giờ để kiểm tra sức bền nào." :
+    "Xuất sắc! Con đã ôn hết toàn bộ đề cương. Trước ngày thi chỉ cần xem lại Sổ lỗi sai thôi!";
+  $("progMsg").textContent=msg;
+  var sc=$("mcqScore"); if(sc) sc.textContent = Object.keys(mcqAns).length? ("Đúng "+mc+"/36 câu đã làm") : "";
+  saveProgress();
+}
+/* ============ HỌC BÀI ============ */
+(function(){
+  var h="";
+  LESSONS.forEach(function(L){
+    h+='<div class="card lesson"><span class="tag '+(L.s==="geo"?"geo":"his")+'">'+(L.s==="geo"?"🌏 ĐỊA LÍ":"🏺 LỊCH SỬ")+'</span><h3>'+L.t+'</h3><ul>';
+    L.pts.forEach(function(p){h+="<li>"+p+"</li>"});
+    h+='</ul><div class="mem">'+L.mem+'</div></div>';
+  });
+  $("lessons").innerHTML=h;
+})();
+/* ============ THẺ NHỚ ============ */
+flashOrder=FLASH.map(function(_,i){return i});
+function showCard(){
+  var idx=flashOrder[flashPos]; flipped=false; $("flashInner").classList.remove("flip");
+  setTimeout(function(){ $("flashQ").textContent=FLASH[idx][0]; $("flashA").textContent=FLASH[idx][1]; }, flipped?0:0);
+  $("flashQ").textContent=FLASH[idx][0]; $("flashA").textContent=FLASH[idx][1];
+  $("flashIdx").textContent=flashPos+1;
+}
+$("flashInner").addEventListener("click",function(){ flipped=!flipped; this.classList.toggle("flip",flipped); });
+$("flashInner").addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault(); this.click();} });
+$("btnKnow").addEventListener("click",function(){ knownCards[flashOrder[flashPos]]=true; nextCard(); updateProgress(); });
+$("btnNotKnow").addEventListener("click",function(){ knownCards[flashOrder[flashPos]]=false; nextCard(); updateProgress(); });
+function nextCard(){ flashPos=(flashPos+1)%flashOrder.length; showCard(); }
+$("btnNextCard").addEventListener("click",nextCard);
+$("btnPrevCard").addEventListener("click",function(){ flashPos=(flashPos-1+flashOrder.length)%flashOrder.length; showCard(); });
+$("btnShuffleCard").addEventListener("click",function(){ shuffle(flashOrder); flashPos=0; showCard(); });
+showCard();
+/* ============ TRẮC NGHIỆM ============ */
+mcqOrder=MCQ.map(function(_,i){return i});
+function renderMcq(){
+  var h="";
+  mcqOrder.forEach(function(qi,pos){
+    var Q=MCQ[qi];
+    h+='<div class="card"><span class="tag '+(Q.s==="geo"?"geo":"his")+'">'+(Q.s==="geo"?"🌏 ĐỊA LÍ":"🏺 LỊCH SỬ")+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    Q.o.forEach(function(op,oi){
+      var cls="opt", dis="";
+      if(mcqAns.hasOwnProperty(qi)){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(mcqAns["pick_"+qi]===oi)cls+=" wrong"; }
+      h+='<button class="'+cls+'" data-q="'+qi+'" data-o="'+oi+'"'+dis+'>'+String.fromCharCode(65+oi)+'. '+op+'</button>';
+    });
+    h+='</div><div class="explain'+(mcqAns.hasOwnProperty(qi)?" show":"")+'" id="ex-'+qi+'">💡 '+Q.e+'</div></div>';
+  });
+  $("mcqList").innerHTML=h;
+}
+$("mcqList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||b.disabled)return;
+  var qi=+b.getAttribute("data-q"), oi=+b.getAttribute("data-o"), Q=MCQ[qi];
+  mcqAns["pick_"+qi]=oi; mcqAns[qi]=(oi===Q.c);
+  if(oi===Q.c) removeErr("mcq"+qi); else addErr("mcq"+qi, Q.q, Q.o[Q.c]);
+  renderMcq(); updateProgress();
+});
+$("btnShuffleMcq").addEventListener("click",function(){ shuffle(mcqOrder); renderMcq(); window.scrollTo({top:0,behavior:"smooth"}); });
+$("btnResetMcq").addEventListener("click",function(){ mcqAns={}; MCQ.forEach(function(_,i){removeErr("mcq"+i)}); renderMcq(); updateProgress(); });
+renderMcq();
+/* ============ ĐÚNG – SAI ============ */
+(function(){
+  var h="";
+  DS.forEach(function(G,gi){
+    h+='<div class="card"><span class="tag '+(G.s==="geo"?"geo":"his")+'">'+(G.s==="geo"?"🌏 ĐỊA LÍ":"🏺 LỊCH SỬ")+'</span><p class="qtext">'+G.t+'</p><p style="font-size:15px;background:var(--bg);border-radius:10px;padding:10px">'+G.txt+'</p>';
+    G.items.forEach(function(it,ii){
+      h+='<div class="dsitem"><p><b>'+String.fromCharCode(97+ii)+')</b> '+it[0]+' <span class="res" id="dsr-'+gi+'-'+ii+'"></span></p><div class="dsbtns"><button class="dsbtn" data-g="'+gi+'" data-i="'+ii+'" data-v="1">Đúng</button><button class="dsbtn" data-g="'+gi+'" data-i="'+ii+'" data-v="0">Sai</button></div></div>';
+    });
+    h+='<div class="btnrow"><button class="btn small" data-check="'+gi+'">Kiểm tra câu này</button></div><div class="explain" id="dsex-'+gi+'">💡 '+G.e+'</div></div>';
+  });
+  $("dsList").innerHTML=h;
+})();
+$("dsList").addEventListener("click",function(e){
+  var b=e.target.closest(".dsbtn");
+  if(b){ var g=b.getAttribute("data-g"),i=b.getAttribute("data-i"),v=+b.getAttribute("data-v"); dsPick[g+"_"+i]=v;
+    var sibs=b.parentElement.querySelectorAll(".dsbtn"); sibs.forEach(function(x){x.classList.remove("selT","selF")});
+    b.classList.add(v===1?"selT":"selF"); saveProgress(); return; }
+  var c=e.target.closest("[data-check]");
+  if(c){ var gi=+c.getAttribute("data-check"); dsDone[gi]=true; var allOk=true;
+    DS[gi].items.forEach(function(it,ii){
+      var r=$("dsr-"+gi+"-"+ii), pick=dsPick[gi+"_"+ii];
+      if(pick===undefined){ r.textContent="· chưa chọn"; r.className="res no"; allOk=false; }
+      else if(pick===it[1]){ r.textContent="✓ Đúng rồi!"; r.className="res ok"; removeErr("ds"+gi+"_"+ii); }
+      else { r.textContent="✗ Sai — đáp án: "+(it[1]===1?"Đúng":"Sai"); r.className="res no"; allOk=false; addErr("ds"+gi+"_"+ii, DS[gi].t+" — ý "+String.fromCharCode(97+ii)+": "+it[0], it[1]===1?"Đúng":"Sai"); }
+    });
+    $("dsex-"+gi).classList.add("show"); updateProgress();
+  }
+});
+/* ============ TRẢ LỜI NGẮN ============ */
+(function(){
+  var h="";
+  SHORT.forEach(function(S,si){
+    h+='<div class="card"><span class="tag geo">🌏 ĐỊA LÍ · TÍNH TOÁN</span><p class="qtext">Câu '+(si+1)+'. '+S.q+'</p><div class="numrow"><input type="text" inputmode="decimal" id="sh-in-'+si+'" placeholder="Nhập số…" aria-label="Đáp án câu '+(si+1)+'"><button class="btn" data-sh="'+si+'">Kiểm tra</button></div><div class="res" id="sh-r-'+si+'"></div><div class="explain" id="sh-e-'+si+'">💡 '+S.h+'</div></div>';
+  });
+  $("shortList").innerHTML=h;
+})();
+$("shortList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-sh]"); if(!b)return;
+  var si=+b.getAttribute("data-sh"), S=SHORT[si];
+  var raw=$("sh-in-"+si).value.trim().replace(",",".").replace("%","").replace("°C","").trim();
+  var val=parseFloat(raw), r=$("sh-r-"+si);
+  if(isNaN(val)){ r.textContent="Con chưa nhập số hợp lệ — chỉ nhập số thôi nhé!"; r.className="res no"; return; }
+  if(Math.abs(val-S.a)<=Math.max(S.tol,0.001)){ r.textContent="🎉 Chính xác! Đáp án: "+String(S.a).replace(".",","); r.className="res ok"; shortDone[si]=true; removeErr("sh"+si); }
+  else { r.textContent="Chưa đúng rồi. Xem gợi ý bên dưới và tính lại nhé!"; r.className="res no"; shortDone[si]=false; addErr("sh"+si, S.q, String(S.a).replace(".",",")); }
+  $("sh-e-"+si).classList.add("show"); updateProgress();
+});
+/* ============ TỰ LUẬN ============ */
+(function(){
+  var h="";
+  ESSAYS.forEach(function(E,ei){
+    h+='<details class="essay"><summary><span class="tag '+(E.s==="geo"?"geo":"his")+'">'+(E.s==="geo"?"🌏 ĐỊA LÍ":"🏺 LỊCH SỬ")+'</span> '+E.t+' <span style="color:var(--teal)">▾</span></summary>';
+    if(E.table){ h+='<table class="cmp"><tr><th>Tiêu chí</th><th>Núi</th><th>Đồi</th></tr><tr><td>Độ cao</td><td>Nhô cao rõ rệt, thường trên 500 m</td><td>Không quá 200 m so với xung quanh</td></tr><tr><td>Hình thái</td><td>Đỉnh nhọn, sườn dốc</td><td>Đỉnh tròn, sườn thoải</td></tr></table>'; }
+    h+="<ul>"; E.pts.forEach(function(p){h+="<li>"+p+"</li>"}); h+="</ul>";
+    h+='<button class="btn small sec2" data-essay="'+ei+'">Đánh dấu đã thuộc</button></details>';
+  });
+  $("essayList").innerHTML=h;
+})();
+$("essayList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-essay]"); if(!b)return;
+  var ei=+b.getAttribute("data-essay");
+  essayKnown[ei]=!essayKnown[ei];
+  b.textContent=essayKnown[ei]?"✅ Đã thuộc câu này":"Đánh dấu đã thuộc";
+  b.classList.toggle("knownBtn",!!essayKnown[ei]); b.classList.toggle("on",!!essayKnown[ei]);
+  if(essayKnown[ei]){b.style.background="var(--ok)";b.style.color="#fff";b.style.borderColor="var(--ok)"}else{b.style.background="";b.style.color="";b.style.borderColor=""}
+  updateProgress();
+});
+/* ============ THI THỬ ============ */
+function fmtT(s){var m=Math.floor(s/60),ss=s%60;return (m<10?"0":"")+m+":"+(ss<10?"0":"")+ss}
+function startExam(){
+  examQs=shuffle(MCQ.map(function(_,i){return i}).slice()).slice(0,20);
+  examAns={}; examDone=false; examLeft=15*60;
+  $("examIntro").style.display="none"; $("examResult").innerHTML=""; $("examBody").style.display="block";
+  var h="";
+  examQs.forEach(function(qi,pos){
+    var Q=MCQ[qi];
+    h+='<div class="card"><span class="tag '+(Q.s==="geo"?"geo":"his")+'">'+(Q.s==="geo"?"🌏 ĐỊA LÍ":"🏺 LỊCH SỬ")+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    Q.o.forEach(function(op,oi){ h+='<button class="opt" data-eq="'+qi+'" data-eo="'+oi+'">'+String.fromCharCode(65+oi)+'. '+op+'</button>'; });
+    h+="</div></div>";
+  });
+  $("examList").innerHTML=h;
+  $("examTimer").textContent=fmtT(examLeft); $("examTimer").classList.remove("low");
+  clearInterval(examTimer);
+  examTimer=setInterval(function(){ examLeft--; $("examTimer").textContent=fmtT(Math.max(examLeft,0)); if(examLeft<=60)$("examTimer").classList.add("low"); if(examLeft<=0){ submitExam(true); } },1000);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("examList").addEventListener("click",function(e){
+  if(examDone)return;
+  var b=e.target.closest(".opt"); if(!b)return;
+  var qi=b.getAttribute("data-eq"); examAns[qi]=+b.getAttribute("data-eo");
+  var sibs=b.parentElement.querySelectorAll(".opt"); sibs.forEach(function(x){x.style.borderColor="";x.style.background=""});
+  b.style.borderColor="var(--teal)"; b.style.background="var(--geo-bg)";
+});
+function submitExam(auto){
+  if(examDone)return; examDone=true; clearInterval(examTimer);
+  var score=0, wrong=[];
+  examQs.forEach(function(qi){ var Q=MCQ[qi]; if(examAns[qi]===Q.c){score++; removeErr("mcq"+qi);} else { wrong.push(qi); addErr("mcq"+qi, Q.q, Q.o[Q.c]); } });
+  var point=(score/20*10).toFixed(1).replace(".",",");
+  var h='<div class="card"><div class="scoreBig">'+score+'/20 câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+ (score>=18?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":score>=14?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":score>=10?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
+  if(wrong.length){ h+="<h3>Các câu cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=MCQ[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
+  else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
+  h+='<div class="btnrow"><button class="btn" onclick="startExam()">Thi thử lại (đề mới)</button><button class="btn sec2" onclick="go(\'errors\')">Xem sổ lỗi sai</button></div></div>';
+  $("examResult").innerHTML=h; $("examBody").style.display="none"; $("examIntro").style.display="block";
+  $("examIntro").innerHTML='<button class="btn" style="width:100%" onclick="startExam()">▶ Thi thử lần nữa</button>';
+  updateProgress();
+  $("examResult").scrollIntoView({behavior:"smooth"});
+}
+$("btnStartExam").addEventListener("click",startExam);
+$("btnSubmitExam").addEventListener("click",function(){ submitExam(false); });
+/* ============ SỔ LỖI SAI ============ */
+function renderErrs(){
+  var keys=Object.keys(errMap);
+  if(!keys.length){ $("errList").innerHTML='<div class="card empty">🎉 Sổ đang trống — chưa có câu sai nào. Làm bài mà sai thì câu đó sẽ tự xuất hiện ở đây.</div>'; return; }
+  var h="";
+  keys.forEach(function(k){ var E=errMap[k]; h+='<div class="card"><p style="margin:0 0 6px;font-weight:600">✗ '+E.label+'</p><p style="margin:0;font-size:15px">Đáp án đúng: <b style="color:var(--ok)">'+E.correct+'</b></p></div>'; });
+  $("errList").innerHTML=h;
+}
+$("btnClearErr").addEventListener("click",function(){ errMap={}; renderErrs(); updateProgress(); });
+/* ============ KHÔI PHỤC GIAO DIỆN THEO TIẾN ĐỘ ĐÃ LƯU ============ */
+(function(){
+  /* Đúng – Sai: khôi phục lựa chọn đã bấm và kết quả của câu đã kiểm tra */
+  DS.forEach(function(G,gi){
+    G.items.forEach(function(it,ii){
+      var pick=dsPick[gi+"_"+ii];
+      if(pick!==undefined){
+        var btns=document.querySelectorAll('.dsbtn[data-g="'+gi+'"][data-i="'+ii+'"]');
+        btns.forEach(function(x){ if(+x.getAttribute("data-v")===pick) x.classList.add(pick===1?"selT":"selF"); });
+      }
+      if(dsDone[gi]){
+        var r=$("dsr-"+gi+"-"+ii);
+        if(pick===undefined){ r.textContent="· chưa chọn"; r.className="res no"; }
+        else if(pick===it[1]){ r.textContent="✓ Đúng rồi!"; r.className="res ok"; }
+        else { r.textContent="✗ Sai — đáp án: "+(it[1]===1?"Đúng":"Sai"); r.className="res no"; }
+      }
+    });
+    if(dsDone[gi]) $("dsex-"+gi).classList.add("show");
+  });
+  /* Tính toán: khôi phục câu đã làm đúng */
+  SHORT.forEach(function(S,si){
+    if(shortDone[si]){
+      var r=$("sh-r-"+si);
+      r.textContent="🎉 Chính xác! Đáp án: "+String(S.a).replace(".",",");
+      r.className="res ok";
+      $("sh-e-"+si).classList.add("show");
+    }
+  });
+  /* Tự luận: khôi phục nút “Đã thuộc” */
+  ESSAYS.forEach(function(E,ei){
+    if(essayKnown[ei]){
+      var b=document.querySelector('[data-essay="'+ei+'"]');
+      if(b){ b.textContent="✅ Đã thuộc câu này"; b.classList.add("knownBtn","on"); b.style.background="var(--ok)"; b.style.color="#fff"; b.style.borderColor="var(--ok)"; }
+    }
+  });
+})();
+renderErrs(); updateProgress();
+</script>
+</body>
+</html>
