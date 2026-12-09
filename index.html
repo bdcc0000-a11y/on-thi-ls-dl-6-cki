@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Ôn thi Lịch sử &amp; Địa lí 6 — Cuối kì I</title>
+<title>Ôn thi Lớp 6 — Cuối kì I · Lịch sử &amp; Địa lí · GDCD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -13,13 +13,13 @@
   --bg:#eef6f1; --bg2:#ffffff; --card:#ffffff; --ink:#13251f; --muted:#5a6d66;
   --line:#d7e6dd; --teal:#0e7c61; --teal-d:#095c47; --amber:#e8930c; --amber-bg:#fff4dc;
   --terra:#c0532a; --terra-bg:#fdeee6; --geo-bg:#e3f2ec; --ok:#12805c; --ok-bg:#dff5ea;
-  --bad:#c62828; --bad-bg:#fde8e8; --violet:#5b4bc4;
+  --bad:#c62828; --bad-bg:#fde8e8; --violet:#5b4bc4; --gdc-bg:#ece9ff;
   --shadow:0 6px 20px rgba(14,60,45,.10);
   --bottom-padding:0px;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0e1d18; --bg2:#12261f; --card:#162e26; --ink:#eaf5ef; --muted:#a7bdb3;
-  --line:#2a463b; --teal:#2fbf9a; --teal-d:#7fe3c6; --amber-bg:#3a2c10; --terra-bg:#3a2115;
+  --line:#2a463b; --teal:#2fbf9a; --teal-d:#7fe3c6; --amber-bg:#3a2c10; --terra-bg:#3a2115; --gdc-bg:#2c2850;
   --geo-bg:#173a2f; --ok-bg:#14382a; --bad-bg:#3d1a1a; --shadow:0 6px 20px rgba(0,0,0,.35); }
 }
 *{box-sizing:border-box}
@@ -115,6 +115,17 @@ table.cmp th{background:var(--geo-bg)}
 .plan b{font-size:16px}
 .scoreBig{font-size:34px;font-weight:900;text-align:center}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
+.subjGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.subjCard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.subjCard .subjIc{font-size:40px;line-height:1}
+.subjCard h3{margin:8px 0 6px;font-size:20px;font-weight:900}
+.subjCard p{margin:0 0 12px;font-size:14.5px;color:var(--muted)}
+.subjCard .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.subjCard .big{font-size:26px;font-weight:900;color:var(--teal)}
+.subjCard.g .big{color:var(--violet)}
+.tag.gdc{background:var(--gdc-bg);color:var(--violet)}
+#gNav .navbtn.on{border-color:var(--violet);background:var(--gdc-bg);color:var(--violet)}
+@media (max-width:560px){.subjGrid{grid-template-columns:1fr}}
 @media (max-width:380px){.stats{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:24px}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -123,14 +134,41 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
 <div class="wrap">
   <div class="hero">
     <div class="school">THCS Nha Trang · Năm học 2026–2027</div>
-    <h1>Ôn thi Lịch sử &amp; Địa lí 6<br>Cuối học kì I</h1>
-    <p>Học theo đúng đề cương của trường: 10 bài trọng tâm, luyện đủ 4 dạng câu hỏi trong đề thi. Mỗi buổi 25 phút, làm tới đâu nhớ tới đó!</p>
+    <h1>Ôn thi Lớp 6 — Cuối học kì I</h1>
+    <p>Hai môn, hai mục lớn — học theo đúng đề cương của trường. Mỗi buổi 25 phút, làm tới đâu nhớ tới đó, tiến độ của từng môn được lưu riêng trên máy này!</p>
     <div class="meta">
-      <span class="chip">📚 Lịch sử: Bài 6–10</span>
-      <span class="chip">🌏 Địa lí: Bài 7, 10, 11, 12, 15</span>
-      <span class="chip">⏱ Thi thử 15 phút</span>
+      <span class="chip">🏺 Lịch sử &amp; Địa lí: 10 bài</span>
+      <span class="chip">⚖️ GDCD: Bài 2–6</span>
+      <span class="chip">⏱ Thi thử 15 phút mỗi môn</span>
     </div>
   </div>
+
+  <!-- CHỌN MÔN -->
+  <section class="view on" id="v-subjects">
+    <h2 class="sec" style="margin-top:16px">Chọn môn để ôn tập</h2>
+    <p class="sub">Mỗi môn là một mục lớn riêng, có tiến độ và sổ lỗi sai riêng. Bấm vào môn để bắt đầu nhé!</p>
+    <div class="subjGrid">
+      <div class="subjCard">
+        <div class="subjIc">🏺</div>
+        <h3>Lịch sử &amp; Địa lí</h3>
+        <p>Lịch sử Bài 6–10 · Địa lí Bài 7, 10, 11, 12, 15. Học bài, 20 thẻ nhớ, 36 trắc nghiệm, Đúng–Sai, tính toán, tự luận và thi thử.</p>
+        <div class="row"><span style="font-weight:800">Tiến độ</span><span class="big" id="landLsPct">0%</span></div>
+        <div class="bar"><i id="landLsBar"></i></div>
+        <button class="btn" style="width:100%;margin-top:12px" onclick="enterSubject('lsdl')">Vào ôn Lịch sử &amp; Địa lí →</button>
+      </div>
+      <div class="subjCard g">
+        <div class="subjIc">⚖️</div>
+        <h3>Giáo dục công dân</h3>
+        <p>Bài 2–6: Yêu thương con người · Siêng năng, kiên trì · Tôn trọng sự thật · Tự lập · Tự nhận thức bản thân. Học bài, 16 thẻ nhớ, 36 trắc nghiệm, Đúng–Sai, tự luận và thi thử.</p>
+        <div class="row"><span style="font-weight:800">Tiến độ</span><span class="big" id="landGPct">0%</span></div>
+        <div class="bar"><i id="landGBar"></i></div>
+        <button class="btn" style="width:100%;margin-top:12px;background:var(--violet)" onclick="enterSubject('gdcd')">Vào ôn GDCD →</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="lsdlChrome" style="display:none">
+  <div style="margin-top:14px"><button class="btn sec2 small" onclick="goSubjects()">← Chọn môn khác</button> <b style="font-size:18px">🏺 Lịch sử &amp; Địa lí</b></div>
 
   <div class="progressBox">
     <div class="row"><span style="font-weight:800">Tiến độ ôn tập của con</span><span class="big" id="progPct">0%</span></div>
@@ -154,9 +192,35 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <button class="navbtn" data-v="exam"><span class="ic">⏱</span>Thi thử</button>
     <button class="navbtn" data-v="errors"><span class="ic">📕</span>Sổ lỗi sai</button>
   </nav>
+  </div>
+
+  <div id="gdcdChrome" style="display:none">
+  <div style="margin-top:14px"><button class="btn sec2 small" onclick="goSubjects()">← Chọn môn khác</button> <b style="font-size:18px">⚖️ Giáo dục công dân</b></div>
+  <div class="progressBox">
+    <div class="row"><span style="font-weight:800">Tiến độ ôn tập GDCD của con</span><span class="big" id="gProgPct" style="color:var(--violet)">0%</span></div>
+    <div class="bar"><i id="gProgBar" style="background:linear-gradient(90deg,var(--violet),#8b7fe0)"></i></div>
+    <div class="stats">
+      <div class="stat"><b id="gStCard">0/16</b><span>Thẻ nhớ đã thuộc</span></div>
+      <div class="stat"><b id="gStMcq">0/36</b><span>Trắc nghiệm đúng</span></div>
+      <div class="stat"><b id="gStErr">0</b><span>Câu trong sổ lỗi sai</span></div>
+    </div>
+    <p style="margin:10px 0 0;font-size:14px;color:var(--muted)" id="gProgMsg">Bắt đầu bằng “Học bài” để nắm ý chính, rồi lật thẻ nhớ nhé!</p>
+  </div>
+
+  <nav class="navgrid" id="gNav" aria-label="Mục ôn tập GDCD">
+    <button class="navbtn on" data-gv="ghome"><span class="ic">🏠</span>Trang chính</button>
+    <button class="navbtn" data-gv="glearn"><span class="ic">📖</span>Học bài</button>
+    <button class="navbtn" data-gv="gflash"><span class="ic">🃏</span>Thẻ nhớ</button>
+    <button class="navbtn" data-gv="gmcq"><span class="ic">✅</span>Trắc nghiệm</button>
+    <button class="navbtn" data-gv="gds"><span class="ic">⚖️</span>Đúng – Sai</button>
+    <button class="navbtn" data-gv="gessay"><span class="ic">✍️</span>Tự luận</button>
+    <button class="navbtn" data-gv="gexam"><span class="ic">⏱</span>Thi thử</button>
+    <button class="navbtn" data-gv="gerrors"><span class="ic">📕</span>Sổ lỗi sai</button>
+  </nav>
+  </div>
 
   <!-- HOME -->
-  <section class="view on" id="v-home">
+  <section class="view" id="v-home">
     <h2 class="sec" style="margin-top:16px">Lộ trình 3 chặng — học đúng cách</h2>
     <div class="plan">
       <div class="step"><div class="n">1</div><div><b>Chặng 1 · Nắm ý chính (Học bài + Thẻ nhớ)</b><p>Đọc tóm tắt 10 bài, lật thẻ nhớ cho đến khi bấm “Đã thuộc” hết 20 thẻ. Chưa thuộc thẻ nào thì cứ để đó, quay lại sau.</p></div></div>
@@ -247,13 +311,98 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="btnrow"><button class="btn sec2 small" id="btnClearErr">Xoá sổ, bắt đầu lại</button></div>
   </section>
 
-  <footer>Ôn tập theo Hướng dẫn ôn tập cuối HK I 2026–2027 · Trường THCS Nha Trang · Môn Lịch sử và Địa lí 6.<br>Tiến độ được lưu trên máy này — mở lại là học tiếp được ngay.</footer>
+  <!-- GDCD HOME -->
+  <section class="view" id="v-ghome">
+    <h2 class="sec" style="margin-top:16px">⚖️ GDCD — Lộ trình 3 chặng</h2>
+    <div class="plan">
+      <div class="step"><div class="n" style="background:var(--violet)">1</div><div><b>Chặng 1 · Nắm ý chính (Học bài + Thẻ nhớ)</b><p>Đọc tóm tắt 5 bài, lật thẻ nhớ cho đến khi bấm “Đã thuộc” hết 16 thẻ. Khái niệm nào chưa thuộc thì cứ để đó, quay lại sau.</p></div></div>
+      <div class="step"><div class="n" style="background:var(--violet)">2</div><div><b>Chặng 2 · Luyện theo dạng đề (Trắc nghiệm · Đúng–Sai · Tự luận)</b><p>Làm từng câu, xem giải thích ngay khi sai. Câu sai tự chui vào “Sổ lỗi sai GDCD” để ôn lại — phần tự luận nhớ học cả phần “Liên hệ bản thân”.</p></div></div>
+      <div class="step"><div class="n" style="background:var(--violet)">3</div><div><b>Chặng 3 · Thi thử bấm giờ</b><p>Làm đề thi thử 20 câu trong 15 phút như thi thật. Trước ngày thi, chỉ cần ôn lại Sổ lỗi sai + 5 thẻ tự luận là đủ tự tin.</p></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin:0 0 6px">📌 Phạm vi thi (theo Hướng dẫn ôn tập GDCD 6 cuối HK I 2026–2027 của trường, 04/12/2026)</h3>
+      <p style="margin:4px 0;font-size:15.5px"><b>Trắc nghiệm:</b> Bài 2 Yêu thương con người · Bài 3 Siêng năng, kiên trì · Bài 4 Tôn trọng sự thật · Bài 5 Tự lập · Bài 6 Tự nhận thức bản thân (Phần Khám phá 1).</p>
+      <p style="margin:4px 0;font-size:15.5px"><b>Tự luận:</b> Tôn trọng sự thật · Tự lập · Tự nhận thức bản thân · Bài tập tình huống (tấm gương tự học của Bác Hồ; tình huống báo cáo nhóm).</p>
+      <div class="btnrow"><button class="btn" style="background:var(--violet)" onclick="goG('glearn')">Bắt đầu học bài →</button><button class="btn sec2" onclick="goG('gexam')">Thi thử ngay</button></div>
+    </div>
+  </section>
+
+  <!-- GDCD LEARN -->
+  <section class="view" id="v-glearn">
+    <h2 class="sec">📖 GDCD — Học bài: tóm tắt 5 bài trọng tâm</h2>
+    <p class="sub">Đọc kĩ từng bài, nhớ dòng “Mẹo nhớ nhanh” ở cuối mỗi bài — đó là ý chắc chắn có trong đề.</p>
+    <div id="gLessons"></div>
+  </section>
+
+  <!-- GDCD FLASH -->
+  <section class="view" id="v-gflash">
+    <h2 class="sec">🃏 GDCD — Thẻ nhớ: chạm để lật thẻ</h2>
+    <p class="sub">Thẻ <span id="gFlashIdx">1</span>/16 · Đã thuộc: <b id="gFlashKnown">0</b> thẻ. Lật thẻ xem đáp án, rồi tự chấm mình trung thực nhé!</p>
+    <div class="flash"><div class="flashInner" id="gFlashInner" role="button" tabindex="0" aria-label="Lật thẻ nhớ GDCD">
+      <div class="face front"><div class="q" id="gFlashQ"></div><div class="hint">👆 Chạm vào thẻ để xem đáp án</div></div>
+      <div class="face back"><div class="a" id="gFlashA"></div><div class="hint">Chạm để lật lại mặt trước</div></div>
+    </div></div>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn warn" id="gBtnNotKnow" style="flex:1">😅 Chưa thuộc</button>
+      <button class="btn" id="gBtnKnow" style="flex:1;background:var(--violet)">🎉 Đã thuộc!</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn sec2 small" id="gBtnPrevCard">← Thẻ trước</button>
+      <button class="btn sec2 small" id="gBtnNextCard">Thẻ sau →</button>
+      <button class="btn sec2 small" id="gBtnShuffleCard">🔀 Xáo thẻ</button>
+    </div>
+  </section>
+
+  <!-- GDCD MCQ -->
+  <section class="view" id="v-gmcq">
+    <h2 class="sec">✅ GDCD — Trắc nghiệm: 36 câu (Bài 2–6)</h2>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
+    <div class="btnrow"><button class="btn small" style="background:var(--violet)" id="gBtnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="gBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="gMcqScore"></span></div>
+    <div id="gMcqList"></div>
+  </section>
+
+  <!-- GDCD DS -->
+  <section class="view" id="v-gds">
+    <h2 class="sec">⚖️ GDCD — Đúng – Sai: 8 câu tình huống × 4 ý</h2>
+    <p class="sub">Đọc kĩ tình huống, chọn Đúng/Sai cho từng ý a, b, c, d rồi bấm Kiểm tra. Ý nào nói dối, che giấu, ỷ lại, chép bài hay im lặng trước cái sai thì ý đó thường là SAI.</p>
+    <div id="gDsList"></div>
+  </section>
+
+  <!-- GDCD ESSAY -->
+  <section class="view" id="v-gessay">
+    <h2 class="sec">✍️ GDCD — Tự luận: 5 nội dung có dàn ý mẫu</h2>
+    <p class="sub">Mở dàn ý ra học thuộc từng ý gạch đầu dòng, đừng quên phần “Liên hệ bản thân” — giám khảo rất thích phần này. Học xong nội dung nào, bấm “Đã thuộc” cho nội dung đó.</p>
+    <div id="gEssayList"></div>
+  </section>
+
+  <!-- GDCD EXAM -->
+  <section class="view" id="v-gexam">
+    <h2 class="sec">⏱ GDCD — Thi thử: 20 câu · 15 phút</h2>
+    <p class="sub">20 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 36 câu GDCD. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <div id="gExamIntro"><button class="btn" id="gBtnStartExam" style="width:100%;background:var(--violet)">▶ Bắt đầu thi thử</button></div>
+    <div id="gExamBody" style="display:none">
+      <div class="timer" id="gExamTimer">15:00</div>
+      <div id="gExamList"></div>
+      <button class="btn" id="gBtnSubmitExam" style="width:100%;background:var(--violet)">Nộp bài</button>
+    </div>
+    <div id="gExamResult"></div>
+  </section>
+
+  <!-- GDCD ERRORS -->
+  <section class="view" id="v-gerrors">
+    <h2 class="sec">📕 Sổ lỗi sai GDCD của con</h2>
+    <p class="sub">Mọi câu GDCD con từng làm sai đều nằm ở đây. Trước ngày thi chỉ cần ôn lại sổ này là “vá” hết lỗ hổng.</p>
+    <div id="gErrList"></div>
+    <div class="btnrow"><button class="btn sec2 small" id="gBtnClearErr">Xoá sổ, bắt đầu lại</button></div>
+  </section>
+
+  <footer>Ôn tập theo Hướng dẫn ôn tập cuối HK I 2026–2027 · Trường THCS Nha Trang · Môn Lịch sử và Địa lí 6 và môn Giáo dục công dân 6.<br>Tiến độ của từng môn được lưu riêng trên máy này — mở lại là học tiếp được ngay.</footer>
 </div>
 
-<div class="stickybar">
-  <button class="btn sec2" onclick="go('flash')">🃏 Thẻ nhớ</button>
-  <button class="btn" onclick="go('mcq')">✅ Luyện câu hỏi</button>
-  <button class="btn warn" onclick="go('exam')">⏱ Thi thử</button>
+<div class="stickybar" id="stickyBar" style="display:none">
+  <button class="btn sec2" onclick="goCur('flash')">🃏 Thẻ nhớ</button>
+  <button class="btn" onclick="goCur('mcq')">✅ Luyện câu hỏi</button>
+  <button class="btn warn" onclick="goCur('exam')">⏱ Thi thử</button>
 </div>
 
 <script>
@@ -402,6 +551,7 @@ function updateProgress(){
   var es=Object.keys(essayKnown).filter(function(k){return essayKnown[k]}).length;
   var total=20+36+36+8+7, done=kc+mc+dsOk+sh+es, pct=Math.round(done/total*100);
   $("progPct").textContent=pct+"%"; $("progBar").style.width=pct+"%";
+  var lp=$("landLsPct"); if(lp){ lp.textContent=pct+"%"; $("landLsBar").style.width=pct+"%"; }
   $("stCard").textContent=kc+"/20"; $("stMcq").textContent=mc+"/36"; $("stErr").textContent=Object.keys(errMap).length;
   $("flashKnown").textContent=kc;
   var msg = pct===0 ? "Bắt đầu bằng “Học bài” để nắm ý chính, rồi lật thẻ nhớ nhé!" :
@@ -620,6 +770,324 @@ $("btnClearErr").addEventListener("click",function(){ errMap={}; renderErrs(); u
   });
 })();
 renderErrs(); updateProgress();
+</script>
+<script>
+/* ============ ĐIỀU HƯỚNG 2 MÔN ============ */
+var currentSubject=null;
+function enterSubject(s){
+  currentSubject=s;
+  $("stickyBar").style.display="flex";
+  $("lsdlChrome").style.display = s==="lsdl" ? "block" : "none";
+  $("gdcdChrome").style.display = s==="gdcd" ? "block" : "none";
+  if(s==="lsdl"){ go("home"); updateProgress(); } else { goG("ghome"); }
+}
+function goSubjects(){
+  currentSubject=null;
+  $("stickyBar").style.display="none";
+  $("lsdlChrome").style.display="none";
+  $("gdcdChrome").style.display="none";
+  go("subjects"); updateProgress(); gUpdateProgress();
+}
+function goCur(mode){
+  if(currentSubject==="gdcd"){ goG("g"+mode); }
+  else if(currentSubject==="lsdl"){ go(mode); }
+  else { goSubjects(); }
+}
+function goG(v){
+  go(v);
+  var nb=document.querySelectorAll("#gNav .navbtn");
+  for(var j=0;j<nb.length;j++) nb[j].classList.toggle("on", nb[j].getAttribute("data-gv")===v);
+  gUpdateProgress();
+}
+document.getElementById("gNav").addEventListener("click",function(e){var b=e.target.closest(".navbtn");if(b)goG(b.getAttribute("data-gv"))});
+
+/* ============ DỮ LIỆU GDCD (theo Hướng dẫn chi tiết GDCD 6 CKI 2026–2027, THCS Nha Trang) ============ */
+var GLESSONS=[
+ {t:"Bài 2 · Yêu thương con người",pts:["<b>Yêu thương con người</b> là quan tâm, giúp đỡ, làm những điều tốt đẹp cho người khác — xuất phát từ sự <b>chân thành, không vụ lợi</b>.","Biểu hiện: thăm hỏi khi bạn ốm; chia sẻ đồ dùng với bạn có hoàn cảnh khó khăn; động viên khi bạn gặp chuyện buồn; tự giác đun nước, nấu cháo cho mẹ khi mẹ ốm; tham gia hiến máu cứu người; giảng lại bài cho bạn học yếu hiểu.","<b>KHÔNG phải</b> yêu thương: thờ ơ, bỏ mặc người khác khi họ gặp khó khăn; cho bạn chép bài trong giờ kiểm tra; bao che khuyết điểm cho bạn — những việc đó là hại bạn, không phải thương bạn."],mem:"💡 Câu nói phải nhớ: “Lá lành đùm lá rách”, “Thương người như thể thương thân”."},
+ {t:"Bài 3 · Siêng năng, kiên trì",pts:["<b>Siêng năng</b> là cần cù, tự giác, làm việc một cách đều đặn, liên tục.","<b>Kiên trì</b> là sự quyết tâm làm đến cùng nhằm đạt được mục tiêu đã đề ra dù gặp khó khăn, gian khổ.","Biểu hiện siêng năng, kiên trì: tự giác ôn bài và làm bài đầy đủ trước khi đến lớp; tập luyện thể thao mỗi ngày dù rét mướt hay nắng nóng; trực nhật đúng lịch; giúp cha mẹ việc nhà; tìm tòi, sáng tạo để cải tiến công việc.","Trái ngược: chỉ làm bài khi bị nhắc nhở; nhờ bạn giải hộ, chép lời giải trên mạng; trốn việc chăm cây của lớp; gặp bài khó liền bỏ qua; nhanh nản lòng, hay thay đổi mục tiêu."],mem:"💡 Câu nói về kiên trì: “Chớ thấy sóng cả mà ngã tay chèo”, “Có công mài sắt, có ngày nên kim”."},
+ {t:"Bài 4 · Tôn trọng sự thật",pts:["<b>Sự thật</b> là những gì có thật trong cuộc sống hiện thực và phản ánh đúng hiện thực cuộc sống.","<b>Tôn trọng sự thật</b> là suy nghĩ, nói và làm theo đúng thực tế khách quan; biết nhận lỗi, sửa lỗi và bảo vệ cái đúng; không che giấu hay bóp méo sự thật.","Biểu hiện: tự giác nhận lỗi khi chưa hoàn thành bài tập; kiểm tra và chỉ chia sẻ thông tin đúng sự thật trên mạng xã hội; nói đúng sự thật để giúp làm rõ hiểu lầm, oan sai; khi phát biểu thì phản ánh đúng <b>thực tế</b> khách quan, không thêm bớt chi tiết; khi mắc khuyết điểm thì thành thật nhận lỗi và tìm cách khắc phục.","Ý nghĩa: bảo vệ cuộc sống và những giá trị đúng đắn, tránh nhầm lẫn, oan sai; giúp con người tin tưởng, gắn kết với nhau hơn; làm tâm hồn thanh thản, cuộc sống tốt đẹp hơn."],mem:"💡 Câu nói đề cao sự thật, trung thực: “Nói có sách, mách có chứng”."},
+ {t:"Bài 5 · Tự lập",pts:["<b>Tự lập</b> là tự làm lấy các công việc của mình trong cuộc sống.","Biểu hiện: tự tin, bản lĩnh cá nhân, dám đương đầu với khó khăn, thử thách; có ý chí nỗ lực phấn đấu vươn lên; <b>không trông chờ, dựa dẫm, ỷ lại, phụ thuộc vào người khác</b>; tự giác gấp chăn màn, dọn phòng ngăn nắp; chủ động, tự giác làm phần việc được giao; tin vào khả năng tự lực của bản thân.","Thiếu tự lập: cho rằng bố mẹ chăm lo mọi thứ cho mình là đương nhiên; đợi mẹ gọi nhiều lần mới dậy; nhờ người khác làm hộ việc cá nhân; đùn đẩy nhiệm vụ cho bạn.","Cẩn thận câu bẫy: tự lập <b>không</b> có nghĩa là không bao giờ cần sự chỉ dẫn, giúp đỡ — vẫn được nhờ hướng dẫn khi thật sự khó, và không từ chối mọi sự hỗ trợ chính đáng."],mem:"💡 Câu thể hiện đức tính tự lập: “Tự lực cánh sinh”."},
+ {t:"Bài 6 · Tự nhận thức bản thân (Phần Khám phá 1)",pts:["<b>Tự nhận thức bản thân</b> là biết <b>nhìn nhận</b>, đánh giá đúng về bản thân mình.","Các phương diện cần nhận thức: sở thích, thói quen, khả năng, hiểu biết, tính cách, đặc điểm, điểm mạnh, điểm yếu.","Ví dụ phân biệt: “nắm vững kiến thức cơ bản nhưng còn lúng túng khi xử lí tình huống thực tế” → đánh giá về <b>hiểu biết</b>; “nhận ra hay thức khuya nên sáng thường mệt mỏi” → nhận biết <b>thói quen</b> chưa tốt; “xúc động thì nói nhanh, vấp từ”, “hát chưa hay nhưng vẽ có năng khiếu” → nhận biết <b>điểm mạnh, điểm yếu</b>.","Ví dụ ba phương diện: tóc hơi xoăn = <b>đặc điểm</b>; tính tình hiền lành = <b>tính cách</b>; đọc sách 15 phút mỗi tối = <b>thói quen</b>."],mem:"💡 Nhớ đủ 8 phương diện: sở thích – thói quen – khả năng – hiểu biết – tính cách – đặc điểm – điểm mạnh – điểm yếu."}
+];
+var GFLASH=[
+ ["Siêng năng là gì?","Cần cù, tự giác, làm việc một cách đều đặn, liên tục."],
+ ["Kiên trì là gì?","Quyết tâm làm đến cùng nhằm đạt được mục tiêu đã đề ra dù gặp khó khăn, gian khổ."],
+ ["Sự thật là gì?","Những gì có thật trong cuộc sống hiện thực, phản ánh đúng hiện thực cuộc sống."],
+ ["Tự lập là gì?","Tự làm lấy các công việc của mình trong cuộc sống."],
+ ["Tự nhận thức bản thân là gì?","Biết nhìn nhận, đánh giá đúng về bản thân mình."],
+ ["Câu tục ngữ nào thể hiện tình yêu thương con người?","“Lá lành đùm lá rách.”"],
+ ["Câu nói nào thể hiện tinh thần kiên trì?","“Chớ thấy sóng cả mà ngã tay chèo.”"],
+ ["Câu nói nào đề cao sự thật và tính trung thực?","“Nói có sách, mách có chứng.”"],
+ ["Câu nào thể hiện đức tính tự lập?","“Tự lực cánh sinh.”"],
+ ["Người tôn trọng sự thật khi mắc khuyết điểm thường làm gì?","Thành thật nhận lỗi và tìm cách khắc phục."],
+ ["Điền từ: người tôn trọng sự thật sẽ phản ánh đúng … khách quan, không thêm bớt chi tiết.","THỰC TẾ"],
+ ["Điền từ: Tự nhận thức bản thân là biết … , đánh giá đúng về bản thân mình.","NHÌN NHẬN"],
+ ["Dấu hiệu nhận biết người THIẾU tính tự lập?","Cho rằng bố mẹ chăm lo mọi thứ cho mình là đương nhiên."],
+ ["Việc làm nào KHÔNG thể hiện lòng yêu thương con người?","Thờ ơ, bỏ mặc người khác khi họ gặp khó khăn."],
+ ["Cho bạn chép bài trong giờ kiểm tra có phải là yêu thương bạn không?","Không. Đó là bao che, hại bạn. Yêu thương thật sự là giảng lại bài cho bạn hiểu."],
+ ["Tự nhận thức bản thân gồm những phương diện nào?","Sở thích, thói quen, khả năng, hiểu biết, tính cách, đặc điểm, điểm mạnh, điểm yếu."]
+];
+var GMCQ=[
+ {b:"Bài 2 · Yêu thương con người",q:"Câu nói nào sau đây thể hiện tình yêu thương con người?",o:["Ăn cây nào, rào cây ấy.","Lá lành đùm lá rách.","Ăn quả nhớ kẻ trồng cây.","Uống nước nhớ nguồn."],c:1,e:"“Lá lành đùm lá rách” nói về sự đùm bọc, giúp đỡ nhau — đó là yêu thương con người. Các câu còn lại nói về lòng biết ơn."},
+ {b:"Bài 2 · Yêu thương con người",q:"Việc làm nào sau đây KHÔNG thể hiện lòng yêu thương con người?",o:["Thăm hỏi bạn khi bạn ốm.","Chia sẻ đồ dùng học tập với bạn có hoàn cảnh khó khăn.","Động viên khi bạn gặp chuyện buồn.","Thờ ơ, bỏ mặc người khác khi họ gặp khó khăn."],c:3,e:"Thờ ơ, bỏ mặc người gặp khó khăn là trái ngược hẳn với yêu thương con người."},
+ {b:"Bài 2 · Yêu thương con người",q:"Tình yêu thương con người xuất phát từ sự chân thành chính là",o:["giúp đỡ người khác chỉ để được thầy cô khen ngợi.","âm thầm hỗ trợ bạn học gặp khó khăn mà không cần trả ơn.","giúp bạn với điều kiện bạn phải làm bài tập hộ mình.","khoe khoang với mọi người sau khi quyên góp từ thiện."],c:1,e:"Yêu thương chân thành là giúp đỡ âm thầm, không vụ lợi, không cần trả ơn."},
+ {b:"Bài 2 · Yêu thương con người",q:"Việc làm nào sau đây thể hiện lòng nhân ái, tình yêu thương con người đối với cộng đồng?",o:["Vứt rác bừa bãi ra nơi công cộng.","Tham gia chiến dịch “Giọt hồng tri ân” hiến máu cứu người.","Cười nói to tại bệnh viện nơi người bệnh cần nghỉ ngơi.","Trốn tránh việc tham gia các hoạt động từ thiện của trường."],c:1,e:"Hiến máu cứu người là việc làm nhân ái vì cộng đồng."},
+ {b:"Bài 2 · Yêu thương con người",q:"Nội dung nào sau đây thể hiện sự yêu thương, chăm sóc thành viên trong gia đình?",o:["Ỷ lại công việc nhà để cho cha mẹ làm hết.","Tự giác đun nước, nấu cháo cho mẹ khi mẹ bị ốm.","Đòi hỏi cha mẹ mua đồ chơi đắt tiền dù gia đình khó khăn.","Bỏ đi chơi khi cha mẹ đang bận rộn làm việc nhà."],c:1,e:"Tự giác nấu cháo, đun nước chăm sóc mẹ khi mẹ ốm là yêu thương, chăm sóc người thân trong gia đình."},
+ {b:"Bài 2 · Yêu thương con người",q:"Hành vi nào sau đây thể hiện tình yêu thương con người trong học đường?",o:["Cho bạn chép bài trong giờ kiểm tra để bạn đạt điểm cao.","Bao che khuyết điểm cho bạn khi bạn vi phạm kỉ luật.","Rủ bạn bỏ học đi chơi điện tử.","Giảng lại bài cho bạn học yếu hiểu sau giờ học."],c:3,e:"Giảng lại bài cho bạn hiểu mới là giúp bạn thật sự. Cho chép bài hay bao che khuyết điểm là hại bạn."},
+ {b:"Bài 3 · Siêng năng, kiên trì",q:"Sự quyết tâm làm đến cùng nhằm đạt được mục tiêu đã đề ra dù gặp khó khăn, gian khổ được gọi là",o:["kiên trì.","siêng năng.","tự lập.","kỉ luật."],c:0,e:"Quyết tâm làm đến cùng để đạt mục tiêu dù khó khăn, gian khổ = kiên trì."},
+ {b:"Bài 3 · Siêng năng, kiên trì",q:"Sự cần cù, tự giác, làm việc một cách đều đặn, liên tục được gọi là",o:["kiên trì.","siêng năng.","tự lập.","kỉ luật."],c:1,e:"Cần cù, tự giác, làm việc đều đặn, liên tục = siêng năng."},
+ {b:"Bài 3 · Siêng năng, kiên trì",q:"Hành vi nào sau đây là biểu hiện của tính siêng năng trong học tập?",o:["Chỉ làm bài tập khi bị thầy cô giáo nhắc nhở.","Nhờ bạn giải hộ tất cả các bài tập về nhà.","Tự giác ôn bài và làm bài đầy đủ trước khi đến lớp.","Chép lời giải trên mạng để nộp cho xong chuyện."],c:2,e:"Tự giác ôn bài và làm bài đầy đủ trước khi đến lớp là siêng năng trong học tập."},
+ {b:"Bài 3 · Siêng năng, kiên trì",q:"Biểu hiện nào sau đây thể hiện tính kiên trì?",o:["Tập luyện thể thao mỗi ngày dù thời tiết rét mướt hay nắng nóng.","Thấy bài toán khó liền bỏ qua không tiếp tục suy nghĩ.","Nhanh nản lòng khi công việc không đạt kết quả ngay lập tức.","Thường xuyên thay đổi mục tiêu học tập khi gặp trở ngại."],c:0,e:"Tập luyện mỗi ngày bất kể nắng rét, không bỏ cuộc = kiên trì."},
+ {b:"Bài 3 · Siêng năng, kiên trì",q:"Việc làm nào sau đây KHÔNG thể hiện tính siêng năng, kiên trì trong lao động?",o:["Tự giác tham gia vệ sinh lớp học theo đúng lịch trực nhật.","Thường xuyên giúp đỡ cha mẹ việc nhà sau giờ học.","Trốn tránh việc chăm sóc cây xanh của lớp được phân công.","Tìm tòi, sáng tạo để cải tiến công việc đạt hiệu quả cao hơn."],c:2,e:"Trốn tránh việc chăm cây được phân công là lười biếng, thiếu siêng năng, kiên trì trong lao động."},
+ {b:"Bài 3 · Siêng năng, kiên trì",q:"Câu nói nào sau đây thể hiện rõ tinh thần kiên trì, không lùi bước trước thử thách?",o:["“Uống nước nhớ nguồn.”","“Thương người như thể thương thân.”","“Chớ thấy sóng cả mà ngã tay chèo.”","“Ăn quả nhớ kẻ trồng cây.”"],c:2,e:"“Chớ thấy sóng cả mà ngã tay chèo” khuyên không lùi bước trước khó khăn — đúng tinh thần kiên trì."},
+ {b:"Bài 4 · Tôn trọng sự thật",q:"Hành vi nào sau đây thể hiện việc thực hiện tôn trọng sự thật trong học tập?",o:["Tự giác nhận lỗi khi chưa hoàn thành bài tập về nhà.","Chép bài của bạn bên cạnh rồi ghi tên mình vào bài làm.","Nhờ người khác làm hộ bài kiểm tra trực tuyến.","Sửa lại điểm số trong sổ liên lạc trước khi đưa gia đình xem."],c:0,e:"Tự giác nhận lỗi khi chưa làm bài tập là tôn trọng sự thật trong học tập."},
+ {b:"Bài 4 · Tôn trọng sự thật",q:"Việc làm nào sau đây thể hiện tôn trọng sự thật trong sử dụng thông tin trên mạng xã hội?",o:["Lan truyền tin chưa được kiểm chứng trên mạng xã hội.","Kiểm tra và chia sẻ thông tin đúng sự thật.","Cắt ghép nội dung làm sai lệch ý nghĩa ban đầu.","Bịa đặt thông tin để câu lượt xem."],c:1,e:"Kiểm tra nguồn tin và chỉ chia sẻ thông tin đúng sự thật là tôn trọng sự thật trên mạng xã hội."},
+ {b:"Bài 4 · Tôn trọng sự thật",q:"Hành vi nào sau đây là biểu hiện của việc bảo vệ và tôn trọng sự thật?",o:["Im lặng khi thấy người khác bị vu oan.","Nói đúng sự thật để giúp làm rõ những hiểu lầm oan sai.","Thêu dệt thêm thông tin để câu chuyện thêm kịch tính.","Né tránh khi được người có trách nhiệm hỏi đến sự việc."],c:1,e:"Nói đúng sự thật để gỡ oan sai cho người khác là bảo vệ và tôn trọng sự thật."},
+ {b:"Bài 4 · Tôn trọng sự thật",q:"Câu nào sau đây đề cao giá trị của sự thật và tính trung thực trong lời nói?",o:["“Nói hay hơn làm.”","“Nhất tự vi sư, bán tự vi sư.”","“Nói có sách, mách có chứng.”","“Tay làm hàm nhai, tay quai miệng trễ.”"],c:2,e:"“Nói có sách, mách có chứng” đề cao lời nói có căn cứ, trung thực."},
+ {b:"Bài 4 · Tôn trọng sự thật",q:"Chọn từ thích hợp điền vào “…” để hoàn thành nội dung sau: “Khi phát biểu ý kiến hoặc nhận xét về một sự việc, người tôn trọng sự thật sẽ phản ánh đúng … khách quan, không thêm bớt chi tiết”.",o:["thực tế","cảm xúc cá nhân","tin đồn","suy đoán"],c:0,e:"Người tôn trọng sự thật phản ánh đúng THỰC TẾ khách quan, không thêm bớt chi tiết."},
+ {b:"Bài 4 · Tôn trọng sự thật",q:"Người thực hiện tôn trọng sự thật khi mắc khuyết điểm thường",o:["tìm cách chối bỏ trách nhiệm đến cùng.","đổ lỗi cho hoàn cảnh khách quan.","thành thật nhận lỗi và tìm cách khắc phục.","giận dỗi khi người khác nhắc nhở."],c:2,e:"Mắc khuyết điểm thì thành thật nhận lỗi và tìm cách khắc phục — đó là tôn trọng sự thật."},
+ {b:"Bài 5 · Tự lập",q:"Câu nào sau đây có nội dung thể hiện đức tính tự lập?",o:["Tự lực cánh sinh.","Uống nước nhớ nguồn.","Học thầy không tày học bạn.","Ăn quả nhớ kẻ trồng cây."],c:0,e:"“Tự lực cánh sinh” nghĩa là tự dựa vào sức mình — đức tính tự lập."},
+ {b:"Bài 5 · Tự lập",q:"Nội dung nào sau đây thể hiện tính tự lập của học sinh lớp 6 trong sinh hoạt hằng ngày?",o:["Đợi mẹ gọi nhiều lần mới chịu thức dậy buổi sáng.","Tự giác gấp chăn màn, dọn dẹp phòng ngủ cá nhân ngăn nắp.","Nhờ chị gái rửa bát hộ để mình đi chơi điện tử.","Để cha mẹ phải chuẩn bị sẵn trang phục đi học mỗi ngày."],c:1,e:"Tự gấp chăn màn, dọn phòng ngăn nắp là tự lập trong sinh hoạt hằng ngày."},
+ {b:"Bài 5 · Tự lập",q:"Trong các nhóm từ sau đây, nhóm nào liệt kê đúng những biểu hiện đặc trưng của người có tính tự lập?",o:["Nhút nhát, né tránh khó khăn, chờ người nhắc nhở.","Chép bài hộ, đùn đẩy trách nhiệm, làm qua loa.","Nóng vội, dễ bỏ cuộc, phụ thuộc vào bạn bè.","Tự tin, bản lĩnh cá nhân, dám đương đầu thử thách."],c:3,e:"Người tự lập có biểu hiện: tự tin, bản lĩnh cá nhân, dám đương đầu với thử thách."},
+ {b:"Bài 5 · Tự lập",q:"Khi được giao nhiệm vụ tập thể ở lớp, người có tính tự lập sẽ có thái độ, biểu hiện nào sau đây?",o:["Đùn đẩy cho tổ trưởng thực hiện thay.","Chủ động, tự giác thực hiện phần việc của mình.","Chờ các bạn làm xong rồi mới tham gia cho đỡ vất vả.","Than phiền vì nhiệm vụ không phù hợp sở thích."],c:1,e:"Người tự lập chủ động, tự giác làm phần việc của mình, không đùn đẩy."},
+ {b:"Bài 5 · Tự lập",q:"Phát biểu nào sau đây nêu đúng khái niệm tự lập?",o:["Tự lập là khả năng thuyết phục người khác làm việc cho mình.","Tự lập là tự làm lấy các công việc của mình trong cuộc sống.","Tự lập là cần phải luôn đứng đầu trong mọi cuộc thi.","Tự lập là không bao giờ cần sự chỉ dẫn của cha mẹ, thầy cô."],c:1,e:"Tự lập là tự làm lấy các công việc của mình trong cuộc sống."},
+ {b:"Bài 5 · Tự lập",q:"Trong các trường hợp sau, đâu là dấu hiệu nhận biết người THIẾU tính tự lập?",o:["Tự lên kế hoạch ôn tập trước kì kiểm tra.","Tự giác chăm sóc cây cảnh hoặc thú cưng ở nhà.","Cho rằng bố mẹ chăm lo mọi thứ cho mình là đương nhiên.","Chủ động sửa lại lỗi sai sau khi được giáo viên góp ý."],c:2,e:"Cho rằng bố mẹ chăm lo mọi thứ là đương nhiên = ỷ lại, thiếu tự lập."},
+ {b:"Bài 5 · Tự lập",q:"Người có tính tự lập thường thể hiện sự tự tin thông qua việc",o:["tin vào khả năng tự lực của bản thân khi thực hiện công việc.","coi thường ý kiến đóng góp của mọi người.","luôn khẳng định mình không bao giờ mắc sai lầm.","từ chối mọi sự hỗ trợ chính đáng."],c:0,e:"Sự tự tin của người tự lập thể hiện ở việc tin vào khả năng tự lực của bản thân."},
+ {b:"Bài 5 · Tự lập",q:"Tự lập là",o:["tự làm mọi việc mà không cần sự giúp đỡ của bất cứ ai.","tự làm lấy các công việc của mình trong cuộc sống.","làm việc theo ý của bản thân, không cần quan tâm đến người khác.","chỉ làm những việc mình yêu thích và cảm thấy dễ dàng."],c:1,e:"Tự lập là tự làm lấy công việc của mình — không có nghĩa là không bao giờ nhận sự giúp đỡ."},
+ {b:"Bài 5 · Tự lập",q:"Cụm từ “không trông chờ, dựa dẫm, ỷ lại, phụ thuộc vào người khác” dùng để chỉ nội dung nào sau đây khi bàn về tính tự lập?",o:["Biểu hiện quan trọng của người có tính tự lập.","Cách hoàn thành việc nhanh nhất mà không cần cố gắng.","Biểu hiện thiếu hợp tác trong tập thể.","Yêu cầu chỉ áp dụng cho người trưởng thành."],c:0,e:"“Không trông chờ, dựa dẫm, ỷ lại, phụ thuộc vào người khác” là biểu hiện quan trọng của người có tính tự lập."},
+ {b:"Bài 6 · Tự nhận thức bản thân",q:"Chọn từ thích hợp điền vào “…” để hoàn thành nội dung sau: “Tự nhận thức bản thân là biết … , đánh giá đúng về bản thân mình”.",o:["sắp xếp","nhìn nhận","so bì","phán xét"],c:1,e:"Tự nhận thức bản thân là biết NHÌN NHẬN, đánh giá đúng về bản thân mình."},
+ {b:"Bài 6 · Tự nhận thức bản thân",q:"Những yếu tố nào sau đây thuộc phạm vi nhận thức về bản thân?",o:["Giá cả thị trường, thời tiết, luật giao thông.","Số lượng học sinh toàn trường, diện tích sân chơi.","Sở thích, thói quen, khả năng, hiểu biết.","Lịch sử địa phương, tên các danh nhân."],c:2,e:"Nhận thức về bản thân gồm: sở thích, thói quen, khả năng, hiểu biết…"},
+ {b:"Bài 6 · Tự nhận thức bản thân",q:"Khi nhận ra “Mình nắm vững kiến thức cơ bản nhưng còn lúng túng khi xử lí tình huống thực tế”, M đang đánh giá bản thân về mặt",o:["hiểu biết của bản thân.","thói quen của bản thân.","nghĩa vụ của công dân.","sở thích của bản thân."],c:0,e:"Biết mình nắm vững kiến thức nhưng lúng túng xử lí tình huống là đánh giá về HIỂU BIẾT của bản thân."},
+ {b:"Bài 6 · Tự nhận thức bản thân",q:"Nội dung nào sau đây cho thấy H đã nhận biết được thói quen của bản thân là chưa tốt, cần phải điều chỉnh?",o:["Thức khuya chẳng sao dù sáng nào cũng ngủ gật.","Đổ lỗi cho đồng hồ báo thức vì mình dậy muộn.","Nhận ra hay thức khuya nên sáng thường mệt mỏi.","Không để ý giờ giấc sinh hoạt, tới đâu tính tới đó."],c:2,e:"Nhận ra mình hay thức khuya nên sáng mệt mỏi là nhận biết THÓI QUEN chưa tốt cần điều chỉnh."},
+ {b:"Bài 6 · Tự nhận thức bản thân",q:"Khi bạn S nhận ra: “Khi mình xúc động thì sẽ nói hơi nhanh, bị vấp từ”. Điều này cho thấy S đang nhận biết đặc điểm nào sau đây về bản thân?",o:["hiểu biết của bản thân.","điểm mạnh, điểm yếu của bản thân.","nghĩa vụ của công dân.","sở thích của bản thân."],c:1,e:"Biết điểm chưa tốt của mình khi nói (nói nhanh, vấp từ) là nhận biết điểm mạnh, điểm yếu của bản thân."},
+ {b:"Bài 6 · Tự nhận thức bản thân",q:"Những nội dung nào sau đây dùng để chỉ các đặc điểm thuộc về bản thân mà học sinh có thể tự nhận thức?",o:["Vui tính, cẩn thận, hay quên, thích vẽ.","Mưa bão, lũ ống, sạt lở đất, sét đánh.","Hộ chiếu, thẻ căn cước, giấy khai sinh.","Quyền bầu cử, ứng cử, nghĩa vụ thuế."],c:0,e:"Vui tính, cẩn thận, hay quên, thích vẽ đều là đặc điểm thuộc về bản thân."},
+ {b:"Bài 6 · Tự nhận thức bản thân",q:"Khi bạn Q viết: “Đặc điểm của mình là tóc hơi xoăn, tính tình hiền lành; thường đọc sách 15 phút mỗi tối”, bạn Q đã nêu được những phương diện nào sau đây của bản thân?",o:["Một phương diện duy nhất là thói quen.","Hai phương diện: đặc điểm và năng khiếu.","Ba phương diện: đặc điểm, tính cách và thói quen.","Bốn phương diện: đặc điểm, tính cách, thói quen và năng khiếu."],c:2,e:"Tóc hơi xoăn = đặc điểm; tính hiền lành = tính cách; đọc sách 15 phút mỗi tối = thói quen → ba phương diện."},
+ {b:"Bài 6 · Tự nhận thức bản thân",q:"Phát biểu nào sau đây là đúng khi nói về nội dung tự nhận thức bản thân?",o:["Đánh giá người khác thật chính xác còn bản thân thì không cần quan tâm.","Biết nhìn nhận, đánh giá đúng về bản thân mình (sở thích, điểm mạnh, điểm yếu,...).","Luôn tin mình giỏi nhất trong mọi lĩnh vực.","Là thay đổi bản thân theo mọi lời đồn đại."],c:1,e:"Tự nhận thức bản thân là biết nhìn nhận, đánh giá đúng về bản thân mình."},
+ {b:"Bài 6 · Tự nhận thức bản thân",q:"Khi một học sinh lớp 6 tự nói: “Mình biết mình hát chưa hay nhưng vẽ rất có năng khiếu về vẽ”, bạn ấy đang thực hiện điều gì?",o:["Hiểu biết của bản thân.","Điểm mạnh, điểm yếu của bản thân.","Nghĩa vụ của công dân.","Sở thích của bản thân."],c:1,e:"Hát chưa hay là điểm yếu, vẽ có năng khiếu là điểm mạnh — bạn ấy đang nhận biết điểm mạnh, điểm yếu của bản thân."}
+];
+var GDS=[
+ {t:"Câu Đ–S GDCD 1 · Tôn trọng sự thật (phao thi)",txt:"Trong giờ kiểm tra cuối học kì tại trường THCS X, giám thị phát hiện thí sinh T dùng tài liệu thu nhỏ (phao thi). Lúc này, T khóc và năn nỉ lớp trưởng M (ngồi cùng bàn) nhận lỗi thay hoặc nói đỡ rằng T vô tình nhặt được tờ giấy dưới đất chứ không gian lận.",items:[["M từ chối nói dối hộ và báo cáo đúng sự việc giúp giữ công bằng trong kiểm tra.",1],["T nhờ nhận lỗi thay hoặc bịa chuyện vô tình nhặt được phao thi là tôn trọng bạn bè và sự thật.",0],["Nếu là M, em không nhận lỗi thay và khuyên T thành thật với giám thị.",1],["Nếu T năn nỉ quá, em nói rằng T nhặt được tờ giấy dưới đất để T giảm nhẹ hình phạt.",0]],e:"Ý b, d SAI: nhận lỗi thay, bịa chuyện đều là nói dối, che giấu sự thật. Ý a, c ĐÚNG: từ chối nói dối và khuyên bạn thành thật mới là tôn trọng sự thật và giữ công bằng."},
+ {t:"Câu Đ–S GDCD 2 · Tôn trọng sự thật (video AI chưa kiểm chứng)",txt:"Trên mạng xã hội có nhiều nội dung tạo hoặc chỉnh sửa bằng AI chưa được kiểm chứng. Thấy video cho rằng một học sinh cùng trường vi phạm pháp luật, N chia sẻ vào nhóm lớp dù chưa kiểm tra tính chính xác. Được L khuyên kiểm tra nguồn trước khi chia sẻ, N xóa bài và nhắc các bạn không lan truyền tin chưa xác minh.",items:[["Khi đăng tin lên nhóm lớp, ta chỉ cần tôn trọng sự thật khi có người lớn nhắc nhở.",0],["N chia sẻ video chưa kiểm chứng về bạn cùng trường là sai vì dễ gây hiểu lầm và hại danh dự người khác.",1],["Thấy video chưa kiểm chứng như N, em không chia sẻ vội mà kiểm tra tính xác thực trước.",1],["Nếu lỡ đăng video sai lệch vào nhóm lớp như N, em giữ nguyên để đỡ mất công giải thích lại.",0]],e:"Ý a, d SAI: tôn trọng sự thật phải làm mọi lúc; lỡ đăng sai thì phải xoá và đính chính. Ý b, c ĐÚNG: kiểm chứng trước khi chia sẻ, không lan truyền tin chưa xác minh."},
+ {t:"Câu Đ–S GDCD 3 · Tôn trọng sự thật (va chạm giao thông)",txt:"Trên đường đi học, X thấy va chạm giao thông nhẹ giữa hai người đi xe đạp. Khi người có trách nhiệm hỏi diễn biến, X kể lại rõ ràng sự việc mình chứng kiến.",items:[["Việc X kể rõ ràng, đúng diễn biến bản thân đã chứng kiến sẽ giúp người có trách nhiệm đánh giá đúng tình hình vụ việc.",1],["Tôn trọng sự thật là chuẩn mực chỉ được thực hiện khi kể chuyện cho người thân trong gia đình.",0],["Trong vụ va chạm đó, nếu chi tiết nào nhìn không rõ, X đã chọn cách nói thẳng là chưa rõ thay vì đoán mò.",1],["Nếu được hỏi về vụ va chạm, em sẽ thêm thắt vài tình tiết theo suy nghĩ chủ quan của bản thân để câu chuyện sinh động và lôi cuốn hơn.",0]],e:"Ý b, d SAI: tôn trọng sự thật áp dụng ở mọi nơi; thêm thắt tình tiết là bóp méo sự thật. Ý a, c ĐÚNG: kể đúng những gì chứng kiến, chưa rõ thì nói chưa rõ."},
+ {t:"Câu Đ–S GDCD 4 · Trường học an toàn",txt:"Nhà trường phát động xây dựng trường học an toàn, khuyến khích học sinh kịp thời báo tin khi thấy bạo lực học đường, lôi kéo hoặc xâm hại.",items:[["Giấu kín hoặc làm ngơ trước hành vi bắt nạt, lôi kéo gây hại là không bảo vệ sự thật và lẽ phải.",1],["Nói thật với thầy cô, người thân và người có trách nhiệm khi thấy nguy cơ gây hại giúp ngăn chặn hậu quả xấu.",1],["Biết bạn bị bắt nạt hoặc lôi kéo ở trường, em im lặng cho qua để khỏi rắc rối.",0],["Khi trao đổi với thầy cô hoặc bố mẹ về băn khoăn trong trường học an toàn, em luôn nói thật và cởi mở.",1]],e:"Ý c SAI: im lặng trước bạo lực học đường là làm ngơ trước cái sai. Ba ý còn lại ĐÚNG: báo tin kịp thời và nói thật giúp ngăn chặn hậu quả xấu."},
+ {t:"Câu Đ–S GDCD 5 · Tự lập (P và R)",txt:"P mới chuyển từ quê lên thành phố học. Dù môi trường mới lạ, P vẫn tự giác dậy đúng giờ, chuẩn bị sách vở, quần áo, đi học đúng giờ và tự suy nghĩ giải bài tập khó. Ngược lại, R hay ỷ lại: việc cá nhân ở nhà nhờ người giúp việc làm hộ, bài tập về nhà thì chép mạng hoặc nhờ bạn làm giúp.",items:[["R nhờ người giúp việc làm việc cá nhân, chép mạng hoặc nhờ bạn làm bài là biểu hiện ỷ lại, thiếu tự lập.",1],["Tự lập khiến con người xa rời sự quan tâm, giúp đỡ của gia đình và thầy cô.",0],["Thấy R chép bài hoặc nhờ làm hộ, em gợi ý R tự nghĩ trước và chỉ hướng dẫn khi thật sự khó.",1],["Để rèn tự lập như P ở môi trường mới, em nhờ bố mẹ hoặc bạn làm hộ bài khó cho đỡ mất thời gian.",0]],e:"Ý b, d SAI: tự lập không có nghĩa là xa rời mọi người, và nhờ làm hộ bài không rèn được tự lập. Ý a, c ĐÚNG: P tự giác là tự lập; giúp bạn đúng cách là hướng dẫn chứ không làm thay."},
+ {t:"Câu Đ–S GDCD 6 · Tự lập (thi tìm hiểu an toàn giao thông)",txt:"Nhà trường tổ chức cuộc thi tìm hiểu an toàn giao thông, mỗi học sinh làm một bài giới thiệu ngắn. T tự đọc sách, tìm thông tin, chọn nội dung và hỏi thầy cô khi gặp chỗ khó hiểu. L chờ bạn gửi bài rồi chép lại. Nhờ tự cố gắng, T nộp bài đúng hạn và tự tin dự thi.",items:[["Tự lập giúp T chủ động làm bài, rèn năng lực giải quyết việc và nâng cao trách nhiệm.",1],["L chờ bạn gửi bài rồi chép lại là cách làm việc hiệu quả.",0],["Nếu là L, em vẫn đợi bạn làm xong rồi chép lại cho nhanh.",0],["Khi được giao nhiệm vụ như T, em chủ động tự làm để nộp đúng hạn, không chép bài.",1]],e:"Ý b, c SAI: chép bài của bạn là ỷ lại, không phải cách làm việc hiệu quả. Ý a, d ĐÚNG: tự làm bài giúp chủ động, có trách nhiệm và tự tin."},
+ {t:"Câu Đ–S GDCD 7 · Tự lập (đồ thủ công tái chế)",txt:"Trong buổi học ngoại khóa, cô giáo giao mỗi học sinh tự chuẩn bị một món đồ thủ công đơn giản từ vật liệu tái chế. S tự tìm vỏ hộp, tự cắt dán và hoàn thiện sản phẩm; còn E mang phần nguyên liệu đến lớp rồi nhờ bạn cùng nhóm làm giúp vì sợ làm xấu.",items:[["E nhờ bạn làm giúp thể hiện sự ỷ lại, chưa tự giác làm nhiệm vụ.",1],["S tự tìm vật liệu và hoàn thiện sản phẩm cho thấy S có tính tự lập.",1],["Thấy E định nhờ làm hộ, em làm thay luôn sản phẩm cho E để nhóm được điểm cao.",0],["Nếu là E, em tự làm thử sản phẩm theo sức mình và chỉ nhờ góp ý khi cần.",1]],e:"Ý c SAI: làm thay cho bạn khiến bạn càng ỷ lại. Ý a, b, d ĐÚNG: tự làm theo sức mình, chỉ nhờ góp ý khi cần mới là tự lập."},
+ {t:"Câu Đ–S GDCD 8 · Tự lập (chuẩn bị dã ngoại)",txt:"Sắp tới chuyến tham quan dã ngoại của lớp, cô giáo dặn mỗi bạn tự chuẩn bị mũ, bình nước và đồ dùng cá nhân cần thiết. D tự lên danh sách đồ dùng cần mang và tự xếp vào ba lô, còn V để mẹ xếp toàn bộ rồi đến hôm đi mới kiểm tra.",items:[["V nhờ mẹ xếp hết đồ cho thấy khả năng tự phục vụ của V chưa cao.",1],["Đi dã ngoại cùng lớp thì không cần tự lập, chỉ khi đi một mình mới cần.",0],["Trước buổi dã ngoại, em tự liệt kê, tự xếp đồ vào ba lô và kiểm tra lại.",1],["Suốt buổi dã ngoại, em nhờ cô hoặc bạn giữ hộ đồ cá nhân của mình.",0]],e:"Ý b, d SAI: tự lập cần rèn mọi lúc và đồ cá nhân phải tự quản lí. Ý a, c ĐÚNG: tự lên danh sách và tự xếp đồ là biểu hiện tự lập."}
+];
+var GESSAYS=[
+ {t:"ND 1 · Tôn trọng sự thật: khái niệm, biểu hiện, ý nghĩa, cách thực hiện",pts:["<b>Sự thật</b> là những gì có thật trong cuộc sống hiện thực và phản ánh đúng hiện thực cuộc sống.","<b>Biểu hiện tôn trọng sự thật:</b> suy nghĩ, nói và làm theo đúng thực tế khách quan; biết nhận lỗi, sửa lỗi và bảo vệ cái đúng, không che giấu hay bóp méo sự thật.","<b>Ý nghĩa:</b> góp phần bảo vệ cuộc sống, bảo vệ những giá trị đúng đắn, tránh nhầm lẫn, oan sai; giúp con người tin tưởng, gắn kết với nhau hơn; làm cho tâm hồn thanh thản và cuộc sống trở nên tốt đẹp hơn.","<b>Cách thực hiện:</b> luôn nói thật với người thân, thầy cô, bạn bè và người có trách nhiệm bằng thái độ dũng cảm, khéo léo, tinh tế và nhân ái.","<b>Liên hệ bản thân:</b> nêu 1 việc làm cụ thể của em (ví dụ: tự giác nhận lỗi khi chưa làm bài tập, không chép bài của bạn…)."]},
+ {t:"ND 2 · Tự lập: khái niệm, biểu hiện, ý nghĩa, cách rèn luyện",pts:["<b>Khái niệm:</b> Tự lập là tự làm lấy các công việc của mình trong cuộc sống.","<b>Biểu hiện:</b> tự tin, bản lĩnh cá nhân, dám đương đầu với những khó khăn, thử thách; có ý chí nỗ lực phấn đấu vươn lên trong cuộc sống; không trông chờ, dựa dẫm, ỷ lại, phụ thuộc vào người khác.","<b>Ý nghĩa:</b> người có tính tự lập thường thành công trong cuộc sống và xứng đáng nhận được sự tôn trọng của mọi người.","<b>Cách rèn luyện:</b> rèn tính tự lập trong học tập, công việc và sinh hoạt hằng ngày — tự chuẩn bị sách vở, gấp chăn màn, tự làm bài tập trước khi nhờ hướng dẫn…","<b>Liên hệ bản thân:</b> nêu 1 việc làm cụ thể của em."]},
+ {t:"ND 3 · Khái niệm tự nhận thức bản thân",pts:["<b>Khái niệm:</b> Tự nhận thức bản thân là biết nhìn nhận, đánh giá đúng về bản thân mình (khả năng, hiểu biết, tính cách, sở thích, thói quen, điểm mạnh, điểm yếu…).","<b>Liên hệ bản thân:</b> tự đánh giá về em — điểm mạnh của em là…; điểm yếu của em là…; em sẽ phát huy điểm mạnh và khắc phục điểm yếu bằng cách…"]},
+ {t:"ND 4a · Tình huống: Bác Hồ tự học ngoại ngữ (tự lập)",pts:["<b>Biểu hiện của người có tính tự lập trong học tập và cuộc sống:</b> chủ động, tự giác học tập; tự tìm cách giải quyết nhiệm vụ; kiên trì, không chờ người khác làm giúp, không bỏ cuộc.","<b>Biểu hiện tự giác, chủ động của Bác Hồ:</b> dù phải lao động vất vả khi sống và làm việc ở nước ngoài, Bác vẫn tranh thủ học ngoại ngữ; khi làm việc tại Anh và Pháp, Bác mang theo cuốn từ điển nhỏ, tận dụng thời gian để học từng từ mới; nhờ kiên trì và chủ động học tập, Bác dần nâng cao vốn ngoại ngữ của mình.","<b>Liên hệ bản thân:</b> khi gặp bài tập khó hoặc nhiệm vụ học tập mới, em tự suy nghĩ và thử làm trước, tìm thêm tài liệu hoặc hỏi thầy cô để hiểu — không chờ người khác làm giúp hay bỏ cuộc; chia nhỏ công việc và kiên trì làm đến cùng."]},
+ {t:"ND 4b · Tình huống: báo cáo kết quả nhóm (tôn trọng sự thật)",pts:["Tình huống: nhóm của M mới hoàn thành một phần công việc; G đề nghị báo cáo là đã hoàn thành đầy đủ để không bị trừ điểm thi đua; M không đồng ý, trình bày đúng kết quả thực tế và thẳng thắn nhận phần việc mình chưa làm tốt.","<b>Sự thật</b> là những gì có thật, phản ánh đúng hiện thực. <b>Biểu hiện tôn trọng sự thật:</b> nói và làm đúng thực tế, nhận lỗi và sửa lỗi, bảo vệ cái đúng, không che giấu hay bóp méo sự thật.","<b>Vì sao cần tôn trọng sự thật:</b> bảo vệ những giá trị đúng đắn, tránh nhầm lẫn, oan sai; giúp con người tin tưởng, gắn kết với nhau; giúp tập thể thấy rõ thiếu sót để rút kinh nghiệm và tiến bộ.","<b>Em KHÔNG đồng tình với đề nghị của G</b> vì báo cáo sai là nói dối, che giấu sự thật, khiến nhóm không thấy thiếu sót để sửa và không công bằng với các nhóm khác.","<b>Nếu bạn năn nỉ che giấu:</b> em kiên quyết nhưng khéo léo giải thích, đề nghị cả nhóm cùng hoàn thành phần việc còn thiếu và báo cáo đúng thực tế, đồng thời nhận phần trách nhiệm của mình."]}
+];
+
+/* ============ TRẠNG THÁI GDCD — lưu riêng trên máy này ============ */
+var gKnown={}, gMcqAns={}, gMcqOrder=[], gDsPick={}, gDsDone={}, gEssayKnown={}, gErrMap={};
+var G_SAVE_KEY="onthi_gdcd6_cki_v1";
+function gSave(){ try{ localStorage.setItem(G_SAVE_KEY, JSON.stringify({gKnown:gKnown,gMcqAns:gMcqAns,gDsPick:gDsPick,gDsDone:gDsDone,gEssayKnown:gEssayKnown,gErrMap:gErrMap})); }catch(e){} }
+function gLoad(){ try{ var raw=localStorage.getItem(G_SAVE_KEY); if(!raw)return; var d=JSON.parse(raw);
+  if(d.gKnown)gKnown=d.gKnown; if(d.gMcqAns)gMcqAns=d.gMcqAns; if(d.gDsPick)gDsPick=d.gDsPick;
+  if(d.gDsDone)gDsDone=d.gDsDone; if(d.gEssayKnown)gEssayKnown=d.gEssayKnown; if(d.gErrMap)gErrMap=d.gErrMap; }catch(e){} }
+gLoad();
+var gFlashOrder=GFLASH.map(function(_,i){return i}), gFlashPos=0, gFlipped=false;
+var gExamTimer=null, gExamQs=[], gExamAns={}, gExamLeft=0, gExamDone=false;
+function gAddErr(key,label,correct){ if(!gErrMap[key]){ gErrMap[key]={label:label,correct:correct}; } gRenderErrs(); gUpdateProgress(); }
+function gRemoveErr(key){ if(gErrMap[key]){ delete gErrMap[key]; gRenderErrs(); gUpdateProgress(); } }
+function gUpdateProgress(){
+  var kc=Object.keys(gKnown).filter(function(k){return gKnown[k]}).length;
+  var mc=Object.keys(gMcqAns).filter(function(k){return gMcqAns[k]===true}).length;
+  var dsOk=0; Object.keys(gDsDone).forEach(function(g){ if(GDS[g]) GDS[g].items.forEach(function(it,ii){ if(gDsPick[g+"_"+ii]===it[1]) dsOk++; }); });
+  var es=Object.keys(gEssayKnown).filter(function(k){return gEssayKnown[k]}).length;
+  var total=16+36+32+5, done=kc+mc+dsOk+es, pct=Math.round(done/total*100);
+  var pp=$("gProgPct"); if(pp){ pp.textContent=pct+"%"; $("gProgBar").style.width=pct+"%"; }
+  var lp=$("landGPct"); if(lp){ lp.textContent=pct+"%"; $("landGBar").style.width=pct+"%"; }
+  if($("gStCard")){ $("gStCard").textContent=kc+"/16"; $("gStMcq").textContent=mc+"/36"; $("gStErr").textContent=Object.keys(gErrMap).length; }
+  if($("gFlashKnown")) $("gFlashKnown").textContent=kc;
+  var msg = pct===0 ? "Bắt đầu bằng “Học bài” để nắm ý chính, rồi lật thẻ nhớ nhé!" :
+    pct<40 ? "Tốt lắm! Cứ học tiếp theo lộ trình: Học bài → Thẻ nhớ → Luyện câu hỏi." :
+    pct<75 ? "Đã đi được hơn nửa đường rồi. Nhớ ghé “Sổ lỗi sai GDCD” để vá lỗ hổng nhé!" :
+    pct<100 ? "Sắp về đích! Làm một bài Thi thử GDCD bấm giờ để kiểm tra nào." :
+    "Xuất sắc! Con đã ôn hết toàn bộ đề cương GDCD. Trước ngày thi chỉ cần xem lại Sổ lỗi sai thôi!";
+  if($("gProgMsg")) $("gProgMsg").textContent=msg;
+  var sc=$("gMcqScore"); if(sc) sc.textContent = Object.keys(gMcqAns).length? ("Đúng "+mc+"/36 câu đã làm") : "";
+  gSave();
+}
+/* ============ GDCD: HỌC BÀI ============ */
+(function(){
+  var h="";
+  GLESSONS.forEach(function(L){
+    h+='<div class="card lesson"><span class="tag gdc">⚖️ GDCD</span><h3>'+L.t+'</h3><ul>';
+    L.pts.forEach(function(p){h+="<li>"+p+"</li>"});
+    h+='</ul><div class="mem">'+L.mem+'</div></div>';
+  });
+  $("gLessons").innerHTML=h;
+})();
+/* ============ GDCD: THẺ NHỚ ============ */
+function gShowCard(){
+  var idx=gFlashOrder[gFlashPos]; gFlipped=false; $("gFlashInner").classList.remove("flip");
+  $("gFlashQ").textContent=GFLASH[idx][0]; $("gFlashA").textContent=GFLASH[idx][1];
+  $("gFlashIdx").textContent=gFlashPos+1;
+}
+$("gFlashInner").addEventListener("click",function(){ gFlipped=!gFlipped; this.classList.toggle("flip",gFlipped); });
+$("gFlashInner").addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault(); this.click();} });
+function gNextCard(){ gFlashPos=(gFlashPos+1)%gFlashOrder.length; gShowCard(); }
+$("gBtnKnow").addEventListener("click",function(){ gKnown[gFlashOrder[gFlashPos]]=true; gNextCard(); gUpdateProgress(); });
+$("gBtnNotKnow").addEventListener("click",function(){ gKnown[gFlashOrder[gFlashPos]]=false; gNextCard(); gUpdateProgress(); });
+$("gBtnNextCard").addEventListener("click",gNextCard);
+$("gBtnPrevCard").addEventListener("click",function(){ gFlashPos=(gFlashPos-1+gFlashOrder.length)%gFlashOrder.length; gShowCard(); });
+$("gBtnShuffleCard").addEventListener("click",function(){ shuffle(gFlashOrder); gFlashPos=0; gShowCard(); });
+gShowCard();
+/* ============ GDCD: TRẮC NGHIỆM ============ */
+gMcqOrder=GMCQ.map(function(_,i){return i});
+function gRenderMcq(){
+  var h="";
+  gMcqOrder.forEach(function(qi,pos){
+    var Q=GMCQ[qi];
+    h+='<div class="card"><span class="tag gdc">⚖️ '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    Q.o.forEach(function(op,oi){
+      var cls="opt", dis="";
+      if(gMcqAns.hasOwnProperty(qi)){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(gMcqAns["pick_"+qi]===oi)cls+=" wrong"; }
+      h+='<button class="'+cls+'" data-gq="'+qi+'" data-go="'+oi+'"'+dis+'>'+String.fromCharCode(65+oi)+'. '+op+'</button>';
+    });
+    h+='</div><div class="explain'+(gMcqAns.hasOwnProperty(qi)?" show":"")+'" id="gex-'+qi+'">💡 '+Q.e+'</div></div>';
+  });
+  $("gMcqList").innerHTML=h;
+}
+$("gMcqList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||b.disabled)return;
+  var qi=+b.getAttribute("data-gq"), oi=+b.getAttribute("data-go"), Q=GMCQ[qi];
+  gMcqAns["pick_"+qi]=oi; gMcqAns[qi]=(oi===Q.c);
+  if(oi===Q.c) gRemoveErr("gmcq"+qi); else gAddErr("gmcq"+qi, Q.q, Q.o[Q.c]);
+  gRenderMcq(); gUpdateProgress();
+});
+$("gBtnShuffleMcq").addEventListener("click",function(){ shuffle(gMcqOrder); gRenderMcq(); window.scrollTo({top:0,behavior:"smooth"}); });
+$("gBtnResetMcq").addEventListener("click",function(){ gMcqAns={}; GMCQ.forEach(function(_,i){gRemoveErr("gmcq"+i)}); gRenderMcq(); gUpdateProgress(); });
+gRenderMcq();
+/* ============ GDCD: ĐÚNG – SAI ============ */
+(function(){
+  var h="";
+  GDS.forEach(function(G,gi){
+    h+='<div class="card"><span class="tag gdc">⚖️ GDCD</span><p class="qtext">'+G.t+'</p><p style="font-size:15px;background:var(--bg);border-radius:10px;padding:10px">'+G.txt+'</p>';
+    G.items.forEach(function(it,ii){
+      h+='<div class="dsitem"><p><b>'+String.fromCharCode(97+ii)+')</b> '+it[0]+' <span class="res" id="gdsr-'+gi+'-'+ii+'"></span></p><div class="dsbtns"><button class="dsbtn" data-gg="'+gi+'" data-gi="'+ii+'" data-gv2="1">Đúng</button><button class="dsbtn" data-gg="'+gi+'" data-gi="'+ii+'" data-gv2="0">Sai</button></div></div>';
+    });
+    h+='<div class="btnrow"><button class="btn small" style="background:var(--violet)" data-gcheck="'+gi+'">Kiểm tra câu này</button></div><div class="explain" id="gdsex-'+gi+'">💡 '+G.e+'</div></div>';
+  });
+  $("gDsList").innerHTML=h;
+})();
+$("gDsList").addEventListener("click",function(e){
+  var b=e.target.closest(".dsbtn");
+  if(b){ var g=b.getAttribute("data-gg"),i=b.getAttribute("data-gi"),v=+b.getAttribute("data-gv2"); gDsPick[g+"_"+i]=v;
+    var sibs=b.parentElement.querySelectorAll(".dsbtn"); sibs.forEach(function(x){x.classList.remove("selT","selF")});
+    b.classList.add(v===1?"selT":"selF"); gSave(); return; }
+  var c=e.target.closest("[data-gcheck]");
+  if(c){ var gi=+c.getAttribute("data-gcheck"); gDsDone[gi]=true;
+    GDS[gi].items.forEach(function(it,ii){
+      var r=$("gdsr-"+gi+"-"+ii), pick=gDsPick[gi+"_"+ii];
+      if(pick===undefined){ r.textContent="· chưa chọn"; r.className="res no"; }
+      else if(pick===it[1]){ r.textContent="✓ Đúng rồi!"; r.className="res ok"; gRemoveErr("gds"+gi+"_"+ii); }
+      else { r.textContent="✗ Sai — đáp án: "+(it[1]===1?"Đúng":"Sai"); r.className="res no"; gAddErr("gds"+gi+"_"+ii, GDS[gi].t+" — ý "+String.fromCharCode(97+ii)+": "+it[0], it[1]===1?"Đúng":"Sai"); }
+    });
+    $("gdsex-"+gi).classList.add("show"); gUpdateProgress();
+  }
+});
+/* ============ GDCD: TỰ LUẬN ============ */
+(function(){
+  var h="";
+  GESSAYS.forEach(function(E,ei){
+    h+='<details class="essay"><summary><span class="tag gdc">⚖️ GDCD</span> '+E.t+' <span style="color:var(--violet)">▾</span></summary><ul>';
+    E.pts.forEach(function(p){h+="<li>"+p+"</li>"});
+    h+='</ul><button class="btn small sec2" data-gessay="'+ei+'">Đánh dấu đã thuộc</button></details>';
+  });
+  $("gEssayList").innerHTML=h;
+})();
+$("gEssayList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-gessay]"); if(!b)return;
+  var ei=+b.getAttribute("data-gessay");
+  gEssayKnown[ei]=!gEssayKnown[ei];
+  b.textContent=gEssayKnown[ei]?"✅ Đã thuộc nội dung này":"Đánh dấu đã thuộc";
+  b.classList.toggle("knownBtn",!!gEssayKnown[ei]); b.classList.toggle("on",!!gEssayKnown[ei]);
+  if(gEssayKnown[ei]){b.style.background="var(--ok)";b.style.color="#fff";b.style.borderColor="var(--ok)"}else{b.style.background="";b.style.color="";b.style.borderColor=""}
+  gUpdateProgress();
+});
+/* ============ GDCD: THI THỬ ============ */
+function gStartExam(){
+  gExamQs=shuffle(GMCQ.map(function(_,i){return i}).slice()).slice(0,20);
+  gExamAns={}; gExamDone=false; gExamLeft=15*60;
+  $("gExamIntro").style.display="none"; $("gExamResult").innerHTML=""; $("gExamBody").style.display="block";
+  var h="";
+  gExamQs.forEach(function(qi,pos){
+    var Q=GMCQ[qi];
+    h+='<div class="card"><span class="tag gdc">⚖️ '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    Q.o.forEach(function(op,oi){ h+='<button class="opt" data-geq="'+qi+'" data-geo="'+oi+'">'+String.fromCharCode(65+oi)+'. '+op+'</button>'; });
+    h+="</div></div>";
+  });
+  $("gExamList").innerHTML=h;
+  $("gExamTimer").textContent=fmtT(gExamLeft); $("gExamTimer").classList.remove("low");
+  clearInterval(gExamTimer);
+  gExamTimer=setInterval(function(){ gExamLeft--; $("gExamTimer").textContent=fmtT(Math.max(gExamLeft,0)); if(gExamLeft<=60)$("gExamTimer").classList.add("low"); if(gExamLeft<=0){ gSubmitExam(true); } },1000);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("gExamList").addEventListener("click",function(e){
+  if(gExamDone)return;
+  var b=e.target.closest(".opt"); if(!b)return;
+  var qi=b.getAttribute("data-geq"); gExamAns[qi]=+b.getAttribute("data-geo");
+  var sibs=b.parentElement.querySelectorAll(".opt"); sibs.forEach(function(x){x.style.borderColor="";x.style.background=""});
+  b.style.borderColor="var(--violet)"; b.style.background="var(--gdc-bg)";
+});
+function gSubmitExam(auto){
+  if(gExamDone)return; gExamDone=true; clearInterval(gExamTimer);
+  var score=0, wrong=[];
+  gExamQs.forEach(function(qi){ var Q=GMCQ[qi]; if(gExamAns[qi]===Q.c){score++; gRemoveErr("gmcq"+qi);} else { wrong.push(qi); gAddErr("gmcq"+qi, Q.q, Q.o[Q.c]); } });
+  var point=(score/20*10).toFixed(1).replace(".",",");
+  var h='<div class="card"><div class="scoreBig">'+score+'/20 câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+(score>=18?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":score>=14?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":score>=10?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai GDCD và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
+  if(wrong.length){ h+="<h3>Các câu cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=GMCQ[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
+  else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
+  h+='<div class="btnrow"><button class="btn" style="background:var(--violet)" onclick="gStartExam()">Thi thử lại (đề mới)</button><button class="btn sec2" onclick="goG(\'gerrors\')">Xem sổ lỗi sai GDCD</button></div></div>';
+  $("gExamResult").innerHTML=h; $("gExamBody").style.display="none"; $("gExamIntro").style.display="block";
+  $("gExamIntro").innerHTML='<button class="btn" style="width:100%;background:var(--violet)" onclick="gStartExam()">▶ Thi thử lần nữa</button>';
+  gUpdateProgress();
+  $("gExamResult").scrollIntoView({behavior:"smooth"});
+}
+$("gBtnStartExam").addEventListener("click",gStartExam);
+$("gBtnSubmitExam").addEventListener("click",function(){ gSubmitExam(false); });
+/* ============ GDCD: SỔ LỖI SAI ============ */
+function gRenderErrs(){
+  var keys=Object.keys(gErrMap);
+  if(!keys.length){ $("gErrList").innerHTML='<div class="card empty">🎉 Sổ đang trống — chưa có câu GDCD sai nào. Làm bài mà sai thì câu đó sẽ tự xuất hiện ở đây.</div>'; return; }
+  var h="";
+  keys.forEach(function(k){ var E=gErrMap[k]; h+='<div class="card"><p style="margin:0 0 6px;font-weight:600">✗ '+E.label+'</p><p style="margin:0;font-size:15px">Đáp án đúng: <b style="color:var(--ok)">'+E.correct+'</b></p></div>'; });
+  $("gErrList").innerHTML=h;
+}
+$("gBtnClearErr").addEventListener("click",function(){ gErrMap={}; gRenderErrs(); gUpdateProgress(); });
+/* ============ GDCD: KHÔI PHỤC GIAO DIỆN THEO TIẾN ĐỘ ĐÃ LƯU ============ */
+(function(){
+  GDS.forEach(function(G,gi){
+    G.items.forEach(function(it,ii){
+      var pick=gDsPick[gi+"_"+ii];
+      if(pick!==undefined){
+        var btns=document.querySelectorAll('.dsbtn[data-gg="'+gi+'"][data-gi="'+ii+'"]');
+        btns.forEach(function(x){ if(+x.getAttribute("data-gv2")===pick) x.classList.add(pick===1?"selT":"selF"); });
+      }
+      if(gDsDone[gi]){
+        var r=$("gdsr-"+gi+"-"+ii);
+        if(pick===undefined){ r.textContent="· chưa chọn"; r.className="res no"; }
+        else if(pick===it[1]){ r.textContent="✓ Đúng rồi!"; r.className="res ok"; }
+        else { r.textContent="✗ Sai — đáp án: "+(it[1]===1?"Đúng":"Sai"); r.className="res no"; }
+      }
+    });
+    if(gDsDone[gi]) $("gdsex-"+gi).classList.add("show");
+  });
+  GESSAYS.forEach(function(E,ei){
+    if(gEssayKnown[ei]){
+      var b=document.querySelector('[data-gessay="'+ei+'"]');
+      if(b){ b.textContent="✅ Đã thuộc nội dung này"; b.classList.add("knownBtn","on"); b.style.background="var(--ok)"; b.style.color="#fff"; b.style.borderColor="var(--ok)"; }
+    }
+  });
+})();
+gRenderErrs(); gUpdateProgress();
 </script>
 </body>
 </html>
