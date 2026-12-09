@@ -147,7 +147,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="meta">
       <span class="chip">🏺 Lịch sử &amp; Địa lí: 10 bài</span>
       <span class="chip">⚖️ GDCD: Bài 2–6</span>
-      <span class="chip">⏱ Thi thử 15 phút mỗi môn</span>
+      <span class="chip">⏱ Thi thử Sử / Địa riêng · 15 câu/đề · 15 phút</span>
     </div>
   </div>
 
@@ -197,7 +197,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <button class="navbtn" data-v="ds"><span class="ic">⚖️</span>Đúng – Sai</button>
     <button class="navbtn" data-v="short"><span class="ic">🔢</span>Tính toán</button>
     <button class="navbtn" data-v="essay"><span class="ic">✍️</span>Tự luận</button>
-    <button class="navbtn" data-v="exam"><span class="ic">⏱</span>Thi thử</button>
+    <button class="navbtn" data-v="exam"><span class="ic">⏱</span>Thi thử Sử/Địa</button>
     <button class="navbtn" data-v="errors"><span class="ic">📕</span>Sổ lỗi sai</button>
   </nav>
   </div>
@@ -233,13 +233,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="plan">
       <div class="step"><div class="n">1</div><div><b>Chặng 1 · Nắm ý chính (Học bài + Thẻ nhớ)</b><p>Đọc tóm tắt 10 bài, lật thẻ nhớ cho đến khi bấm “Đã thuộc” hết 20 thẻ. Chưa thuộc thẻ nào thì cứ để đó, quay lại sau.</p></div></div>
       <div class="step"><div class="n">2</div><div><b>Chặng 2 · Luyện theo dạng đề (Trắc nghiệm · Đúng–Sai · Tính toán · Tự luận)</b><p>Làm từng câu, xem giải thích ngay khi sai. Câu sai tự chui vào “Sổ lỗi sai” để ôn lại — đây là phần hay mất điểm nhất nếu bỏ qua.</p></div></div>
-      <div class="step"><div class="n">3</div><div><b>Chặng 3 · Thi thử bấm giờ</b><p>Làm đề thi thử 20 câu trong 15 phút như thi thật. Trước ngày thi, chỉ cần ôn lại Sổ lỗi sai + 7 câu tự luận là đủ tự tin.</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>Chặng 3 · Thi thử Lịch sử / Thi thử Địa lí — mỗi đề 15 câu, 15 phút</b><p>Lịch sử và Địa lí ghi chung một môn nhưng thi riêng, nên con làm từng đề riêng như thi thật: đề Lịch sử 15 câu và đề Địa lí 15 câu, mỗi đề bấm giờ 15 phút. Trước ngày thi, chỉ cần ôn lại Sổ lỗi sai + 7 câu tự luận là đủ tự tin.</p></div></div>
     </div>
     <div class="card" style="margin-top:12px">
       <h3 style="margin:0 0 6px">📌 Phạm vi thi (theo hướng dẫn của trường, 04/12/2026)</h3>
       <p style="margin:4px 0;font-size:15.5px"><b>Lịch sử:</b> Bài 6 Xã hội nguyên thuỷ · Bài 7 Ai Cập &amp; Lưỡng Hà · Bài 8 Ấn Độ · Bài 9 Trung Quốc · Bài 10 Hy Lạp &amp; La Mã (mục 1).</p>
       <p style="margin:4px 0;font-size:15.5px"><b>Địa lí:</b> Bài 7 Tự quay của Trái Đất · Bài 10 Cấu tạo Trái Đất · Bài 11 Nội sinh – ngoại sinh, tạo núi · Bài 12 Núi lửa &amp; động đất · Bài 15 Lớp vỏ khí (mục 1, 2) + các phép tính tỉ lệ, gấp, hơn – kém và nhiệt độ theo độ cao.</p>
-      <div class="btnrow"><button class="btn" onclick="go('learn')">Bắt đầu học bài →</button><button class="btn sec2" onclick="go('exam')">Thi thử ngay</button></div>
+      <div class="btnrow"><button class="btn" onclick="go('learn')">Bắt đầu học bài →</button><button class="btn sec2" onclick="go('exam')">Thi thử Sử / Địa →</button></div>
     </div>
   </section>
 
@@ -300,10 +300,24 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
 
   <!-- EXAM -->
   <section class="view" id="v-exam">
-    <h2 class="sec">⏱ Thi thử — 20 câu · 15 phút</h2>
-    <p class="sub">20 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 36 câu. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
-    <div id="examIntro"><button class="btn" id="btnStartExam" style="width:100%">▶ Bắt đầu thi thử</button></div>
+    <h2 class="sec">⏱ Thi thử Lịch sử / Thi thử Địa lí — mỗi đề 15 câu, 15 phút</h2>
+    <p class="sub">Tuy ghi chung là môn Lịch sử &amp; Địa lí nhưng ở trường thi riêng từng phân môn, nên ở đây con cũng thi riêng nhé! Chọn một đề bên dưới: mỗi đề lấy ngẫu nhiên 15 câu từ 18 câu của đúng phân môn đó, bấm giờ 15 phút, chấm điểm /10. Mỗi lần bấm thi là một bộ câu khác nhau. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <div id="examIntro">
+      <div class="card" style="border-color:var(--terra)">
+        <span class="tag his">🏺 LỊCH SỬ</span>
+        <p class="qtext" style="margin-bottom:4px">Thi thử LỊCH SỬ — 15 câu · 15 phút</p>
+        <p style="margin:0 0 10px;font-size:15px;color:var(--muted)">Chỉ gồm câu hỏi Lịch sử (Bài 6–10), lấy ngẫu nhiên 15 trong 18 câu của ngân hàng Lịch sử.</p>
+        <button class="btn" id="btnStartExamHis" style="width:100%;background:var(--terra)" onclick="startExam('his')">▶ Bắt đầu thi thử Lịch sử</button>
+      </div>
+      <div class="card" style="border-color:var(--teal)">
+        <span class="tag geo">🌏 ĐỊA LÍ</span>
+        <p class="qtext" style="margin-bottom:4px">Thi thử ĐỊA LÍ — 15 câu · 15 phút</p>
+        <p style="margin:0 0 10px;font-size:15px;color:var(--muted)">Chỉ gồm câu hỏi Địa lí (Bài 7, 10, 11, 12, 15), lấy ngẫu nhiên 15 trong 18 câu của ngân hàng Địa lí.</p>
+        <button class="btn" id="btnStartExamGeo" style="width:100%" onclick="startExam('geo')">▶ Bắt đầu thi thử Địa lí</button>
+      </div>
+    </div>
     <div id="examBody" style="display:none">
+      <div id="examTitle" style="font-size:20px;font-weight:900;text-align:center;margin-bottom:10px">🏺 Đề thi thử LỊCH SỬ — 15 câu</div>
       <div class="timer" id="examTimer">15:00</div>
       <div id="examList"></div>
       <button class="btn" id="btnSubmitExam" style="width:100%">Nộp bài</button>
@@ -539,7 +553,7 @@ function loadProgress(){
 }
 loadProgress();
 var flashOrder=[], flashPos=0, flipped=false;
-var examTimer=null, examQs=[], examAns={}, examLeft=0, examDone=false;
+var examTimer=null, examQs=[], examAns={}, examLeft=0, examDone=false, examSubject="his";
 function $(id){return document.getElementById(id)}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function go(v){
@@ -692,10 +706,15 @@ $("essayList").addEventListener("click",function(e){
 });
 /* ============ THI THỬ ============ */
 function fmtT(s){var m=Math.floor(s/60),ss=s%60;return (m<10?"0":"")+m+":"+(ss<10?"0":"")+ss}
-function startExam(){
-  examQs=shuffle(MCQ.map(function(_,i){return i}).slice()).slice(0,20);
+function examSubjectLabel(){ return examSubject==="geo" ? "ĐỊA LÍ" : "LỊCH SỬ"; }
+function examSubjectIcon(){ return examSubject==="geo" ? "🌏" : "🏺"; }
+function startExam(subj){
+  if(subj==="his"||subj==="geo") examSubject=subj;
+  var pool=MCQ.map(function(_,i){return i}).filter(function(i){return MCQ[i].s===examSubject});
+  examQs=shuffle(pool.slice()).slice(0,15);
   examAns={}; examDone=false; examLeft=15*60;
   $("examIntro").style.display="none"; $("examResult").innerHTML=""; $("examBody").style.display="block";
+  var et=$("examTitle"); if(et) et.textContent=examSubjectIcon()+" Đề thi thử "+examSubjectLabel()+" — 15 câu · 15 phút";
   var h="";
   examQs.forEach(function(qi,pos){
     var Q=MCQ[qi];
@@ -720,17 +739,19 @@ function submitExam(auto){
   if(examDone)return; examDone=true; clearInterval(examTimer);
   var score=0, wrong=[];
   examQs.forEach(function(qi){ var Q=MCQ[qi]; if(examAns[qi]===Q.c){score++; removeErr("mcq"+qi);} else { wrong.push(qi); addErr("mcq"+qi, Q.q, Q.o[Q.c]); } });
-  var point=(score/20*10).toFixed(1).replace(".",",");
-  var h='<div class="card"><div class="scoreBig">'+score+'/20 câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+ (score>=18?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":score>=14?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":score>=10?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
-  if(wrong.length){ h+="<h3>Các câu cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=MCQ[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
+  var total=examQs.length||15;
+  var point=(score/total*10).toFixed(1).replace(".",",");
+  var ratio=total?score/total:0;
+  var label=examSubjectLabel(), icon=examSubjectIcon(), other=examSubject==="geo"?"his":"geo", otherLabel=examSubject==="geo"?"LỊCH SỬ":"ĐỊA LÍ", otherIcon=examSubject==="geo"?"🏺":"🌏";
+  var h='<div class="card"><p style="text-align:center;margin:0 0 4px;font-weight:900;font-size:19px">'+icon+' Kết quả đề thi thử '+label+'</p><div class="scoreBig">'+score+'/'+total+' câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+ (ratio>=0.9?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":ratio>=0.7?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":ratio>=0.5?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
+  if(wrong.length){ h+="<h3>Các câu "+label.toLowerCase().replace("địa lí","Địa lí")+" cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=MCQ[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
   else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
-  h+='<div class="btnrow"><button class="btn" onclick="startExam()">Thi thử lại (đề mới)</button><button class="btn sec2" onclick="go(\'errors\')">Xem sổ lỗi sai</button></div></div>';
+  h+='<div class="btnrow"><button class="btn" onclick="startExam(\''+examSubject+'\')">Thi thử lại '+label+' (đề mới)</button><button class="btn sec2" onclick="startExam(\''+other+'\')">'+otherIcon+' Thi thử '+otherLabel+'</button><button class="btn sec2" onclick="go(\'errors\')">Xem sổ lỗi sai</button></div></div>';
   $("examResult").innerHTML=h; $("examBody").style.display="none"; $("examIntro").style.display="block";
-  $("examIntro").innerHTML='<button class="btn" style="width:100%" onclick="startExam()">▶ Thi thử lần nữa</button>';
   updateProgress();
   $("examResult").scrollIntoView({behavior:"smooth"});
 }
-$("btnStartExam").addEventListener("click",startExam);
+/* Hai nút chọn đề dùng onclick="startExam('his'/'geo')" ngay trong HTML */
 $("btnSubmitExam").addEventListener("click",function(){ submitExam(false); });
 /* ============ SỔ LỖI SAI ============ */
 function renderErrs(){
