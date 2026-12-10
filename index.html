@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Ôn thi Lớp 6 — Cuối kì I · Lịch sử &amp; Địa lí · GDCD</title>
+<title>Ôn thi Lớp 6 — Cuối kì I · Lịch sử &amp; Địa lí · GDCD · Tin học</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -13,13 +13,13 @@
   --bg:#eef6f1; --bg2:#ffffff; --card:#ffffff; --ink:#13251f; --muted:#5a6d66;
   --line:#d7e6dd; --teal:#0e7c61; --teal-d:#095c47; --amber:#e8930c; --amber-bg:#fff4dc;
   --terra:#c0532a; --terra-bg:#fdeee6; --geo-bg:#e3f2ec; --ok:#12805c; --ok-bg:#dff5ea;
-  --bad:#c62828; --bad-bg:#fde8e8; --violet:#5b4bc4; --gdc-bg:#ece9ff;
+  --bad:#c62828; --bad-bg:#fde8e8; --violet:#5b4bc4; --gdc-bg:#ece9ff; --tin:#0369a1; --tin-bg:#e0f2fe;
   --shadow:0 6px 20px rgba(14,60,45,.10);
   --bottom-padding:0px;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0e1d18; --bg2:#12261f; --card:#162e26; --ink:#eaf5ef; --muted:#a7bdb3;
-  --line:#2a463b; --teal:#2fbf9a; --teal-d:#7fe3c6; --amber-bg:#3a2c10; --terra-bg:#3a2115; --gdc-bg:#2c2850;
+  --line:#2a463b; --teal:#2fbf9a; --teal-d:#7fe3c6; --amber-bg:#3a2c10; --terra-bg:#3a2115; --gdc-bg:#2c2850; --tin:#7dd3fc; --tin-bg:#123043;
   --geo-bg:#173a2f; --ok-bg:#14382a; --bad-bg:#3d1a1a; --shadow:0 6px 20px rgba(0,0,0,.35); }
 }
 *{box-sizing:border-box}
@@ -123,8 +123,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
 .subjCard .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .subjCard .big{font-size:26px;font-weight:900;color:var(--teal)}
 .subjCard.g .big{color:var(--violet)}
+.subjCard.t .big{color:var(--tin)}
 .tag.gdc{background:var(--gdc-bg);color:var(--violet)}
+.tag.tin{background:var(--tin-bg);color:var(--tin)}
 #gNav .navbtn.on{border-color:var(--violet);background:var(--gdc-bg);color:var(--violet)}
+#tNav .navbtn.on{border-color:var(--tin);background:var(--tin-bg);color:var(--tin)}
 .teach{margin-top:12px;border:2px solid var(--amber);background:var(--amber-bg);border-radius:14px;padding:14px 14px 12px;font-size:16.5px;line-height:1.55}
 .teach h4{margin:0 0 8px;font-size:18.5px;font-weight:900}
 .teach p{margin:6px 0}
@@ -143,10 +146,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
   <div class="hero">
     <div class="school">THCS Nha Trang · Năm học 2026–2027</div>
     <h1>Ôn thi Lớp 6 — Cuối học kì I</h1>
-    <p>Hai môn, hai mục lớn — học theo đúng đề cương của trường. Mỗi buổi 25 phút, làm tới đâu nhớ tới đó, tiến độ của từng môn được lưu riêng trên máy này!</p>
+    <p>Ba môn, ba mục lớn — học theo đúng đề cương của trường. Mỗi buổi 25 phút, làm tới đâu nhớ tới đó, tiến độ của từng môn được lưu riêng trên máy này!</p>
     <div class="meta">
       <span class="chip">🏺 Lịch sử &amp; Địa lí: 10 bài</span>
       <span class="chip">⚖️ GDCD: Bài 2–6</span>
+      <span class="chip">💻 Tin học: Internet · WWW · Máy tìm kiếm</span>
       <span class="chip">⏱ Thi thử Sử / Địa riêng · 15 câu/đề · 15 phút</span>
     </div>
   </div>
@@ -171,6 +175,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
         <div class="row"><span style="font-weight:800">Tiến độ</span><span class="big" id="landGPct">0%</span></div>
         <div class="bar"><i id="landGBar"></i></div>
         <button class="btn" style="width:100%;margin-top:12px;background:var(--violet)" onclick="enterSubject('gdcd')">Vào ôn GDCD →</button>
+      </div>
+      <div class="subjCard t">
+        <div class="subjIc">💻</div>
+        <h3>Tin học</h3>
+        <p>Chủ đề Internet: Internet · World Wide Web · Trình duyệt web · Máy tìm kiếm · Từ khóa. Học bài, 14 thẻ nhớ, 16 trắc nghiệm, Đúng–Sai, tự luận và thi thử.</p>
+        <div class="row"><span style="font-weight:800">Tiến độ</span><span class="big" id="landTPct">0%</span></div>
+        <div class="bar"><i id="landTBar"></i></div>
+        <button class="btn" style="width:100%;margin-top:12px;background:var(--tin)" onclick="enterSubject('tinhoc')">Vào ôn Tin học →</button>
       </div>
     </div>
   </section>
@@ -224,6 +236,31 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <button class="navbtn" data-gv="gessay"><span class="ic">✍️</span>Tự luận</button>
     <button class="navbtn" data-gv="gexam"><span class="ic">⏱</span>Thi thử</button>
     <button class="navbtn" data-gv="gerrors"><span class="ic">📕</span>Sổ lỗi sai</button>
+  </nav>
+  </div>
+
+  <div id="tinChrome" style="display:none">
+  <div style="margin-top:14px"><button class="btn sec2 small" onclick="goSubjects()">← Chọn môn khác</button> <b style="font-size:18px">💻 Tin học</b></div>
+  <div class="progressBox">
+    <div class="row"><span style="font-weight:800">Tiến độ ôn tập Tin học của con</span><span class="big" id="tProgPct" style="color:var(--tin)">0%</span></div>
+    <div class="bar"><i id="tProgBar" style="background:linear-gradient(90deg,var(--tin),#38bdf8)"></i></div>
+    <div class="stats">
+      <div class="stat"><b id="tStCard">0/14</b><span>Thẻ nhớ đã thuộc</span></div>
+      <div class="stat"><b id="tStMcq">0/16</b><span>Trắc nghiệm đúng</span></div>
+      <div class="stat"><b id="tStErr">0</b><span>Câu trong sổ lỗi sai</span></div>
+    </div>
+    <p style="margin:10px 0 0;font-size:14px;color:var(--muted)" id="tProgMsg">Bắt đầu bằng “Học bài” để nắm ý chính, rồi lật thẻ nhớ nhé!</p>
+  </div>
+
+  <nav class="navgrid" id="tNav" aria-label="Mục ôn tập Tin học">
+    <button class="navbtn on" data-tv="thome"><span class="ic">🏠</span>Trang chính</button>
+    <button class="navbtn" data-tv="tlearn"><span class="ic">📖</span>Học bài</button>
+    <button class="navbtn" data-tv="tflash"><span class="ic">🃏</span>Thẻ nhớ</button>
+    <button class="navbtn" data-tv="tmcq"><span class="ic">✅</span>Trắc nghiệm</button>
+    <button class="navbtn" data-tv="tds"><span class="ic">⚖️</span>Đúng – Sai</button>
+    <button class="navbtn" data-tv="tessay"><span class="ic">✍️</span>Tự luận</button>
+    <button class="navbtn" data-tv="texam"><span class="ic">⏱</span>Thi thử</button>
+    <button class="navbtn" data-tv="terrors"><span class="ic">📕</span>Sổ lỗi sai</button>
   </nav>
   </div>
 
@@ -418,7 +455,92 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="btnrow"><button class="btn sec2 small" id="gBtnClearErr">Xoá sổ, bắt đầu lại</button></div>
   </section>
 
-  <footer>Ôn tập theo Hướng dẫn ôn tập cuối HK I 2026–2027 · Trường THCS Nha Trang · Môn Lịch sử và Địa lí 6 và môn Giáo dục công dân 6.<br>Tiến độ của từng môn được lưu riêng trên máy này — mở lại là học tiếp được ngay.</footer>
+  <!-- TIN HỌC HOME -->
+  <section class="view" id="v-thome">
+    <h2 class="sec" style="margin-top:16px">💻 Tin học — Lộ trình 3 chặng</h2>
+    <div class="plan">
+      <div class="step"><div class="n" style="background:var(--tin)">1</div><div><b>Chặng 1 · Nắm ý chính (Học bài + Thẻ nhớ)</b><p>Đọc tóm tắt 5 mảng kiến thức, lật thẻ nhớ cho đến khi bấm “Đã thuộc” hết 14 thẻ. Khái niệm nào chưa thuộc thì cứ để đó, quay lại sau.</p></div></div>
+      <div class="step"><div class="n" style="background:var(--tin)">2</div><div><b>Chặng 2 · Luyện theo dạng đề (Trắc nghiệm · Đúng–Sai · Tự luận)</b><p>Làm từng câu, sai ở đâu cô dạy lại ở đó kèm mẹo nhớ. Câu sai tự chui vào “Sổ lỗi sai Tin học” để ôn lại — phần tự luận nhớ học cách chọn từ khóa.</p></div></div>
+      <div class="step"><div class="n" style="background:var(--tin)">3</div><div><b>Chặng 3 · Thi thử bấm giờ</b><p>Làm đề thi thử 15 câu trong 15 phút như thi thật. Trước ngày thi, chỉ cần ôn lại Sổ lỗi sai + 4 câu tự luận là đủ tự tin.</p></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin:0 0 6px">📌 Phạm vi thi (theo Hướng dẫn ôn tập Tin học 6 cuối HK I 2026–2027 của trường, 03/12/2026)</h3>
+      <p style="margin:4px 0;font-size:15.5px"><b>Nội dung:</b> Internet · World Wide Web và trang web · Trình duyệt web · Máy tìm kiếm · Từ khóa và tìm kiếm hiệu quả.</p>
+      <p style="margin:4px 0;font-size:15.5px"><b>Dạng đề:</b> 16 câu trắc nghiệm nhiều lựa chọn · 8 câu Đúng–Sai tình huống (mỗi câu 4 ý) · 4 câu tự luận.</p>
+      <div class="btnrow"><button class="btn" style="background:var(--tin)" onclick="goT('tlearn')">Bắt đầu học bài →</button><button class="btn sec2" onclick="goT('texam')">Thi thử ngay</button></div>
+    </div>
+  </section>
+
+  <!-- TIN HỌC LEARN -->
+  <section class="view" id="v-tlearn">
+    <h2 class="sec">📖 Tin học — Học bài: tóm tắt 5 mảng kiến thức</h2>
+    <p class="sub">Đọc kĩ từng mảng, nhớ dòng “Mẹo nhớ nhanh” ở cuối mỗi mảng — đó là ý chắc chắn có trong đề.</p>
+    <div id="tLessons"></div>
+  </section>
+
+  <!-- TIN HỌC FLASH -->
+  <section class="view" id="v-tflash">
+    <h2 class="sec">🃏 Tin học — Thẻ nhớ: chạm để lật thẻ</h2>
+    <p class="sub">Thẻ <span id="tFlashIdx">1</span>/14 · Đã thuộc: <b id="tFlashKnown">0</b> thẻ. Lật thẻ xem đáp án, rồi tự chấm mình trung thực nhé!</p>
+    <div class="flash"><div class="flashInner" id="tFlashInner" role="button" tabindex="0" aria-label="Lật thẻ nhớ Tin học">
+      <div class="face front"><div class="q" id="tFlashQ"></div><div class="hint">👆 Chạm vào thẻ để xem đáp án</div></div>
+      <div class="face back"><div class="a" id="tFlashA"></div><div class="hint">Chạm để lật lại mặt trước</div></div>
+    </div></div>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn warn" id="tBtnNotKnow" style="flex:1">😅 Chưa thuộc</button>
+      <button class="btn" id="tBtnKnow" style="flex:1;background:var(--tin)">🎉 Đã thuộc!</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn sec2 small" id="tBtnPrevCard">← Thẻ trước</button>
+      <button class="btn sec2 small" id="tBtnNextCard">Thẻ sau →</button>
+      <button class="btn sec2 small" id="tBtnShuffleCard">🔀 Xáo thẻ</button>
+    </div>
+  </section>
+
+  <!-- TIN HỌC MCQ -->
+  <section class="view" id="v-tmcq">
+    <h2 class="sec">✅ Tin học — Trắc nghiệm: 16 câu (nguyên văn đề cương)</h2>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
+    <div class="btnrow"><button class="btn small" style="background:var(--tin)" id="tBtnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="tBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="tMcqScore"></span></div>
+    <div id="tMcqList"></div>
+  </section>
+
+  <!-- TIN HỌC DS -->
+  <section class="view" id="v-tds">
+    <h2 class="sec">⚖️ Tin học — Đúng – Sai: 8 câu × 4 ý</h2>
+    <p class="sub">Đọc kĩ từng ý, chọn Đúng/Sai rồi bấm Kiểm tra. Thấy các chữ “luôn luôn”, “hoàn toàn”, “bất kỳ”, “chỉ” thì phải cảnh giác — đó thường là bẫy Sai.</p>
+    <div id="tDsList"></div>
+  </section>
+
+  <!-- TIN HỌC ESSAY -->
+  <section class="view" id="v-tessay">
+    <h2 class="sec">✍️ Tin học — Tự luận: 4 câu có dàn ý mẫu</h2>
+    <p class="sub">Mở dàn ý ra học thuộc từng ý gạch đầu dòng. Học xong câu nào, bấm “Đã thuộc” cho câu đó.</p>
+    <div id="tEssayList"></div>
+  </section>
+
+  <!-- TIN HỌC EXAM -->
+  <section class="view" id="v-texam">
+    <h2 class="sec">⏱ Tin học — Thi thử: 15 câu · 15 phút</h2>
+    <p class="sub">15 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 16 câu Tin học. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <div id="tExamIntro"><button class="btn" id="tBtnStartExam" style="width:100%;background:var(--tin)">▶ Bắt đầu thi thử</button></div>
+    <div id="tExamBody" style="display:none">
+      <div class="timer" id="tExamTimer">15:00</div>
+      <div id="tExamList"></div>
+      <button class="btn" id="tBtnSubmitExam" style="width:100%;background:var(--tin)">Nộp bài</button>
+    </div>
+    <div id="tExamResult"></div>
+  </section>
+
+  <!-- TIN HỌC ERRORS -->
+  <section class="view" id="v-terrors">
+    <h2 class="sec">📕 Sổ lỗi sai Tin học của con</h2>
+    <p class="sub">Mọi câu Tin học con từng làm sai đều nằm ở đây. Trước ngày thi chỉ cần ôn lại sổ này là “vá” hết lỗ hổng.</p>
+    <div id="tErrList"></div>
+    <div class="btnrow"><button class="btn sec2 small" id="tBtnClearErr">Xoá sổ, bắt đầu lại</button></div>
+  </section>
+
+  <footer>Ôn tập theo Hướng dẫn ôn tập cuối HK I 2026–2027 · Trường THCS Nha Trang · Môn Lịch sử và Địa lí 6, môn Giáo dục công dân 6 và môn Tin học 6.<br>Tiến độ của từng môn được lưu riêng trên máy này — mở lại là học tiếp được ngay.</footer>
 </div>
 
 <div class="stickybar" id="stickyBar" style="display:none">
@@ -808,20 +930,30 @@ function enterSubject(s){
   $("stickyBar").style.display="flex";
   $("lsdlChrome").style.display = s==="lsdl" ? "block" : "none";
   $("gdcdChrome").style.display = s==="gdcd" ? "block" : "none";
-  if(s==="lsdl"){ go("home"); updateProgress(); } else { goG("ghome"); }
+  $("tinChrome").style.display = s==="tinhoc" ? "block" : "none";
+  if(s==="lsdl"){ go("home"); updateProgress(); } else if(s==="gdcd"){ goG("ghome"); } else { goT("thome"); }
 }
 function goSubjects(){
   currentSubject=null;
   $("stickyBar").style.display="none";
   $("lsdlChrome").style.display="none";
   $("gdcdChrome").style.display="none";
-  go("subjects"); updateProgress(); gUpdateProgress();
+  $("tinChrome").style.display="none";
+  go("subjects"); updateProgress(); gUpdateProgress(); tUpdateProgress();
 }
 function goCur(mode){
   if(currentSubject==="gdcd"){ goG("g"+mode); }
+  else if(currentSubject==="tinhoc"){ goT("t"+mode); }
   else if(currentSubject==="lsdl"){ go(mode); }
   else { goSubjects(); }
 }
+function goT(v){
+  go(v);
+  var nb=document.querySelectorAll("#tNav .navbtn");
+  for(var j=0;j<nb.length;j++) nb[j].classList.toggle("on", nb[j].getAttribute("data-tv")===v);
+  tUpdateProgress();
+}
+document.getElementById("tNav").addEventListener("click",function(e){var b=e.target.closest(".navbtn");if(b)goT(b.getAttribute("data-tv"))});
 function goG(v){
   go(v);
   var nb=document.querySelectorAll("#gNav .navbtn");
@@ -1676,6 +1808,565 @@ document.addEventListener("click",function(e){
 },true);
 
 renderErrs(); gRenderErrs(); updateProgress(); gUpdateProgress();
+</script>
+<script>
+/* ============ DỮ LIỆU TIN HỌC (theo Hướng dẫn ôn tập Tin học 6 CKI 2026–2027, THCS Nha Trang) ============ */
+var TLESSONS=[
+ {t:"Mảng 1 · Internet",pts:["<b>Internet</b> là mạng kết nối <b>nhiều mạng máy tính</b> trên phạm vi <b>toàn cầu</b> — không phải chỉ hai máy tính, một thành phố hay một nước.","Muốn dùng Internet, máy tính phải được cài đặt và cung cấp dịch vụ bởi <b>nhà cung cấp dịch vụ Internet (ISP)</b>.","<b>Lợi ích với học sinh:</b> tiết kiệm thời gian, có nhiều tư liệu làm bài tập dự án; nâng cao kiến thức qua các khoá học trực tuyến; mở rộng giao lưu, kết nối, học tập với bạn bè trong và ngoài nước; làm việc, học tập và giải trí từ xa.","<b>Lưu ý quan trọng:</b> không phải thông tin nào trên Internet cũng đúng, cũng miễn phí và cũng được dùng tuỳ ý — phải <b>chọn lọc, kiểm chứng</b> và tôn trọng bản quyền. Xem mạng xã hội, chơi điện tử suốt cả ngày KHÔNG phải là lợi ích."],mem:"💡 Internet = mạng của các mạng, phủ khắp toàn cầu. Dùng Internet phải qua nhà cung cấp dịch vụ (ISP)."},
+ {t:"Mảng 2 · World Wide Web và trang web",pts:["<b>World Wide Web (WWW)</b> là hệ thống các <b>website</b> trên Internet, cho phép người sử dụng xem và chia sẻ thông tin qua các trang web được <b>liên kết với nhau</b>. WWW không phải là tên khác của Internet.","<b>Liên kết (siêu liên kết)</b> là một thành phần trong trang web, trỏ đến vị trí khác trên cùng trang web đó hoặc trỏ đến một trang web khác.","Trang web còn được gọi là <b>website</b>, <b>trang mạng</b>, <b>trang siêu văn bản</b> — “trang hình ảnh” KHÔNG phải là tên gọi của trang web.","Mỗi website bắt buộc phải có <b>một địa chỉ truy cập</b>.","Dữ liệu trong một trang <b>siêu văn bản (Hypertext)</b> có thể ở dạng: <b>văn bản, hình ảnh, âm thanh, video</b>."],mem:"💡 WWW = World Wide Web: hệ thống các website liên kết với nhau trên Internet."},
+ {t:"Mảng 3 · Trình duyệt web",pts:["<b>Trình duyệt web</b> là phần mềm giúp người sử dụng truy cập các trang web trên Internet. Ví dụ: <b>Google Chrome, Microsoft Edge, Cốc Cốc, Firefox</b>.","Trình duyệt hiển thị được văn bản, hình ảnh, video… và là “cánh cửa” để vào các trang web, qua đó tìm kiếm thông tin trên Internet.","Khi di chuyển con trỏ chuột vào một dòng chữ mà con trỏ đổi thành <b>hình bàn tay</b> thì chỗ đó có chứa <b>siêu liên kết</b>.","<b>Bookmark (đánh dấu trang)</b>: lưu lại trang yêu thích để lần sau mở lại ngay, không phải mất công tìm kiếm lại."],mem:"💡 Trình duyệt là cánh cửa vào web: Chrome, Edge, Cốc Cốc, Firefox. Chuột thành bàn tay = có siêu liên kết."},
+ {t:"Mảng 4 · Máy tìm kiếm",pts:["<b>Máy tìm kiếm</b> là một <b>website đặc biệt</b> hỗ trợ người sử dụng tìm kiếm thông tin trên Internet.","<b>Kết quả tìm kiếm</b> là danh sách các <b>liên kết</b> trỏ đến các trang web có chứa <b>từ khóa</b> tìm kiếm, kèm tiêu đề và đoạn trích ngắn.","Máy tìm kiếm thông dụng: <b>Google, Bing, Cốc Cốc, Yahoo</b>. Lưu ý: www.windows.com KHÔNG phải là máy tìm kiếm; Word, Excel cũng không phải.","Cách nhanh nhất để tìm thông tin trên WWW khi <b>không biết địa chỉ</b> là sử dụng <b>máy tìm kiếm</b> để tìm kiếm với <b>từ khóa</b>."],mem:"💡 Máy tìm kiếm là website đặc biệt; kết quả của nó là danh sách LIÊN KẾT chứa từ khóa."},
+ {t:"Mảng 5 · Từ khóa và tìm kiếm hiệu quả",pts:["<b>Từ khóa</b> là từ hoặc cụm từ thể hiện nội dung cần tìm; máy tìm kiếm dựa vào từ khóa để tìm các trang liên quan.","Từ khóa phải <b>ngắn gọn, chính xác, đúng trọng tâm</b> — từ khóa càng dài KHÔNG giúp kết quả càng chính xác.","Đặt từ khóa trong <b>dấu ngoặc kép “...”</b> để <b>thu hẹp</b> phạm vi tìm kiếm; dùng các <b>từ đồng nghĩa</b> để <b>mở rộng</b> kết quả tìm kiếm.","Khi xem kết quả, hãy đọc <b>tiêu đề</b> và <b>đoạn văn bản trích dẫn ngắn</b> của từng kết quả trước khi bấm vào, để tiết kiệm thời gian và chọn đúng nội dung cần thiết.","Máy tìm kiếm tìm được cả văn bản, hình ảnh, video… nhưng <b>không phải bất kì thông tin nào</b> cũng có trên Internet — gặp chữ “bất kì / tất cả / luôn luôn” là phải cảnh giác."],mem:"💡 Từ khóa: ngắn mà trúng. Ngoặc kép = thu hẹp, từ đồng nghĩa = mở rộng."}
+];
+var TFLASH=[
+ ["Internet là gì?","Mạng kết nối nhiều mạng máy tính trên phạm vi toàn cầu."],
+ ["Muốn kết nối Internet, máy tính phải được cung cấp dịch vụ bởi ai?","Nhà cung cấp dịch vụ Internet (ISP)."],
+ ["World Wide Web (WWW) là gì?","Hệ thống các website trên Internet cho phép xem và chia sẻ thông tin qua các trang web được liên kết với nhau."],
+ ["Liên kết (siêu liên kết) là gì?","Thành phần trong trang web trỏ đến vị trí khác trên cùng trang web đó hoặc trỏ đến một trang web khác."],
+ ["Mỗi website bắt buộc phải có gì?","Một địa chỉ truy cập."],
+ ["Dữ liệu trong trang siêu văn bản (Hypertext) gồm những dạng nào?","Văn bản, hình ảnh, âm thanh, video."],
+ ["Trình duyệt web là gì? Kể tên một số trình duyệt.","Phần mềm giúp truy cập các trang web trên Internet. Ví dụ: Google Chrome, Microsoft Edge, Cốc Cốc, Firefox."],
+ ["Con trỏ chuột đổi thành hình bàn tay nghĩa là gì?","Chỗ đó có chứa siêu liên kết."],
+ ["Bookmark (đánh dấu trang) dùng để làm gì?","Lưu lại trang yêu thích để lần sau mở lại ngay, không phải mất công tìm kiếm lại."],
+ ["Máy tìm kiếm là gì?","Một website đặc biệt hỗ trợ người sử dụng tìm kiếm thông tin trên Internet."],
+ ["Kết quả của việc tìm kiếm bằng máy tìm kiếm là gì?","Danh sách các liên kết trỏ đến các trang web có chứa từ khóa tìm kiếm."],
+ ["Kể tên các máy tìm kiếm thông dụng.","Google, Bing, Cốc Cốc, Yahoo."],
+ ["Không biết địa chỉ trang web, cách tìm thông tin nhanh nhất là gì?","Sử dụng máy tìm kiếm để tìm kiếm với từ khóa."],
+ ["Muốn thu hẹp phạm vi tìm kiếm thì làm thế nào?","Đặt từ khóa trong dấu ngoặc kép “...”."]
+];
+var TMCQ=[
+ {b:"Internet",q:"Internet là mạng:",o:["Kết nối hai máy tính với nhau.","Kết nối các máy tính trong một nước.","Kết nối nhiều mạng máy tính trên phạm vi toàn cầu.","Kết nối các máy tính trong một thành phố."],c:2,e:"Internet kết nối nhiều mạng máy tính trên phạm vi toàn cầu — nó là “mạng của các mạng”, không chỉ gói trong một thành phố hay một nước."},
+ {b:"Internet",q:"Để kết nối với Internet, máy tính phải được cài đặt và cung cấp dịch vụ bởi:",o:["người quản trị mạng máy tính.","người quản trị mạng xã hội.","nhà cung cấp dịch vụ Internet.","một máy tính khác."],c:2,e:"Muốn vào Internet, máy tính phải được nhà cung cấp dịch vụ Internet (ISP) cung cấp dịch vụ kết nối."},
+ {b:"Internet",q:"Câu nào đúng trong các câu sau:",o:["Chúng ta có thể sử dụng bất kì thông tin nào trên Internet mà không cần xin phép.","Thông tin trên Internet rất độc hại với học sinh nên cần cấm học sinh sử dụng Internet.","Internet cung cấp môi trường làm việc trực tuyến, học tập và giải trí từ xa.","Trên Internet có đầy đủ mọi thứ chúng ta muốn mà không cần phải tìm kiếm ở bên ngoài."],c:2,e:"Chỉ câu C đúng: Internet cho phép làm việc, học tập và giải trí từ xa. Thông tin trên Internet không được dùng tuỳ ý không xin phép, và cũng không có “đầy đủ mọi thứ”."},
+ {b:"Internet",q:"Phát biểu nào sau đây KHÔNG PHẢI là lợi ích của việc sử dụng Internet đối với học sinh?",o:["Giúp tiết kiệm thời gian và cung cấp nhiều tư liệu làm bài tập dự án.","Giúp nâng cao kiến thức bằng cách tham gia các khoá học trực tuyến.","Giúp giải trí bằng cách xem mạng xã hội và chơi điện tử suốt cả ngày.","Giúp mở rộng giao lưu, kết nối và học tập với bạn bè trong và ngoài nước."],c:2,e:"Xem mạng xã hội và chơi điện tử SUỐT CẢ NGÀY là lạm dụng Internet, không phải lợi ích. Ba ý còn lại đều là lợi ích thật."},
+ {b:"World Wide Web",q:"Trong trang web, liên kết (hay siêu liên kết) là gì?",o:["Là một thành phần trong trang web trỏ đến vị trí khác trên cùng trang web đó hoặc trỏ đến một trang web khác.","Là nội dung được thể hiện trên trình duyệt.","Là địa chỉ của một trang web.","Là địa chỉ thư điện tử."],c:0,e:"Siêu liên kết là thành phần “biết trỏ đường”: bấm vào là nhảy tới vị trí khác trong cùng trang hoặc sang trang web khác."},
+ {b:"World Wide Web",q:"World Wide Web là gì?",o:["Một trò chơi máy tính.","Một phần mềm máy tính.","Một hệ thống các website trên Internet cho phép người sử dụng xem và chia sẻ thông tin qua các trang web được liên kết với nhau.","Tên khác của Internet."],c:2,e:"WWW là hệ thống các website trên Internet, liên kết với nhau để người dùng xem và chia sẻ thông tin. WWW chỉ là một dịch vụ trên Internet, không phải tên khác của Internet."},
+ {b:"Trình duyệt web",q:"Phần mềm giúp người sử dụng truy cập các trang web trên Internet gọi là gì?",o:["Trình duyệt web.","Địa chỉ web.","Website.","Công cụ tìm kiếm."],c:0,e:"Phần mềm giúp truy cập các trang web chính là trình duyệt web, ví dụ Chrome, Edge, Cốc Cốc."},
+ {b:"World Wide Web",q:"WWW là tên viết tắt của cụm từ tiếng Anh nào dưới đây?",o:["World Web Wide.","Web World Wide.","Wide World Web.","World Wide Web."],c:3,e:"WWW = World Wide Web. Nhớ thứ tự: World (thế giới) – Wide (rộng) – Web (mạng lưới)."},
+ {b:"World Wide Web",q:"Dữ liệu trong một trang siêu văn bản (Hypertext) có thể ở những dạng nào?",o:["Văn bản.","Hình ảnh.","Âm thanh, video.","Cả ba đáp án trên đều đúng."],c:3,e:"Trang siêu văn bản chứa được cả văn bản, hình ảnh, âm thanh và video — nên đáp án đúng là “cả ba đáp án trên đều đúng”."},
+ {b:"World Wide Web",q:"Thuật ngữ nào sau đây KHÔNG dùng để chỉ trang web?",o:["Website.","Trang mạng.","Siêu văn bản.","Trang hình ảnh."],c:3,e:"Trang web còn được gọi là website, trang mạng hay trang siêu văn bản. “Trang hình ảnh” là tên bịa ra, không dùng để chỉ trang web."},
+ {b:"World Wide Web",q:"Mỗi website bắt buộc phải có",o:["tên cá nhân hoặc tổ chức sở hữu.","một địa chỉ truy cập.","địa chỉ trụ sở của đơn vị sở hữu.","địa chỉ thư điện tử."],c:1,e:"Điều bắt buộc duy nhất: mỗi website phải có một địa chỉ truy cập để người dùng tìm đến được."},
+ {b:"Máy tìm kiếm",q:"Máy tìm kiếm là gì?",o:["Một chương trình bảo vệ máy tính khỏi virus.","Một chương trình sắp xếp dữ liệu trên máy tính.","Một thiết bị phát sóng Wi-Fi.","Một website đặc biệt hỗ trợ người sử dụng tìm kiếm thông tin trên Internet."],c:3,e:"Máy tìm kiếm là một website đặc biệt, sinh ra để hỗ trợ tìm kiếm thông tin trên Internet."},
+ {b:"Máy tìm kiếm",q:"Kết quả của việc tìm kiếm bằng máy tìm kiếm là gì?",o:["Danh sách tên tác giả các bài viết có chứa từ khóa tìm kiếm.","Danh sách các liên kết trỏ đến các trang web có chứa từ khóa tìm kiếm.","Danh sách mật khẩu truy cập của các website.","Nội dung của một trang web có chứa từ khóa tìm kiếm."],c:1,e:"Máy tìm kiếm trả về danh sách các LIÊN KẾT trỏ đến trang web chứa từ khóa — con phải bấm vào liên kết mới xem được nội dung."},
+ {b:"Máy tìm kiếm",q:"Tên nào sau đây là tên của một máy tìm kiếm thông dụng?",o:["Google.","Word.","Windows Explorer.","Excel."],c:0,e:"Google là máy tìm kiếm. Word và Excel là phần mềm văn phòng, Windows Explorer là trình quản lí tệp — không phải máy tìm kiếm."},
+ {b:"Máy tìm kiếm",q:"Đâu không phải là máy tìm kiếm?",o:["www.yahoo.com.","www.google.com.","www.bing.com.","www.windows.com."],c:3,e:"Yahoo, Google, Bing đều là máy tìm kiếm. www.windows.com không phải là máy tìm kiếm."},
+ {b:"Máy tìm kiếm",q:"Cách nhanh nhất để tìm thông tin trên WWW mà không biết địa chỉ là:",o:["Hỏi địa chỉ người khác rồi ghi ra giấy, sau đó nhập địa chỉ vào thanh địa chỉ.","Nhờ người khác tìm hộ.","Di chuyển lần theo đường liên kết của các trang web.","Sử dụng máy tìm kiếm để tìm kiếm với từ khóa."],c:3,e:"Không biết địa chỉ thì cứ gõ từ khóa vào máy tìm kiếm — đó là cách nhanh nhất."}
+];
+var TDS=[
+ {t:"Câu Đ–S Tin học 1 · Đặc điểm của Internet",txt:"Internet là một mạng lưới toàn cầu kết nối hàng tỷ máy tính và thiết bị trên khắp thế giới. Nó đã trở thành một phần không thể thiếu trong cuộc sống của chúng ta, mang đến vô vàn tiện ích. Internet sở hữu những đặc điểm riêng biệt, làm nên sức hấp dẫn và tầm quan trọng của nó.",items:[["Internet là nguồn tài nguyên vô tận và miễn phí.",0],["Internet có tính toàn cầu, kết nối mọi người trên khắp thế giới.",1],["Internet có tính tương tác cao, cho phép người dùng trao đổi thông tin một cách nhanh chóng.",1],["Thông tin trên Internet luôn chính xác và đáng tin cậy.",0]],e:"Ý a SAI: Internet vô tận nhưng KHÔNG miễn phí — nhiều nội dung, dịch vụ phải trả tiền. Ý d SAI: thông tin trên Internet không phải lúc nào cũng chính xác, phải kiểm chứng. Ý b, c ĐÚNG: tính toàn cầu và tính tương tác cao là đặc điểm của Internet."},
+ {t:"Câu Đ–S Tin học 2 · Tiện ích của Internet",txt:"Internet đã trở thành một phần không thể thiếu trong cuộc sống hiện đại, mang đến vô vàn tiện ích cho con người. Từ việc tìm kiếm thông tin, giao tiếp, mua sắm đến giải trí, Internet đã thay đổi hoàn toàn cách chúng ta sống và làm việc.",items:[["Mạng xã hội giúp kết nối mọi người trên toàn cầu.",1],["Internet là nguồn thông tin vô tận, giúp học sinh tiếp cận kiến thức dễ dàng.",1],["Internet chỉ hữu ích cho những người làm việc trong lĩnh vực công nghệ.",0],["Internet hoàn toàn an toàn và không có bất kỳ rủi ro nào.",0]],e:"Ý c SAI: Internet hữu ích cho mọi người, không “chỉ” cho người làm công nghệ. Ý d SAI: Internet vẫn có rủi ro (tin giả, lừa đảo…), không thể nói “hoàn toàn an toàn”. Ý a, b ĐÚNG."},
+ {t:"Câu Đ–S Tin học 3 · Tổ chức thông tin & công cụ tìm kiếm",txt:"Internet là một kho tàng thông tin khổng lồ. Để tìm kiếm thông tin một cách hiệu quả, thông tin trên Internet cần được tổ chức một cách hợp lý. Các công cụ tìm kiếm như Google đã đóng vai trò quan trọng trong việc giúp người dùng tìm thấy thông tin mình cần.",items:[["Các trang web được kết nối với nhau thông qua các liên kết.",1],["Các công cụ tìm kiếm giúp chúng ta tìm kiếm thông tin trên Internet một cách nhanh chóng và hiệu quả.",1],["Thông tin trên Internet được tổ chức theo một cấu trúc duy nhất.",0],["Mọi thông tin trên Internet luôn được tự động sắp xếp một cách logic, dễ tìm kiếm mà người dùng không cần chọn lọc.",0]],e:"Ý c SAI: thông tin trên Internet được tổ chức theo siêu văn bản với vô số trang liên kết nhau, không theo một cấu trúc duy nhất. Ý d SAI: người dùng vẫn phải chọn lọc, không phải thông tin nào cũng tự động sắp xếp logic. Ý a, b ĐÚNG."},
+ {t:"Câu Đ–S Tin học 4 · Trình duyệt web",txt:"Trình duyệt là phần mềm ứng dụng cho phép người dùng truy cập và xem các trang web trên Internet, đóng vai trò như cửa sổ giúp chúng ta khám phá thế giới trực tuyến.",items:[["Trình duyệt chỉ hiển thị văn bản, không thể hiển thị hình ảnh hay video.",0],["Google Chrome là một trong những trình duyệt phổ biến nhất hiện nay.",1],["Trình duyệt giúp chúng ta tìm kiếm thông tin trên Internet.",1],["Tất cả các trình duyệt đều có chức năng chặn quảng cáo.",0]],e:"Ý a SAI: trình duyệt hiển thị được cả văn bản, hình ảnh và video. Ý d SAI: không phải “tất cả” trình duyệt đều có sẵn chức năng chặn quảng cáo. Ý b, c ĐÚNG: Chrome là trình duyệt phổ biến; trình duyệt là cánh cửa giúp ta vào web để tìm kiếm thông tin."},
+ {t:"Câu Đ–S Tin học 5 · Thực hành ở phòng máy",txt:"Trong giờ thực hành tại phòng máy, cô giáo hướng dẫn các bạn học sinh làm quen với Mạng thông tin toàn cầu. Cô yêu cầu mỗi học sinh mở trình duyệt và truy cập vào trang chủ của một tờ báo điện tử dành cho thiếu nhi để tìm đọc bài viết về bảo vệ môi trường.",items:[["World Wide Web là mạng thông tin toàn cầu, liên kết các website trên Internet.",1],["Google Chrome, Microsoft Edge, Cốc Cốc là các phần mềm soạn thảo văn bản tương tự như Word.",0],["Khi di chuyển con trỏ chuột vào dòng chữ tiêu đề bài viết, con trỏ đổi thành hình bàn tay, nghĩa là dòng chữ đó có chứa siêu liên kết.",1],["Để lần sau có thể mở lại ngay bài viết yêu thích mà không phải mất công tìm kiếm, học sinh có thể sử dụng tính năng đánh dấu trang (Bookmark) của trình duyệt.",1]],e:"Ý b SAI: Chrome, Edge, Cốc Cốc là TRÌNH DUYỆT web, không phải phần mềm soạn thảo văn bản. Ba ý còn lại ĐÚNG: WWW liên kết các website; chuột thành hình bàn tay là dấu hiệu có siêu liên kết; Bookmark giúp mở lại trang yêu thích thật nhanh."},
+ {t:"Câu Đ–S Tin học 6 · Máy tìm kiếm",txt:"Máy tìm kiếm là một công cụ không thể thiếu trong thời đại số, giúp chúng ta tìm kiếm thông tin trên Internet một cách nhanh chóng và hiệu quả chỉ với vài cú nhấp chuột.",items:[["Google là máy tìm kiếm phổ biến nhất thế giới.",1],["Để có kết quả tìm kiếm chính xác, cần nhập từ khóa càng dài càng tốt.",0],["Máy tìm kiếm chỉ có thể tìm kiếm được văn bản.",0],["Máy tìm kiếm có thể giúp tìm thấy bất kỳ thông tin nào trên Internet.",0]],e:"Ý b SAI: từ khóa phải ngắn gọn, chính xác — càng dài càng dễ lạc đề. Ý c SAI: máy tìm kiếm tìm được cả hình ảnh, video… Ý d SAI: không phải “bất kỳ” thông tin nào cũng có trên Internet. Chỉ ý a ĐÚNG."},
+ {t:"Câu Đ–S Tin học 7 · Lựa chọn từ khóa",txt:"Khi sử dụng công cụ tìm kiếm, việc lựa chọn từ khóa phù hợp đóng vai trò vô cùng quan trọng. Một từ khóa chính xác sẽ giúp chúng ta nhanh chóng tìm thấy thông tin cần thiết.",items:[["Từ khóa càng dài thì kết quả tìm kiếm càng nhanh chóng và chính xác.",0],["Đặt từ khóa trong dấu ngoặc kép (“ ”) để thu hẹp phạm vi tìm kiếm.",1],["Sử dụng các từ đồng nghĩa có thể giúp mở rộng kết quả tìm kiếm.",1],["Người dùng chỉ được phép sử dụng duy nhất máy tìm kiếm Google, không có công cụ tìm kiếm nào khác hoạt động được.",0]],e:"Ý a SAI: từ khóa càng dài KHÔNG làm kết quả chính xác hơn. Ý d SAI: ngoài Google còn có Bing, Cốc Cốc, Yahoo… Ý b, c ĐÚNG: ngoặc kép thu hẹp phạm vi, từ đồng nghĩa mở rộng kết quả."},
+ {t:"Câu Đ–S Tin học 8 · Bình tìm tư liệu an toàn giao thông",txt:"Bạn Bình được phân công chuẩn bị tư liệu cho buổi sinh hoạt về chủ đề “An toàn giao thông học đường”. Bình mở máy tính kết nối Internet để tìm kiếm khẩu hiệu và hình ảnh minh họa cho bài nói.",items:[["Máy tìm kiếm là một công cụ giúp tìm kiếm thông tin trên Internet theo yêu cầu của người sử dụng.",1],["Bình có thể sử dụng các máy tìm kiếm phổ biến như Google, Bing hoặc Cốc Cốc để tra cứu.",1],["Trang kết quả tìm kiếm chỉ hiển thị một danh sách duy nhất gồm các con số thống kê mà không có tiêu đề trang hay địa chỉ liên kết.",0],["Bình nên đọc tiêu đề và đoạn văn bản trích dẫn ngắn của từng kết quả trước khi bấm vào xem để tiết kiệm thời gian và chọn đúng nội dung cần thiết.",1]],e:"Ý c SAI: trang kết quả hiển thị tiêu đề trang và địa chỉ liên kết kèm đoạn trích, không phải chỉ toàn con số thống kê. Ba ý còn lại ĐÚNG — đặc biệt ý d là thói quen tìm kiếm thông minh."}
+];
+var TESSAYS=[
+ {t:"Câu 1 · Thế nào là máy tìm kiếm? Nêu một số máy tìm kiếm thông dụng",pts:["<b>Máy tìm kiếm</b> là một website đặc biệt hỗ trợ người sử dụng tìm kiếm thông tin trên Internet.","Người dùng nhập <b>từ khóa</b>, máy tìm kiếm trả về danh sách các liên kết trỏ đến những trang web có chứa từ khóa đó.","<b>Một số máy tìm kiếm thông dụng hiện nay:</b> Google, Bing, Cốc Cốc, Yahoo."]},
+ {t:"Câu 2 · Vai trò của từ khóa & từ khóa tìm “lớp vỏ Trái Đất”",pts:["<b>a) Vai trò của từ khóa:</b> từ khóa là từ hoặc cụm từ thể hiện nội dung cần tìm; máy tìm kiếm dựa vào từ khóa để tìm các trang web liên quan.","Từ khóa càng <b>ngắn gọn, chính xác, đúng trọng tâm</b> thì kết quả càng sát với nhu cầu và càng tiết kiệm thời gian.","<b>b) Tìm thông tin về lớp vỏ Trái Đất:</b> dùng từ khóa ngắn gọn và đặt trong dấu ngoặc kép để thu hẹp phạm vi, ví dụ: <b>“lớp vỏ Trái Đất”</b> hoặc <b>“cấu tạo lớp vỏ Trái Đất”</b>.","Không nên gõ cả câu hỏi dài (ví dụ cả câu “Hãy cho biết lớp vỏ Trái Đất là gì và có cấu tạo như thế nào?”) vì kết quả sẽ lan man, khó chọn đúng nội dung."]},
+ {t:"Câu 3 · Dùng máy tìm kiếm chuẩn bị chuyến du lịch Vịnh Hạ Long",pts:["<b>Các thông tin cần tìm:</b> giới thiệu về Vịnh Hạ Long và các điểm tham quan nổi tiếng; lịch trình gợi ý; phương tiện đi lại; giá vé tàu tham quan vịnh; khách sạn và nơi ở; món ăn, đặc sản; thời tiết trong những ngày đi.","<b>Từ khóa gợi ý cho từng nhóm thông tin:</b> “du lịch Vịnh Hạ Long”, “điểm tham quan Vịnh Hạ Long”, “giá vé tàu tham quan Vịnh Hạ Long”, “khách sạn Vịnh Hạ Long”, “đặc sản Hạ Long”, “thời tiết Hạ Long”.","<b>Cách làm hiệu quả:</b> tìm từng nhóm thông tin một với từ khóa riêng, ngắn gọn; đọc tiêu đề và đoạn trích của kết quả trước khi bấm vào; ghi chép lại thông tin quan trọng để trình bày cho mẹ."]},
+ {t:"Câu 4 · Điểm khác nhau cơ bản giữa tổ chức thông tin trong sách và trên Internet",pts:["<b>Trong cuốn sách:</b> thông tin được tổ chức <b>tuyến tính</b> theo thứ tự trang, chương, mục cố định; người đọc đọc tuần tự từ đầu đến cuối; nội dung đã in là cố định, khó thay đổi.","<b>Trên Internet:</b> thông tin được tổ chức theo <b>siêu văn bản</b> — các trang web liên kết với nhau bằng các <b>siêu liên kết</b>.","Người đọc trên Internet <b>không cần đọc theo thứ tự</b>: bấm vào siêu liên kết là nhảy qua lại giữa các trang liên quan.","Thông tin trên Internet còn <b>đa dạng về dạng</b> (văn bản, hình ảnh, âm thanh, video) và được <b>cập nhật thường xuyên</b>, khác hẳn nội dung in cố định trong sách."]}
+];
+
+/* ============ TRẠNG THÁI TIN HỌC — lưu riêng trên máy này ============ */
+var tKnown={}, tMcqAns={}, tMcqOrder=[], tDsPick={}, tDsDone={}, tEssayKnown={}, tErrMap={};
+var T_SAVE_KEY="onthi_tin6_cki_v1";
+function tSave(){ try{ localStorage.setItem(T_SAVE_KEY, JSON.stringify({tKnown:tKnown,tMcqAns:tMcqAns,tDsPick:tDsPick,tDsDone:tDsDone,tEssayKnown:tEssayKnown,tErrMap:tErrMap})); }catch(e){} }
+function tLoad(){ try{ var raw=localStorage.getItem(T_SAVE_KEY); if(!raw)return; var d=JSON.parse(raw);
+  if(d.tKnown)tKnown=d.tKnown; if(d.tMcqAns)tMcqAns=d.tMcqAns; if(d.tDsPick)tDsPick=d.tDsPick;
+  if(d.tDsDone)tDsDone=d.tDsDone; if(d.tEssayKnown)tEssayKnown=d.tEssayKnown; if(d.tErrMap)tErrMap=d.tErrMap; }catch(e){} }
+tLoad();
+var tFlashOrder=TFLASH.map(function(_,i){return i}), tFlashPos=0, tFlipped=false;
+var tExamTimer=null, tExamQs=[], tExamAns={}, tExamLeft=0, tExamDone=false;
+function tAddErr(key,label,correct){ tErrMap[key]={label:label,correct:correct,fixed:false}; tRenderErrs(); tUpdateProgress(); }
+function tRemoveErr(key){ if(tErrMap[key]) tErrMap[key].fixed=true; tRenderErrs(); tUpdateProgress(); }
+function tMarkFixed(key){ if(tErrMap[key]) tErrMap[key].fixed=true; tSave(); tRenderErrs(); tUpdateProgress(); }
+function tUpdateProgress(){
+  var kc=Object.keys(tKnown).filter(function(k){return tKnown[k]}).length;
+  var mc=Object.keys(tMcqAns).filter(function(k){return tMcqAns[k]===true}).length;
+  var dsOk=0; Object.keys(tDsDone).forEach(function(g){ if(TDS[g]) TDS[g].items.forEach(function(it,ii){ if(tDsPick[g+"_"+ii]===it[1]) dsOk++; }); });
+  var es=Object.keys(tEssayKnown).filter(function(k){return tEssayKnown[k]}).length;
+  var total=14+16+32+4, done=kc+mc+dsOk+es, pct=Math.round(done/total*100);
+  var pp=$("tProgPct"); if(pp){ pp.textContent=pct+"%"; $("tProgBar").style.width=pct+"%"; }
+  var lp=$("landTPct"); if(lp){ lp.textContent=pct+"%"; $("landTBar").style.width=pct+"%"; }
+  if($("tStCard")){ $("tStCard").textContent=kc+"/14"; $("tStMcq").textContent=mc+"/16";
+    $("tStErr").textContent=Object.keys(tErrMap).filter(function(k){return !tErrMap[k].fixed}).length; }
+  if($("tFlashKnown")) $("tFlashKnown").textContent=kc;
+  var msg = pct===0 ? "Bắt đầu bằng “Học bài” để nắm ý chính, rồi lật thẻ nhớ nhé!" :
+    pct<40 ? "Tốt lắm! Cứ học tiếp theo lộ trình: Học bài → Thẻ nhớ → Luyện câu hỏi." :
+    pct<75 ? "Đã đi được hơn nửa đường rồi. Nhớ ghé “Sổ lỗi sai Tin học” để vá lỗ hổng nhé!" :
+    pct<100 ? "Sắp về đích! Làm một bài Thi thử Tin học bấm giờ để kiểm tra nào." :
+    "Xuất sắc! Con đã ôn hết toàn bộ đề cương Tin học. Trước ngày thi chỉ cần xem lại Sổ lỗi sai thôi!";
+  if($("tProgMsg")) $("tProgMsg").textContent=msg;
+  var sc=$("tMcqScore"); if(sc) sc.textContent = Object.keys(tMcqAns).length? ("Đúng "+mc+"/16 câu đã làm") : "";
+  tSave();
+}
+/* ============ TIN HỌC: HỌC BÀI ============ */
+(function(){
+  var h="";
+  TLESSONS.forEach(function(L){
+    h+='<div class="card lesson"><span class="tag tin">💻 TIN HỌC</span><h3>'+L.t+'</h3><ul>';
+    L.pts.forEach(function(p){h+="<li>"+p+"</li>"});
+    h+='</ul><div class="mem">'+L.mem+'</div></div>';
+  });
+  $("tLessons").innerHTML=h;
+})();
+/* ============ TIN HỌC: THẺ NHỚ ============ */
+function tShowCard(){
+  var idx=tFlashOrder[tFlashPos]; tFlipped=false; $("tFlashInner").classList.remove("flip");
+  $("tFlashQ").textContent=TFLASH[idx][0]; $("tFlashA").textContent=TFLASH[idx][1];
+  $("tFlashIdx").textContent=tFlashPos+1;
+}
+$("tFlashInner").addEventListener("click",function(){ tFlipped=!tFlipped; this.classList.toggle("flip",tFlipped); });
+$("tFlashInner").addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault(); this.click();} });
+function tNextCard(){ tFlashPos=(tFlashPos+1)%tFlashOrder.length; tShowCard(); }
+$("tBtnKnow").addEventListener("click",function(){ tKnown[tFlashOrder[tFlashPos]]=true; tNextCard(); tUpdateProgress(); });
+$("tBtnNotKnow").addEventListener("click",function(){ tKnown[tFlashOrder[tFlashPos]]=false; tNextCard(); tUpdateProgress(); });
+$("tBtnNextCard").addEventListener("click",tNextCard);
+$("tBtnPrevCard").addEventListener("click",function(){ tFlashPos=(tFlashPos-1+tFlashOrder.length)%tFlashOrder.length; tShowCard(); });
+$("tBtnShuffleCard").addEventListener("click",function(){ shuffle(tFlashOrder); tFlashPos=0; tShowCard(); });
+tShowCard();
+/* ============ TIN HỌC: TRẮC NGHIỆM ============ */
+tMcqOrder=TMCQ.map(function(_,i){return i});
+function tRenderMcq(){
+  var h="";
+  tMcqOrder.forEach(function(qi,pos){
+    var Q=TMCQ[qi];
+    h+='<div class="card"><span class="tag tin">💻 '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    Q.o.forEach(function(op,oi){
+      var cls="opt", dis="";
+      if(tMcqAns.hasOwnProperty(qi)){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(tMcqAns["pick_"+qi]===oi)cls+=" wrong"; }
+      h+='<button class="'+cls+'" data-tq="'+qi+'" data-to="'+oi+'"'+dis+'>'+String.fromCharCode(65+oi)+'. '+op+'</button>';
+    });
+    h+='</div><div class="explain'+(tMcqAns.hasOwnProperty(qi)?" show":"")+'" id="tex-'+qi+'">💡 '+Q.e+'</div></div>';
+  });
+  $("tMcqList").innerHTML=h;
+}
+$("tMcqList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||b.disabled)return;
+  var qi=+b.getAttribute("data-tq"), oi=+b.getAttribute("data-to"), Q=TMCQ[qi];
+  tMcqAns["pick_"+qi]=oi; tMcqAns[qi]=(oi===Q.c);
+  if(oi===Q.c) tRemoveErr("tmcq"+qi); else tAddErr("tmcq"+qi, Q.q, Q.o[Q.c]);
+  tRenderMcq(); tUpdateProgress();
+});
+$("tBtnShuffleMcq").addEventListener("click",function(){ shuffle(tMcqOrder); tRenderMcq(); window.scrollTo({top:0,behavior:"smooth"}); });
+$("tBtnResetMcq").addEventListener("click",function(){ tMcqAns={}; TMCQ.forEach(function(_,i){tRemoveErr("tmcq"+i)}); tRenderMcq(); tUpdateProgress(); });
+tRenderMcq();
+/* ============ TIN HỌC: ĐÚNG – SAI ============ */
+(function(){
+  var h="";
+  TDS.forEach(function(G,gi){
+    h+='<div class="card"><span class="tag tin">💻 TIN HỌC</span><p class="qtext">'+G.t+'</p><p style="font-size:15px;background:var(--bg);border-radius:10px;padding:10px">'+G.txt+'</p>';
+    G.items.forEach(function(it,ii){
+      h+='<div class="dsitem"><p><b>'+String.fromCharCode(97+ii)+')</b> '+it[0]+' <span class="res" id="tdsr-'+gi+'-'+ii+'"></span></p><div class="dsbtns"><button class="dsbtn" data-tg="'+gi+'" data-ti="'+ii+'" data-tv2="1">Đúng</button><button class="dsbtn" data-tg="'+gi+'" data-ti="'+ii+'" data-tv2="0">Sai</button></div></div>';
+    });
+    h+='<div class="btnrow"><button class="btn small" style="background:var(--tin)" data-tcheck="'+gi+'">Kiểm tra câu này</button></div><div class="explain" id="tdsex-'+gi+'">💡 '+G.e+'</div></div>';
+  });
+  $("tDsList").innerHTML=h;
+})();
+$("tDsList").addEventListener("click",function(e){
+  var b=e.target.closest(".dsbtn");
+  if(b){ var g=b.getAttribute("data-tg"),i=b.getAttribute("data-ti"),v=+b.getAttribute("data-tv2"); tDsPick[g+"_"+i]=v;
+    var sibs=b.parentElement.querySelectorAll(".dsbtn"); sibs.forEach(function(x){x.classList.remove("selT","selF")});
+    b.classList.add(v===1?"selT":"selF"); tSave(); return; }
+  var c=e.target.closest("[data-tcheck]");
+  if(c){ var gi=+c.getAttribute("data-tcheck"); tDsDone[gi]=true;
+    TDS[gi].items.forEach(function(it,ii){
+      var r=$("tdsr-"+gi+"-"+ii), pick=tDsPick[gi+"_"+ii];
+      if(pick===undefined){ r.textContent="· chưa chọn"; r.className="res no"; }
+      else if(pick===it[1]){ r.textContent="✓ Đúng rồi!"; r.className="res ok"; tRemoveErr("tds"+gi+"_"+ii); }
+      else { r.textContent="✗ Sai — đáp án: "+(it[1]===1?"Đúng":"Sai"); r.className="res no"; tAddErr("tds"+gi+"_"+ii, TDS[gi].t+" — ý "+String.fromCharCode(97+ii)+": "+it[0], it[1]===1?"Đúng":"Sai"); }
+    });
+    $("tdsex-"+gi).classList.add("show"); tUpdateProgress();
+  }
+});
+/* ============ TIN HỌC: TỰ LUẬN ============ */
+(function(){
+  var h="";
+  TESSAYS.forEach(function(E,ei){
+    h+='<details class="essay"><summary><span class="tag tin">💻 TIN HỌC</span> '+E.t+' <span style="color:var(--tin)">▾</span></summary><ul>';
+    E.pts.forEach(function(p){h+="<li>"+p+"</li>"});
+    h+='</ul><button class="btn small sec2" data-tessay="'+ei+'">Đánh dấu đã thuộc</button></details>';
+  });
+  $("tEssayList").innerHTML=h;
+})();
+$("tEssayList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-tessay]"); if(!b)return;
+  var ei=+b.getAttribute("data-tessay");
+  tEssayKnown[ei]=!tEssayKnown[ei];
+  b.textContent=tEssayKnown[ei]?"✅ Đã thuộc câu này":"Đánh dấu đã thuộc";
+  b.classList.toggle("knownBtn",!!tEssayKnown[ei]); b.classList.toggle("on",!!tEssayKnown[ei]);
+  if(tEssayKnown[ei]){b.style.background="var(--ok)";b.style.color="#fff";b.style.borderColor="var(--ok)"}else{b.style.background="";b.style.color="";b.style.borderColor=""}
+  tUpdateProgress();
+});
+/* ============ TIN HỌC: THI THỬ ============ */
+function tStartExam(){
+  tExamQs=shuffle(TMCQ.map(function(_,i){return i}).slice()).slice(0,15);
+  tExamAns={}; tExamDone=false; tExamLeft=15*60;
+  $("tExamIntro").style.display="none"; $("tExamResult").innerHTML=""; $("tExamBody").style.display="block";
+  var h="";
+  tExamQs.forEach(function(qi,pos){
+    var Q=TMCQ[qi];
+    h+='<div class="card"><span class="tag tin">💻 '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    Q.o.forEach(function(op,oi){ h+='<button class="opt" data-teq="'+qi+'" data-teo="'+oi+'">'+String.fromCharCode(65+oi)+'. '+op+'</button>'; });
+    h+="</div></div>";
+  });
+  $("tExamList").innerHTML=h;
+  $("tExamTimer").textContent=fmtT(tExamLeft); $("tExamTimer").classList.remove("low");
+  clearInterval(tExamTimer);
+  tExamTimer=setInterval(function(){ tExamLeft--; $("tExamTimer").textContent=fmtT(Math.max(tExamLeft,0)); if(tExamLeft<=60)$("tExamTimer").classList.add("low"); if(tExamLeft<=0){ tSubmitExam(true); } },1000);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("tExamList").addEventListener("click",function(e){
+  if(tExamDone)return;
+  var b=e.target.closest(".opt"); if(!b)return;
+  var qi=b.getAttribute("data-teq"); tExamAns[qi]=+b.getAttribute("data-teo");
+  var sibs=b.parentElement.querySelectorAll(".opt"); sibs.forEach(function(x){x.style.borderColor="";x.style.background=""});
+  b.style.borderColor="var(--tin)"; b.style.background="var(--tin-bg)";
+});
+function tSubmitExam(auto){
+  if(tExamDone)return; tExamDone=true; clearInterval(tExamTimer);
+  var score=0, wrong=[];
+  tExamQs.forEach(function(qi){ var Q=TMCQ[qi]; if(tExamAns[qi]===Q.c){score++; tRemoveErr("tmcq"+qi);} else { wrong.push(qi); tAddErr("tmcq"+qi, Q.q, Q.o[Q.c]); } });
+  var total=tExamQs.length||15;
+  var point=(score/total*10).toFixed(1).replace(".",",");
+  var ratio=total?score/total:0;
+  var h='<div class="card"><p style="text-align:center;margin:0 0 4px;font-weight:900;font-size:19px">💻 Kết quả đề thi thử TIN HỌC</p><div class="scoreBig">'+score+'/'+total+' câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+(ratio>=0.9?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":ratio>=0.7?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":ratio>=0.5?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai Tin học và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
+  if(wrong.length){ h+="<h3>Các câu cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=TMCQ[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
+  else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
+  h+='<div class="btnrow"><button class="btn" style="background:var(--tin)" onclick="tStartExam()">Thi thử lại (đề mới)</button><button class="btn sec2" onclick="goT(\'terrors\')">Xem sổ lỗi sai Tin học</button></div></div>';
+  $("tExamResult").innerHTML=h; $("tExamBody").style.display="none"; $("tExamIntro").style.display="block";
+  $("tExamIntro").innerHTML='<button class="btn" style="width:100%;background:var(--tin)" onclick="tStartExam()">▶ Thi thử lần nữa</button>';
+  tUpdateProgress();
+  $("tExamResult").scrollIntoView({behavior:"smooth"});
+}
+$("tBtnStartExam").addEventListener("click",tStartExam);
+$("tBtnSubmitExam").addEventListener("click",function(){ tSubmitExam(false); });
+/* ============ TIN HỌC: SỔ LỖI SAI ============ */
+function tRenderErrs(){
+  var keys=Object.keys(tErrMap);
+  if(!keys.length){ $("tErrList").innerHTML='<div class="card empty">🎉 Sổ đang trống — chưa có câu Tin học sai nào. Làm bài mà sai thì câu đó sẽ tự xuất hiện ở đây.</div>'; return; }
+  var h="";
+  keys.forEach(function(k){ var E=tErrMap[k]; h+='<div class="card"><p style="margin:0 0 6px;font-weight:600">✗ '+E.label+'</p><p style="margin:0;font-size:15px">Đáp án đúng: <b style="color:var(--ok)">'+E.correct+'</b></p></div>'; });
+  $("tErrList").innerHTML=h;
+}
+$("tBtnClearErr").addEventListener("click",function(){ tErrMap={}; tRenderErrs(); tUpdateProgress(); });
+/* ============ TIN HỌC: KHÔI PHỤC GIAO DIỆN THEO TIẾN ĐỘ ĐÃ LƯU ============ */
+(function(){
+  TDS.forEach(function(G,gi){
+    G.items.forEach(function(it,ii){
+      var pick=tDsPick[gi+"_"+ii];
+      if(pick!==undefined){
+        var btns=document.querySelectorAll('.dsbtn[data-tg="'+gi+'"][data-ti="'+ii+'"]');
+        btns.forEach(function(x){ if(+x.getAttribute("data-tv2")===pick) x.classList.add(pick===1?"selT":"selF"); });
+      }
+      if(tDsDone[gi]){
+        var r=$("tdsr-"+gi+"-"+ii);
+        if(pick===undefined){ r.textContent="· chưa chọn"; r.className="res no"; }
+        else if(pick===it[1]){ r.textContent="✓ Đúng rồi!"; r.className="res ok"; }
+        else { r.textContent="✗ Sai — đáp án: "+(it[1]===1?"Đúng":"Sai"); r.className="res no"; }
+      }
+    });
+    if(tDsDone[gi]) $("tdsex-"+gi).classList.add("show");
+  });
+  TESSAYS.forEach(function(E,ei){
+    if(tEssayKnown[ei]){
+      var b=document.querySelector('[data-tessay="'+ei+'"]');
+      if(b){ b.textContent="✅ Đã thuộc câu này"; b.classList.add("knownBtn","on"); b.style.background="var(--ok)"; b.style.color="#fff"; b.style.borderColor="var(--ok)"; }
+    }
+  });
+})();
+tRenderErrs(); tUpdateProgress();
+</script>
+<script>
+/* ============ CÔ GIÁO DẠY LẠI KHI SAI — TIN HỌC: mẹo nhớ + trả lời lại ============ */
+var MEM_TMCQ=[
+"Internet là MẠNG CỦA CÁC MẠNG — nối nhiều mạng máy tính khắp toàn cầu.",
+"Muốn vào Internet phải qua NHÀ CUNG CẤP DỊCH VỤ (ISP) — như muốn vào nhà phải qua chủ nhà.",
+"Chỉ câu nói về làm việc, học tập, giải trí TỪ XA là đúng; “bất kì / đầy đủ mọi thứ” là bẫy sai.",
+"Chơi điện tử, lướt mạng SUỐT CẢ NGÀY là lạm dụng, không phải lợi ích.",
+"Siêu liên kết là “mũi tên chỉ đường”: bấm vào là nhảy sang chỗ khác hoặc trang khác.",
+"WWW là hệ thống các WEBSITE liên kết nhau — nó nằm TRÊN Internet, không phải tên khác của Internet.",
+"Muốn MỞ trang web thì dùng TRÌNH DUYỆT — Chrome, Edge, Cốc Cốc là trình duyệt đấy.",
+"WWW đọc xuôi: World – Wide – Web, đừng đọc ngược thứ tự.",
+"Siêu văn bản “ôm” đủ cả: chữ, hình, tiếng, phim — chọn đáp án “cả ba đều đúng”.",
+"Trang web = trang siêu văn bản; “trang hình ảnh” là tên bịa, không ai dùng.",
+"Website nào cũng phải có ĐỊA CHỈ TRUY CẬP — không địa chỉ thì không ai tìm đến được.",
+"Máy tìm kiếm là một WEBSITE ĐẶC BIỆT chuyên giúp tìm thông tin.",
+"Kết quả tìm kiếm là danh sách LIÊN KẾT — bấm vào liên kết mới thấy nội dung.",
+"Google là máy tìm kiếm; Word, Excel là phần mềm văn phòng, không tìm web được.",
+"Windows là hệ điều hành — www.windows.com không phải máy tìm kiếm đâu con.",
+"Không biết địa chỉ? Cứ gõ TỪ KHÓA vào máy tìm kiếm là nhanh nhất."
+];
+var MEM_TDS=[
+"Vô tận thì có, MIỄN PHÍ thì không — nhiều thứ trên Internet phải trả tiền; thông tin cũng không “luôn luôn” đúng.",
+"Thấy chữ “chỉ” hoặc “hoàn toàn” là phải nghi ngờ: Internet giúp MỌI người và vẫn có rủi ro.",
+"Thông tin trên Internet nối nhau bằng LIÊN KẾT, không theo một cấu trúc duy nhất; người dùng vẫn phải tự chọn lọc.",
+"Trình duyệt là cánh cửa — qua cửa vào máy tìm kiếm để tìm tin; và nó hiện được cả hình ảnh, video.",
+"Chrome, Edge, Cốc Cốc là TRÌNH DUYỆT, không phải Word; chuột thành bàn tay là có siêu liên kết.",
+"Từ khóa NGẮN mà TRÚNG; “bất kì / tất cả / luôn luôn” thường là bẫy Sai; máy tìm kiếm tìm được cả hình ảnh, video.",
+"Ngoặc kép “...” là THU HẸP, từ đồng nghĩa là MỞ RỘNG; đâu chỉ có Google — còn Bing, Cốc Cốc, Yahoo.",
+"Đọc tiêu đề và đoạn trích TRƯỚC khi bấm vào — thói quen của người tìm kiếm thông minh."
+];
+var MEM_TFLASH=[
+"Internet = mạng của các mạng, phủ khắp toàn cầu.",
+"Vào Internet phải qua nhà cung cấp dịch vụ — nhớ chữ ISP.",
+"WWW là hệ thống các website LIÊN KẾT với nhau trên Internet.",
+"Siêu liên kết là mũi tên chỉ đường trong trang web.",
+"Không có địa chỉ truy cập thì không ai tìm thấy website.",
+"Siêu văn bản có đủ: chữ – hình – tiếng – phim.",
+"Trình duyệt là cánh cửa vào web: Chrome, Edge, Cốc Cốc, Firefox.",
+"Chuột thành BÀN TAY = chỗ đó bấm được, có siêu liên kết.",
+"Bookmark là “đánh dấu trang sách” — đánh dấu để mở lại ngay.",
+"Máy tìm kiếm cũng là một website, nhưng là website ĐẶC BIỆT chuyên tìm tin.",
+"Kết quả tìm kiếm là danh sách LIÊN KẾT chứa từ khóa.",
+"Đếm máy tìm kiếm: Google – Bing – Cốc Cốc – Yahoo.",
+"Không biết địa chỉ thì dùng máy tìm kiếm + từ khóa.",
+"Ngoặc kép “...” giúp thu hẹp phạm vi tìm kiếm."
+];
+var MEM_TESSAY=[
+"Máy tìm kiếm = website đặc biệt giúp tìm tin; ví dụ: Google, Bing, Cốc Cốc, Yahoo.",
+"Từ khóa ngắn gọn, chính xác; tìm “lớp vỏ Trái Đất” thì đặt trong ngoặc kép.",
+"Đi Hạ Long: tìm theo nhóm — điểm tham quan, lịch trình, xe cộ, vé tàu, khách sạn, đặc sản, thời tiết — mỗi nhóm một từ khóa riêng.",
+"Sách thì đọc TUẦN TỰ trang này sang trang khác; Internet thì NHẢY theo siêu liên kết, không theo thứ tự."
+];
+function memForTErr(k){
+  var m;
+  if((m=k.match(/^tmcq(\d+)$/))) return MEM_TMCQ[+m[1]]||"";
+  if((m=k.match(/^tds(\d+)_/))) return MEM_TDS[+m[1]]||"";
+  return "";
+}
+/* Mẹo nhớ hiện sẵn trong phần giải thích Đúng–Sai / Tự luận Tin học */
+TDS.forEach(function(G,gi){ var ex=$("tdsex-"+gi); if(ex&&MEM_TDS[gi]) ex.insertAdjacentHTML("beforeend",memlineHTML(MEM_TDS[gi])); });
+document.querySelectorAll("#tEssayList details.essay").forEach(function(d,i){ if(MEM_TESSAY[i]){ var div=document.createElement("div"); div.innerHTML=memlineHTML(MEM_TESSAY[i]); var b=d.querySelector("button"); if(b) d.insertBefore(div.firstChild,b); } });
+/* Mẹo nhớ trong giải thích trắc nghiệm Tin học mỗi lần vẽ lại */
+var _tRmOrig=tRenderMcq;
+tRenderMcq=function(){
+  _tRmOrig();
+  document.querySelectorAll("#tMcqList .card").forEach(function(card){
+    var opt=card.querySelector(".opt[data-tq]"); if(!opt)return;
+    var qi=+opt.getAttribute("data-tq"); var ex=card.querySelector(".explain");
+    if(ex&&ex.classList.contains("show")&&!ex.querySelector(".memline")) ex.insertAdjacentHTML("beforeend",memlineHTML(MEM_TMCQ[qi]));
+  });
+};
+tRenderMcq();
+/* ---- Khối trả lời lại cho Tin học ---- */
+function buildTMcqRetry(area,qi,onSuccess){
+  var Q=TMCQ[qi];
+  var order=shuffle(Q.o.map(function(_,i){return i}));
+  area.innerHTML='<p style="font-weight:800;margin:4px 0 8px">Nghe cô giảng xong rồi, con chọn lại đáp án đúng nhé:</p><div class="opts"></div><div class="praise" style="display:none"></div>';
+  var opts=area.querySelector(".opts"), pr=area.querySelector(".praise");
+  order.forEach(function(oi){
+    var b=document.createElement("button"); b.className="opt"; b.type="button";
+    b.textContent=String.fromCharCode(65+oi)+". "+Q.o[oi];
+    b.addEventListener("click",function(){
+      if(oi===Q.c){
+        opts.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+        b.classList.add("right"); pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+        if(onSuccess)onSuccess();
+      }else{
+        b.classList.add("wrong"); b.disabled=true;
+        pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Nhớ lại mẹo nhớ của cô rồi chọn lại nhé!";
+      }
+    });
+    opts.appendChild(b);
+  });
+}
+function buildTDsItemRetry(area,gi,ii,onSuccess){
+  var G=TDS[gi]; var it=G.items[ii]; var ans=it[1];
+  area.innerHTML='<p style="font-weight:700;margin:6px 0 6px">Ý '+String.fromCharCode(97+ii)+'): '+it[0]+'</p><div class="dsbtns"><button class="dsbtn" type="button" data-v="1">Đúng</button><button class="dsbtn" type="button" data-v="0">Sai</button></div><div class="praise" style="display:none"></div>';
+  var pr=area.querySelector(".praise");
+  area.querySelectorAll(".dsbtn").forEach(function(b){
+    b.addEventListener("click",function(){
+      var v=+b.getAttribute("data-v");
+      if(v===ans){
+        area.querySelectorAll(".dsbtn").forEach(function(x){x.disabled=true});
+        b.classList.add(ans===1?"selT":"selF");
+        pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+        tDsPick[gi+"_"+ii]=ans; var r=$("tdsr-"+gi+"-"+ii); if(r){r.textContent="✓ Đúng rồi!"; r.className="res ok";} tSave();
+        if(onSuccess)onSuccess();
+      }else{
+        b.classList.add("wrong"); b.disabled=true;
+        pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Nghe lại lời cô giảng rồi chọn lại nhé!";
+      }
+    });
+  });
+}
+function teachBoxTMcq(qi){
+  var Q=TMCQ[qi];
+  var pick=tMcqAns["pick_"+qi];
+  var chosen=(pick!==undefined&&Q.o[pick])?Q.o[pick]:null;
+  var box=document.createElement("div"); box.className="teach";
+  box.innerHTML='<h4>👩‍🏫 Cô dạy lại nhé</h4>'
+    +'<p><b>Con sai ở chỗ này:</b> '+(chosen?('Con đã chọn “'+chosen+'”. Đáp án này nghe quen quen nên rất dễ nhầm, nhưng chưa đúng với ý của câu hỏi này đâu con.'):'Con chưa chọn được đáp án đúng cho câu này.')+'</p>'
+    +'<p><b>Đáp án đúng là: '+Q.o[Q.c]+'.</b> '+Q.e+'</p>'
+    +memlineHTML(MEM_TMCQ[qi])
+    +'<div class="retryArea"></div>'
+    +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con trả lời lại</button></div>';
+  var btn=box.querySelector("button");
+  btn.addEventListener("click",function(){
+    btn.parentElement.style.display="none";
+    buildTMcqRetry(box.querySelector(".retryArea"),qi,function(){
+      tMcqAns[qi]=true; tMcqAns["pick_"+qi]=TMCQ[qi].c; tMarkFixed("tmcq"+qi); tRenderMcq(); tUpdateProgress();
+      setTimeout(function(){
+        var nb=document.querySelector('#tMcqList .opt[data-tq="'+qi+'"]'); if(!nb)return;
+        var card=nb.closest(".card"); var d=document.createElement("div"); d.className="teach";
+        d.innerHTML='<p class="praise" style="margin:0">✅ '+praise()+' Câu này con đã sửa đúng rồi!</p>'+memlineHTML(MEM_TMCQ[qi]);
+        card.appendChild(d);
+      },0);
+    });
+  });
+  return box;
+}
+/* Trắc nghiệm luyện tập Tin học: sai → cô dạy lại; đúng lần đầu → khen + mẹo */
+$("tMcqList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||!b.hasAttribute("data-tq"))return;
+  var qi=+b.getAttribute("data-tq"), oi=+b.getAttribute("data-to");
+  setTimeout(function(){
+    var nb=document.querySelector('#tMcqList .opt[data-tq="'+qi+'"]'); if(!nb)return;
+    var card=nb.closest(".card"); var ex=card.querySelector(".explain");
+    if(oi===TMCQ[qi].c){
+      if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
+    }else{
+      if(!card.querySelector(".teach")){ var tb=teachBoxTMcq(qi); card.appendChild(tb); scrollTeach(tb); }
+    }
+  },0);
+});
+/* Đúng – Sai Tin học: ý nào sai cô dạy lại ý đó */
+$("tDsList").addEventListener("click",function(e){
+  var c=e.target.closest("[data-tcheck]"); if(!c)return;
+  var gi=+c.getAttribute("data-tcheck"), G=TDS[gi];
+  var card=c.closest(".card"); if(!card)return;
+  var old=card.querySelector(".teach"); if(old)old.remove();
+  var wrong=[], unchosen=[];
+  G.items.forEach(function(it,ii){
+    var p=tDsPick[gi+"_"+ii];
+    if(p===undefined)unchosen.push(ii); else if(p!==it[1])wrong.push(ii);
+  });
+  if(!wrong.length&&!unchosen.length){
+    var ex=card.querySelector(".explain");
+    if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise()+" Cả 4 ý đều đúng hết!"; ex.appendChild(pr); }
+    return;
+  }
+  var box=document.createElement("div"); box.className="teach";
+  var h='<h4>👩‍🏫 Cô dạy lại nhé</h4>';
+  wrong.forEach(function(ii){
+    h+='<p><b>Con sai ở chỗ này:</b> Ý '+String.fromCharCode(97+ii)+') con chọn <b>'+(tDsPick[gi+"_"+ii]===1?"Đúng":"Sai")+'</b> nhưng đáp án đúng là <b>'+(G.items[ii][1]===1?"Đúng":"Sai")+'</b>.</p>';
+  });
+  unchosen.forEach(function(ii){
+    h+='<p><b>Ý '+String.fromCharCode(97+ii)+') con chưa chọn</b> — làm lại cùng cô ở dưới nhé.</p>';
+  });
+  h+='<p><b>Cô giảng lại:</b> '+G.e+'</p>'+memlineHTML(MEM_TDS[gi]);
+  box.innerHTML=h;
+  var todo=wrong.concat(unchosen), remain=todo.length;
+  todo.forEach(function(ii){
+    var area=document.createElement("div"); area.className="retryArea"; box.appendChild(area);
+    buildTDsItemRetry(area,gi,ii,function(){
+      tMarkFixed("tds"+gi+"_"+ii);
+      remain--;
+      if(remain===0){ var pr2=document.createElement("p"); pr2.className="praise"; pr2.textContent="✅ "+praise()+" Con đã sửa đúng hết các ý sai của câu này rồi!"; box.appendChild(pr2); }
+    });
+  });
+  card.appendChild(box);
+  scrollTeach(box);
+});
+/* Thi thử Tin học: xem lại kết quả, câu sai có cô dạy lại + trả lời lại */
+var _tSeOrig=tSubmitExam;
+tSubmitExam=function(auto){
+  _tSeOrig(auto);
+  var resEl=$("tExamResult"); if(!resEl)return;
+  var card=resEl.querySelector(".card"); if(!card)return;
+  tExamQs.forEach(function(qi){
+    if(tExamAns[qi]===TMCQ[qi].c)return;
+    var Q=TMCQ[qi];
+    var chosen=(tExamAns[qi]!==undefined&&Q.o[tExamAns[qi]])?Q.o[tExamAns[qi]]:null;
+    var box=document.createElement("div"); box.className="teach";
+    box.innerHTML='<h4>👩‍🏫 Cô dạy lại câu này nhé</h4>'
+      +'<p><b>Câu hỏi:</b> '+Q.q+'</p>'
+      +'<p><b>Con sai ở chỗ này:</b> '+(chosen?('Con đã chọn “'+chosen+'” — đáp án này dễ nhầm nhưng chưa đúng đâu con.'):'Con chưa chọn đáp án cho câu này.')+'</p>'
+      +'<p><b>Đáp án đúng là: '+Q.o[Q.c]+'.</b> '+Q.e+'</p>'
+      +memlineHTML(MEM_TMCQ[qi])
+      +'<div class="retryArea"></div>'
+      +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con trả lời lại</button></div>';
+    var btn=box.querySelector("button");
+    btn.addEventListener("click",function(){
+      btn.parentElement.style.display="none";
+      buildTMcqRetry(box.querySelector(".retryArea"),qi,function(){
+        tMarkFixed("tmcq"+qi);
+        var n=document.createElement("p"); n.className="praise"; n.textContent="✅ Câu này đã được sửa trong Sổ lỗi sai rồi đấy con!"; box.appendChild(n);
+      });
+    });
+    card.appendChild(box);
+  });
+};
+/* Sổ lỗi sai Tin học: mẹo nhớ + trạng thái + Học lại câu này */
+function tAfterErrFixed(){
+  tRenderErrs();
+  var l=$("tErrList"); var d=document.createElement("div"); d.className="praise"; d.style.marginBottom="10px"; d.textContent="🎉 "+praise(); if(l)l.insertBefore(d,l.firstChild);
+}
+function tAugmentErrList(){
+  var listEl=$("tErrList"); if(!listEl)return;
+  var keys=Object.keys(tErrMap); if(!keys.length)return;
+  var cards=listEl.querySelectorAll(".card");
+  var unfixed=keys.filter(function(k){return !tErrMap[k].fixed});
+  var banner=document.createElement("div"); banner.className="teach"; banner.style.margin="0 0 12px";
+  if(unfixed.length===0){
+    banner.innerHTML='<p class="praise" style="margin:0">🎉 Con đã sửa hết mọi lỗi sai rồi! Cô tự hào về con — cứ giữ phong độ này đi thi nhé!</p>';
+  }else{
+    banner.innerHTML='<p style="margin:0"><b>⏳ Còn '+unfixed.length+' câu chưa sửa.</b> Bấm “Học lại câu này” để nghe cô dạy lại và trả lời lại cho nhớ nhé con.</p>';
+  }
+  var kindNames={tmcq:"Trắc nghiệm",tds:"Đúng – Sai"};
+  var kinds={};
+  keys.forEach(function(k){ var km=k.match(/^[a-z]+/)[0]; kinds[km]=kinds[km]||{all:true,any:false}; kinds[km].any=true; if(!tErrMap[k].fixed)kinds[km].all=false; });
+  Object.keys(kinds).forEach(function(km){ if(kinds[km].any&&kinds[km].all){ var p=document.createElement("p"); p.className="praise"; p.textContent="✅ Dạng "+(kindNames[km]||km)+": con đã sửa hết các câu sai — giỏi lắm!"; banner.appendChild(p); } });
+  listEl.insertBefore(banner,listEl.firstChild);
+  cards.forEach(function(card,idx){
+    var k=keys[idx]; if(!k)return; var E=tErrMap[k];
+    var st=document.createElement("p"); st.className="statusFix";
+    st.innerHTML=E.fixed?'<span style="color:var(--ok)">✅ Đã sửa</span>':'<span style="color:var(--bad)">⏳ Chưa sửa</span>';
+    card.appendChild(st);
+    var mem=memForTErr(k);
+    if(mem){ var w=document.createElement("div"); w.innerHTML=memlineHTML(mem); card.appendChild(w.firstChild); }
+    var btn=document.createElement("button"); btn.className="btn warn small"; btn.type="button"; btn.textContent="📖 Học lại câu này"; btn.style.marginTop="10px";
+    var area=document.createElement("div"); area.className="retryArea";
+    card.appendChild(btn); card.appendChild(area);
+    btn.addEventListener("click",function(){
+      btn.style.display="none";
+      var m;
+      if((m=k.match(/^tmcq(\d+)$/))){
+        var qi=+m[1];
+        buildTMcqRetry(area,qi,function(){ tMcqAns[qi]=true; tMcqAns["pick_"+qi]=TMCQ[qi].c; tSave(); tMarkFixed(k); tAfterErrFixed(); });
+      }else if((m=k.match(/^tds(\d+)_(\d+)$/))){
+        buildTDsItemRetry(area,+m[1],+m[2],function(){ tMarkFixed(k); tAfterErrFixed(); });
+      }
+    });
+  });
+}
+var _tReOrig=tRenderErrs;
+tRenderErrs=function(){ _tReOrig(); tAugmentErrList(); };
+/* Thẻ nhớ Tin học: bấm “Chưa thuộc” → cô nhắc lại thẻ đó + mẹo nhớ */
+document.addEventListener("click",function(e){
+  if(!e.target.closest("#tBtnNotKnow"))return;
+  var idx=tFlashOrder[tFlashPos]; if(idx===undefined)return;
+  var F=TFLASH[idx];
+  var panel=document.getElementById("teachFlashT");
+  if(!panel){
+    panel=document.createElement("div");
+    panel.id="teachFlashT"; panel.className="teach";
+    var flashEl=document.querySelector("#v-tflash .flash");
+    if(flashEl&&flashEl.parentNode)flashEl.parentNode.insertBefore(panel,flashEl.nextSibling);
+  }
+  panel.style.display="block";
+  panel.innerHTML='<h4>👩‍🏫 Cô nhắc lại thẻ vừa rồi nhé</h4>'
+    +'<p><b>Câu hỏi:</b> '+F[0]+'</p>'
+    +'<p><b>Đáp án:</b> '+F[1]+'</p>'
+    +memlineHTML(MEM_TFLASH[idx])
+    +'<div class="btnrow"><button class="btn sec2 small" type="button">Đã hiểu, cảm ơn cô!</button></div>';
+  panel.querySelector("button").addEventListener("click",function(){ panel.style.display="none"; });
+  scrollTeach(panel);
+},true);
+tRenderErrs(); tUpdateProgress();
 </script>
 </body>
 </html>
