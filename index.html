@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Ôn thi Lớp 6 — Cuối kì I · Lịch sử &amp; Địa lí · GDCD · Tin học · Tiếng Anh</title>
+<title>Ôn thi Lớp 6 — Cuối kì I · Lịch sử &amp; Địa lí · GDCD · Tin học · Tiếng Anh · Toán</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -13,13 +13,13 @@
   --bg:#eef6f1; --bg2:#ffffff; --card:#ffffff; --ink:#13251f; --muted:#5a6d66;
   --line:#d7e6dd; --teal:#0e7c61; --teal-d:#095c47; --amber:#e8930c; --amber-bg:#fff4dc;
   --terra:#c0532a; --terra-bg:#fdeee6; --geo-bg:#e3f2ec; --ok:#12805c; --ok-bg:#dff5ea;
-  --bad:#c62828; --bad-bg:#fde8e8; --violet:#5b4bc4; --gdc-bg:#ece9ff; --tin:#0369a1; --tin-bg:#e0f2fe; --eng:#be123c; --eng-bg:#ffe4e6;
+  --bad:#c62828; --bad-bg:#fde8e8; --violet:#5b4bc4; --gdc-bg:#ece9ff; --tin:#0369a1; --tin-bg:#e0f2fe; --eng:#be123c; --eng-bg:#ffe4e6; --math:#b45309; --math-bg:#fef3c7;
   --shadow:0 6px 20px rgba(14,60,45,.10);
   --bottom-padding:0px;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0e1d18; --bg2:#12261f; --card:#162e26; --ink:#eaf5ef; --muted:#a7bdb3;
-  --line:#2a463b; --teal:#2fbf9a; --teal-d:#7fe3c6; --amber-bg:#3a2c10; --terra-bg:#3a2115; --gdc-bg:#2c2850; --tin:#7dd3fc; --tin-bg:#123043; --eng:#fda4af; --eng-bg:#43192a;
+  --line:#2a463b; --teal:#2fbf9a; --teal-d:#7fe3c6; --amber-bg:#3a2c10; --terra-bg:#3a2115; --gdc-bg:#2c2850; --tin:#7dd3fc; --tin-bg:#123043; --eng:#fda4af; --eng-bg:#43192a; --math:#fcd34d; --math-bg:#38300f;
   --geo-bg:#173a2f; --ok-bg:#14382a; --bad-bg:#3d1a1a; --shadow:0 6px 20px rgba(0,0,0,.35); }
 }
 *{box-sizing:border-box}
@@ -125,12 +125,15 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
 .subjCard.g .big{color:var(--violet)}
 .subjCard.t .big{color:var(--tin)}
 .subjCard.e .big{color:var(--eng)}
+.subjCard.m .big{color:var(--math)}
 .tag.gdc{background:var(--gdc-bg);color:var(--violet)}
 .tag.tin{background:var(--tin-bg);color:var(--tin)}
 .tag.eng{background:var(--eng-bg);color:var(--eng)}
+.tag.math{background:var(--math-bg);color:var(--math)}
 #gNav .navbtn.on{border-color:var(--violet);background:var(--gdc-bg);color:var(--violet)}
 #tNav .navbtn.on{border-color:var(--tin);background:var(--tin-bg);color:var(--tin)}
 #eNav .navbtn.on{border-color:var(--eng);background:var(--eng-bg);color:var(--eng)}
+#mNav .navbtn.on{border-color:var(--math);background:var(--math-bg);color:var(--math)}
 .teach{margin-top:12px;border:2px solid var(--amber);background:var(--amber-bg);border-radius:14px;padding:14px 14px 12px;font-size:16.5px;line-height:1.55}
 .teach h4{margin:0 0 8px;font-size:18.5px;font-weight:900}
 .teach p{margin:6px 0}
@@ -149,12 +152,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
   <div class="hero">
     <div class="school">THCS Nha Trang · Năm học 2026–2027</div>
     <h1>Ôn thi Lớp 6 — Cuối học kì I</h1>
-    <p>Bốn môn, bốn mục lớn — học theo đúng đề cương của trường. Mỗi buổi 25 phút, làm tới đâu nhớ tới đó, tiến độ của từng môn được lưu riêng trên máy này!</p>
+    <p>Năm môn, năm mục lớn — học theo đúng đề cương của trường. Mỗi buổi 25 phút, làm tới đâu nhớ tới đó, tiến độ của từng môn được lưu riêng trên máy này!</p>
     <div class="meta">
       <span class="chip">🏺 Lịch sử &amp; Địa lí: 10 bài</span>
       <span class="chip">⚖️ GDCD: Bài 2–6</span>
       <span class="chip">💻 Tin học: Internet · WWW · Máy tìm kiếm</span>
       <span class="chip">🇬🇧 Tiếng Anh: Units 1–5</span>
+      <span class="chip">➗ Toán: Số học &amp; Hình học</span>
       <span class="chip">⏱ Thi thử Sử / Địa riêng · 15 câu/đề · 15 phút</span>
     </div>
   </div>
@@ -195,6 +199,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
         <div class="row"><span style="font-weight:800">Tiến độ</span><span class="big" id="landEPct">0%</span></div>
         <div class="bar"><i id="landEBar"></i></div>
         <button class="btn" style="width:100%;margin-top:12px;background:var(--eng)" onclick="enterSubject('anh')">Vào ôn Tiếng Anh →</button>
+      </div>
+      <div class="subjCard m">
+        <div class="subjIc">➗</div>
+        <h3>Toán</h3>
+        <p>Số học: lũy thừa, chia hết, ƯCLN – BCNN, số nguyên. Hình học: các hình phẳng, chu vi – diện tích, tính đối xứng. Học bài, 16 thẻ nhớ, 27 trắc nghiệm, Đúng–Sai, trả lời ngắn, tự luận và thi thử.</p>
+        <div class="row"><span style="font-weight:800">Tiến độ</span><span class="big" id="landMPct">0%</span></div>
+        <div class="bar"><i id="landMBar"></i></div>
+        <button class="btn" style="width:100%;margin-top:12px;background:var(--math)" onclick="enterSubject('toan')">Vào ôn Toán →</button>
       </div>
     </div>
   </section>
@@ -299,6 +311,32 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <button class="navbtn" data-ev="espeak"><span class="ic">🗣</span>Luyện nói</button>
     <button class="navbtn" data-ev="eexam"><span class="ic">⏱</span>Thi thử</button>
     <button class="navbtn" data-ev="eerrors"><span class="ic">📕</span>Sổ lỗi sai</button>
+  </nav>
+  </div>
+
+  <div id="mathChrome" style="display:none">
+  <div style="margin-top:14px"><button class="btn sec2 small" onclick="goSubjects()">← Chọn môn khác</button> <b style="font-size:18px">➗ Toán</b></div>
+  <div class="progressBox">
+    <div class="row"><span style="font-weight:800">Tiến độ ôn tập Toán của con</span><span class="big" id="mProgPct" style="color:var(--math)">0%</span></div>
+    <div class="bar"><i id="mProgBar" style="background:linear-gradient(90deg,var(--math),#f59e0b)"></i></div>
+    <div class="stats">
+      <div class="stat"><b id="mStCard">0/16</b><span>Thẻ nhớ đã thuộc</span></div>
+      <div class="stat"><b id="mStMcq">0/27</b><span>Trắc nghiệm đúng</span></div>
+      <div class="stat"><b id="mStErr">0</b><span>Câu trong sổ lỗi sai</span></div>
+    </div>
+    <p style="margin:10px 0 0;font-size:14px;color:var(--muted)" id="mProgMsg">Bắt đầu bằng “Học bài” để nắm công thức, rồi lật thẻ nhớ nhé!</p>
+  </div>
+
+  <nav class="navgrid" id="mNav" aria-label="Mục ôn tập Toán">
+    <button class="navbtn on" data-mv="mhome"><span class="ic">🏠</span>Trang chính</button>
+    <button class="navbtn" data-mv="mlearn"><span class="ic">📚</span>Học bài</button>
+    <button class="navbtn" data-mv="mflash"><span class="ic">🃏</span>Thẻ nhớ</button>
+    <button class="navbtn" data-mv="mmcq"><span class="ic">✏️</span>Trắc nghiệm</button>
+    <button class="navbtn" data-mv="mds"><span class="ic">✔️</span>Đúng – Sai</button>
+    <button class="navbtn" data-mv="mshort"><span class="ic">🔢</span>Trả lời ngắn</button>
+    <button class="navbtn" data-mv="messay"><span class="ic">📝</span>Tự luận</button>
+    <button class="navbtn" data-mv="mexam"><span class="ic">⏱</span>Thi thử</button>
+    <button class="navbtn" data-mv="merrors"><span class="ic">📕</span>Sổ lỗi sai</button>
   </nav>
   </div>
 
@@ -678,7 +716,100 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="btnrow"><button class="btn sec2 small" id="eBtnClearErr">Xoá sổ, bắt đầu lại</button></div>
   </section>
 
-  <footer>Ôn tập theo Hướng dẫn ôn tập cuối HK I 2026–2027 · Trường THCS Nha Trang · Môn Lịch sử và Địa lí 6, môn Giáo dục công dân 6, môn Tin học 6 và môn Tiếng Anh 6.<br>Tiến độ của từng môn được lưu riêng trên máy này — mở lại là học tiếp được ngay.</footer>
+  <!-- TOÁN HOME -->
+  <section class="view" id="v-mhome">
+    <h2 class="sec" style="margin-top:16px">➗ Toán — Lộ trình 3 chặng</h2>
+    <div class="plan">
+      <div class="step"><div class="n" style="background:var(--math)">1</div><div><b>Chặng 1 · Nắm công thức (Học bài + Thẻ nhớ)</b><p>Đọc tóm tắt 8 mảng kiến thức, lật thẻ nhớ cho đến khi bấm “Đã thuộc” hết 16 thẻ. Công thức nào chưa thuộc thì cứ để đó, quay lại sau.</p></div></div>
+      <div class="step"><div class="n" style="background:var(--math)">2</div><div><b>Chặng 2 · Luyện theo dạng đề (Trắc nghiệm · Đúng–Sai · Trả lời ngắn · Tự luận)</b><p>Làm từng câu, sai ở đâu cô dạy lại từng bước ở đó kèm mẹo nhớ. Câu sai tự chui vào “Sổ lỗi sai Toán” để ôn lại — phần tự luận nhớ học cách trình bày từng bước.</p></div></div>
+      <div class="step"><div class="n" style="background:var(--math)">3</div><div><b>Chặng 3 · Thi thử bấm giờ</b><p>Làm đề thi thử 20 câu trong 20 phút như thi thật. Trước ngày thi, chỉ cần ôn lại Sổ lỗi sai + 8 thẻ tự luận là đủ tự tin.</p></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin:0 0 6px">📌 Phạm vi thi (theo Hướng dẫn ôn tập Toán 6 cuối HK I 2026–2027 của trường, 03/12/2026)</h3>
+      <p style="margin:4px 0;font-size:15.5px"><b>Số học:</b> Tập hợp số tự nhiên, lũy thừa &amp; thứ tự phép tính · Tính chia hết, số nguyên tố · Ước chung, ƯCLN · Bội chung, BCNN · Số nguyên: cộng, trừ, quy tắc dấu ngoặc.</p>
+      <p style="margin:4px 0;font-size:15.5px"><b>Hình học:</b> Hình chữ nhật, hình thoi, hình bình hành, hình thang cân · Chu vi và diện tích các hình · Tính đối xứng của hình phẳng.</p>
+      <p style="margin:4px 0;font-size:15.5px"><b>Dạng đề:</b> 27 câu trắc nghiệm (15 câu đề cương + 12 câu đề tham khảo) · 6 câu Đúng–Sai × 4 ý · 10 câu trả lời ngắn · 8 thẻ tự luận có lời giải mẫu.</p>
+      <div class="btnrow"><button class="btn" style="background:var(--math)" onclick="goM('mlearn')">Bắt đầu học bài →</button><button class="btn sec2" onclick="goM('mexam')">Thi thử ngay</button></div>
+    </div>
+  </section>
+
+  <!-- TOÁN LEARN -->
+  <section class="view" id="v-mlearn">
+    <h2 class="sec">📚 Toán — Học bài: tóm tắt 8 mảng kiến thức</h2>
+    <p class="sub">Đọc kĩ từng mảng, nhớ dòng “Mẹo nhớ nhanh” ở cuối mỗi mảng — đó là ý chắc chắn có trong đề.</p>
+    <div id="mLessons"></div>
+  </section>
+
+  <!-- TOÁN FLASH -->
+  <section class="view" id="v-mflash">
+    <h2 class="sec">🃏 Toán — Thẻ nhớ: chạm để lật thẻ</h2>
+    <p class="sub">Thẻ <span id="mFlashIdx">1</span>/16 · Đã thuộc: <b id="mFlashKnown">0</b> thẻ. Lật thẻ xem đáp án, rồi tự chấm mình trung thực nhé!</p>
+    <div class="flash"><div class="flashInner" id="mFlashInner" role="button" tabindex="0" aria-label="Lật thẻ nhớ Toán">
+      <div class="face front"><div class="q" id="mFlashQ"></div><div class="hint">👆 Chạm vào thẻ để xem đáp án</div></div>
+      <div class="face back"><div class="a" id="mFlashA"></div><div class="hint">Chạm để lật lại mặt trước</div></div>
+    </div></div>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn warn" id="mBtnNotKnow" style="flex:1">😅 Chưa thuộc</button>
+      <button class="btn" id="mBtnKnow" style="flex:1;background:var(--math)">🎉 Đã thuộc!</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn sec2 small" id="mBtnPrevCard">← Thẻ trước</button>
+      <button class="btn sec2 small" id="mBtnNextCard">Thẻ sau →</button>
+      <button class="btn sec2 small" id="mBtnShuffleCard">🔀 Xáo thẻ</button>
+    </div>
+  </section>
+
+  <!-- TOÁN MCQ -->
+  <section class="view" id="v-mmcq">
+    <h2 class="sec">✏️ Toán — Trắc nghiệm: 27 câu (đề cương + đề tham khảo)</h2>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích từng bước. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
+    <div class="btnrow"><button class="btn small" style="background:var(--math)" id="mBtnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="mBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="mMcqScore"></span></div>
+    <div id="mMcqList"></div>
+  </section>
+
+  <!-- TOÁN DS -->
+  <section class="view" id="v-mds">
+    <h2 class="sec">✔️ Toán — Đúng – Sai: 6 câu × 4 ý</h2>
+    <p class="sub">Đọc kĩ từng ý, chọn Đúng/Sai rồi bấm Kiểm tra. Toán rất hay gài bẫy ở những ý “suýt đúng” — tính lại cẩn thận trước khi chọn nhé!</p>
+    <div id="mDsList"></div>
+  </section>
+
+  <!-- TOÁN SHORT -->
+  <section class="view" id="v-mshort">
+    <h2 class="sec">🔢 Toán — Trả lời ngắn: 10 câu</h2>
+    <p class="sub">Chỉ nhập <b>số</b> (không kèm đơn vị), giống cách ghi đáp án trong bài thi. Số âm thì gõ dấu trừ phía trước, ví dụ: -22.</p>
+    <div id="mShortList"></div>
+  </section>
+
+  <!-- TOÁN ESSAY -->
+  <section class="view" id="v-messay">
+    <h2 class="sec">📝 Toán — Tự luận: 8 thẻ có lời giải mẫu</h2>
+    <p class="sub">Mở lời giải ra học thuộc từng bước làm. Học xong thẻ nào, bấm “Đã thuộc” cho thẻ đó.</p>
+    <div id="mEssayList"></div>
+  </section>
+
+  <!-- TOÁN EXAM -->
+  <section class="view" id="v-mexam">
+    <h2 class="sec">⏱ Toán — Thi thử: 20 câu · 20 phút</h2>
+    <p class="sub">20 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 27 câu Toán. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <div id="mExamIntro"><button class="btn" id="mBtnStartExam" style="width:100%;background:var(--math)">▶ Bắt đầu thi thử</button></div>
+    <div id="mExamBody" style="display:none">
+      <div class="timer" id="mExamTimer">20:00</div>
+      <div id="mExamList"></div>
+      <button class="btn" id="mBtnSubmitExam" style="width:100%;background:var(--math)">Nộp bài</button>
+    </div>
+    <div id="mExamResult"></div>
+  </section>
+
+  <!-- TOÁN ERRORS -->
+  <section class="view" id="v-merrors">
+    <h2 class="sec">📕 Sổ lỗi sai Toán của con</h2>
+    <p class="sub">Mọi câu Toán con từng làm sai đều nằm ở đây. Trước ngày thi chỉ cần ôn lại sổ này là “vá” hết lỗ hổng.</p>
+    <div id="mErrList"></div>
+    <div class="btnrow"><button class="btn sec2 small" id="mBtnClearErr">Xoá sổ, bắt đầu lại</button></div>
+  </section>
+
+  <footer>Ôn tập theo Hướng dẫn ôn tập cuối HK I 2026–2027 · Trường THCS Nha Trang · Môn Lịch sử và Địa lí 6, môn Giáo dục công dân 6, môn Tin học 6, môn Tiếng Anh 6 và môn Toán 6.<br>Tiến độ của từng môn được lưu riêng trên máy này — mở lại là học tiếp được ngay.</footer>
 </div>
 
 <div class="stickybar" id="stickyBar" style="display:none">
@@ -1070,7 +1201,8 @@ function enterSubject(s){
   $("gdcdChrome").style.display = s==="gdcd" ? "block" : "none";
   $("tinChrome").style.display = s==="tinhoc" ? "block" : "none";
   $("anhChrome").style.display = s==="anh" ? "block" : "none";
-  if(s==="lsdl"){ go("home"); updateProgress(); } else if(s==="gdcd"){ goG("ghome"); } else if(s==="tinhoc"){ goT("thome"); } else { goE("ehome"); }
+  $("mathChrome").style.display = s==="toan" ? "block" : "none";
+  if(s==="lsdl"){ go("home"); updateProgress(); } else if(s==="gdcd"){ goG("ghome"); } else if(s==="tinhoc"){ goT("thome"); } else if(s==="toan"){ goM("mhome"); } else { goE("ehome"); }
 }
 function goSubjects(){
   currentSubject=null;
@@ -1079,15 +1211,24 @@ function goSubjects(){
   $("gdcdChrome").style.display="none";
   $("tinChrome").style.display="none";
   $("anhChrome").style.display="none";
-  go("subjects"); updateProgress(); gUpdateProgress(); tUpdateProgress(); eUpdateProgress();
+  $("mathChrome").style.display="none";
+  go("subjects"); updateProgress(); gUpdateProgress(); tUpdateProgress(); eUpdateProgress(); mUpdateProgress();
 }
 function goCur(mode){
   if(currentSubject==="gdcd"){ goG("g"+mode); }
   else if(currentSubject==="tinhoc"){ goT("t"+mode); }
+  else if(currentSubject==="toan"){ goM("m"+mode); }
   else if(currentSubject==="anh"){ goE("e"+mode); }
   else if(currentSubject==="lsdl"){ go(mode); }
   else { goSubjects(); }
 }
+function goM(v){
+  go(v);
+  var nb=document.querySelectorAll("#mNav .navbtn");
+  for(var j=0;j<nb.length;j++) nb[j].classList.toggle("on", nb[j].getAttribute("data-mv")===v);
+  mUpdateProgress();
+}
+document.getElementById("mNav").addEventListener("click",function(e){var b=e.target.closest(".navbtn");if(b)goM(b.getAttribute("data-mv"))});
 function goT(v){
   go(v);
   var nb=document.querySelectorAll("#tNav .navbtn");
@@ -3266,6 +3407,706 @@ document.addEventListener("click",function(e){
   scrollTeach(panel);
 },true);
 eRenderErrs(); eUpdateProgress();
+</script>
+<script>
+/* ============ DỮ LIỆU TOÁN (theo Hướng dẫn ôn tập Toán 6 CKI 2026–2027, THCS Nha Trang) ============ */
+var MLESSONS=[
+ {t:"Mảng 1 · Số tự nhiên, lũy thừa & thứ tự thực hiện phép tính",pts:["<b>Lũy thừa:</b> a<sup>n</sup> = a·a·…·a (n thừa số a). Ví dụ: 2<sup>3</sup> = 2·2·2 = 8.","<b>Nhân hai lũy thừa cùng cơ số:</b> a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup> — giữ nguyên cơ số, <b>cộng</b> số mũ.","<b>Chia hai lũy thừa cùng cơ số</b> (a ≠ 0, m ≥ n): a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup> — giữ nguyên cơ số, <b>trừ</b> số mũ.","<b>Thứ tự thực hiện phép tính:</b> lũy thừa → nhân và chia → cộng và trừ. Biểu thức có dấu ngoặc thì làm trong ngoặc trước (ngoặc tròn → ngoặc vuông → ngoặc nhọn)."],mem:"💡 Thứ tự vàng: lũy thừa trước, nhân chia sau, cộng trừ cuối; có ngoặc thì ngoặc thắng hết."},
+ {t:"Mảng 2 · Tính chia hết & số nguyên tố",pts:["<b>Dấu hiệu chia hết cho 2:</b> chữ số tận cùng là 0, 2, 4, 6, 8. <b>Cho 5:</b> tận cùng là 0 hoặc 5.","<b>Dấu hiệu chia hết cho 3:</b> tổng các chữ số chia hết cho 3. <b>Cho 9:</b> tổng các chữ số chia hết cho 9 (số chia hết cho 9 thì chắc chắn chia hết cho 3).","<b>Số nguyên tố:</b> số tự nhiên lớn hơn 1, chỉ có hai ước là 1 và chính nó (2, 3, 5, 7, 11, 13…). <b>Hợp số:</b> số tự nhiên lớn hơn 1, có nhiều hơn hai ước. Số 0 và số 1 không phải số nguyên tố, cũng không phải hợp số. Số 2 là số nguyên tố chẵn duy nhất.","<b>Phân tích ra thừa số nguyên tố:</b> chia lần lượt cho các số nguyên tố từ nhỏ đến lớn. Ví dụ: 240 = 2<sup>4</sup>·3·5."],mem:"💡 Tận cùng chẵn → chia hết cho 2; cộng các chữ số lại chia hết cho 3/9 → số đó chia hết cho 3/9."},
+ {t:"Mảng 3 · Ước chung & ƯCLN",pts:["<b>Ước chung</b> của hai hay nhiều số là ước của tất cả các số đó. <b>ƯCLN</b> là số lớn nhất trong các ước chung.","<b>Cách tìm ƯCLN:</b> (1) phân tích mỗi số ra thừa số nguyên tố; (2) chọn các thừa số nguyên tố <b>chung</b>; (3) lập tích các thừa số đã chọn, mỗi thừa số lấy với số mũ <b>nhỏ nhất</b>.","<b>Ứng dụng:</b> rút gọn phân số về tối giản (chia tử và mẫu cho ƯCLN của chúng); chia thành nhiều phần bằng nhau nhất (bài toán phần quà, chia giỏ trái cây); tìm cạnh hình vuông lớn nhất cắt từ một tấm hình chữ nhật."],mem:"💡 ƯCLN: lấy thừa số CHUNG với số mũ NHỎ nhất — nhớ “chung mà nhỏ”."},
+ {t:"Mảng 4 · Bội chung & BCNN",pts:["<b>Bội chung</b> của hai hay nhiều số là bội của tất cả các số đó. <b>BCNN</b> là số nhỏ nhất khác 0 trong các bội chung.","<b>Cách tìm BCNN:</b> (1) phân tích mỗi số ra thừa số nguyên tố; (2) chọn tất cả các thừa số nguyên tố <b>chung và riêng</b>; (3) lập tích, mỗi thừa số lấy với số mũ <b>lớn nhất</b>.","<b>Ứng dụng:</b> bài toán trồng cây theo hàng, xếp hàng vừa đủ — số cần tìm là bội của BCNN, sau đó chọn bội nằm trong khoảng đề bài cho."],mem:"💡 BCNN: lấy thừa số chung VÀ riêng với số mũ LỚN nhất — nhớ “hết mà lớn”."},
+ {t:"Mảng 5 · Số nguyên: cộng, trừ & quy tắc dấu ngoặc",pts:["<b>Tập hợp số nguyên Z</b> gồm các số nguyên âm, số 0 và các số nguyên dương. <b>Số đối</b> của a là −a; hai số đối nhau có tổng bằng 0.","<b>Cộng hai số nguyên cùng dấu:</b> cộng hai giá trị tuyệt đối, giữ nguyên dấu chung. <b>Khác dấu:</b> lấy giá trị tuyệt đối lớn trừ giá trị tuyệt đối nhỏ, dấu theo số có giá trị tuyệt đối lớn hơn.","<b>Trừ hai số nguyên:</b> a − b = a + (−b) — muốn trừ một số, ta cộng với số đối của nó.","<b>Quy tắc dấu ngoặc:</b> bỏ ngoặc có dấu + đằng trước → giữ nguyên dấu các số hạng bên trong; bỏ ngoặc có dấu − đằng trước → <b>đổi dấu tất cả</b> các số hạng bên trong."],mem:"💡 Trước ngoặc là dấu trừ — vào trong đổi dấu hết. Và nhớ: “trừ là cộng số đối”."},
+ {t:"Mảng 6 · Các hình phẳng & tính chất",pts:["<b>Hình chữ nhật:</b> 4 góc vuông; hai cạnh đối song song và bằng nhau; hai đường chéo bằng nhau và cắt nhau tại trung điểm của mỗi đường.","<b>Hình vuông:</b> 4 cạnh bằng nhau, 4 góc vuông; hai đường chéo bằng nhau, vuông góc với nhau và cắt nhau tại trung điểm của mỗi đường.","<b>Hình thoi:</b> 4 cạnh bằng nhau; hai cạnh đối song song; các góc đối bằng nhau; hai đường chéo vuông góc với nhau và cắt nhau tại trung điểm của mỗi đường.","<b>Hình bình hành:</b> hai cặp cạnh đối song song và bằng nhau; các góc đối bằng nhau; hai đường chéo cắt nhau tại trung điểm của mỗi đường.","<b>Hình thang cân:</b> hai cạnh đáy song song; hai cạnh bên bằng nhau; hai góc kề một đáy bằng nhau; hai đường chéo bằng nhau."],mem:"💡 Thoi và vuông có đường chéo vuông góc; chữ nhật và thang cân có đường chéo bằng nhau."},
+ {t:"Mảng 7 · Chu vi & diện tích các hình",pts:["<b>Hình chữ nhật</b> (chiều dài a, chiều rộng b): P = (a + b)·2; S = a·b.","<b>Hình vuông</b> (cạnh a): P = 4a; S = a<sup>2</sup>.","<b>Hình bình hành</b> (hai cạnh kề a, b; chiều cao h ứng với cạnh a): P = (a + b)·2; S = a·h.","<b>Hình thoi</b> (cạnh a, hai đường chéo d<sub>1</sub>, d<sub>2</sub>): P = 4a; S = (d<sub>1</sub>·d<sub>2</sub>) : 2.","<b>Hình thang</b> (đáy lớn a, đáy nhỏ b, chiều cao h): S = (a + b)·h : 2; P = tổng độ dài 4 cạnh (hình thang cân có hai cạnh bên bằng nhau)."],mem:"💡 Diện tích hình thoi và hình thang đều có “chia 2” — quên chia 2 là mất điểm oan nhất!"},
+ {t:"Mảng 8 · Tính đối xứng của hình phẳng",pts:["<b>Hình có trục đối xứng:</b> gấp hình theo trục thì hai nửa trùng khít nhau. <b>Hình có tâm đối xứng:</b> quay hình nửa vòng (180°) quanh tâm thì hình trùng với chính nó.","<b>Số trục đối xứng:</b> hình vuông 4 · hình chữ nhật 2 · hình thoi 2 (chính là hai đường chéo) · hình thang cân 1 · hình tròn vô số · tam giác thường 0.","<b>Hình bình hành:</b> có tâm đối xứng (giao điểm của hai đường chéo) nhưng KHÔNG có trục đối xứng.","<b>Chữ cái:</b> H, O, X vừa có trục đối xứng vừa có tâm đối xứng; A, M, K chỉ có trục đối xứng; N chỉ có tâm đối xứng; F không có cả hai."],mem:"💡 Bình hành “có tâm, không trục” — câu bẫy kinh điển. Bộ ba H – O – X có cả tâm lẫn trục."}
+];
+var MFLASH=[
+ ["Lũy thừa a<sup>n</sup> nghĩa là gì?","a nhân với chính nó n lần: a<sup>n</sup> = a·a·…·a (n thừa số a)."],
+ ["Nhân hai lũy thừa cùng cơ số thì làm gì với số mũ? Chia thì sao?","Nhân: CỘNG số mũ (a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup>). Chia: TRỪ số mũ (a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup>)."],
+ ["Thứ tự thực hiện các phép tính?","Lũy thừa → nhân, chia → cộng, trừ. Có dấu ngoặc: làm trong ngoặc trước."],
+ ["Dấu hiệu chia hết cho 2 và cho 5?","Chia hết cho 2: chữ số tận cùng chẵn (0, 2, 4, 6, 8). Chia hết cho 5: tận cùng là 0 hoặc 5."],
+ ["Dấu hiệu chia hết cho 3 và cho 9?","Tổng các chữ số chia hết cho 3 → số đó chia hết cho 3. Tổng các chữ số chia hết cho 9 → số đó chia hết cho 9."],
+ ["Số nguyên tố là gì? Số 1 có phải số nguyên tố không?","Số tự nhiên lớn hơn 1, chỉ có hai ước là 1 và chính nó. Số 1 không phải số nguyên tố, cũng không phải hợp số."],
+ ["Phân tích 240 ra thừa số nguyên tố?","240 = 2<sup>4</sup> · 3 · 5."],
+ ["Cách tìm ƯCLN của hai hay nhiều số?","Phân tích các số ra thừa số nguyên tố, chọn thừa số nguyên tố CHUNG với số mũ NHỎ nhất rồi nhân lại."],
+ ["Cách tìm BCNN của hai hay nhiều số?","Phân tích ra thừa số nguyên tố, chọn tất cả thừa số chung và riêng với số mũ LỚN nhất rồi nhân lại."],
+ ["Tập hợp số nguyên Z gồm những số nào?","Các số nguyên âm, số 0 và các số nguyên dương: Z = {…; −2; −1; 0; 1; 2; …}."],
+ ["Số đối của 11 là gì? Số đối của −7 là gì?","Số đối của 11 là −11; số đối của −7 là 7. Hai số đối nhau có tổng bằng 0."],
+ ["Cộng hai số nguyên cùng dấu và khác dấu thế nào?","Cùng dấu: cộng hai giá trị tuyệt đối, giữ nguyên dấu. Khác dấu: lấy số lớn trừ số nhỏ, dấu theo số có giá trị tuyệt đối lớn hơn."],
+ ["Quy tắc bỏ dấu ngoặc?","Trước ngoặc là dấu + : giữ nguyên dấu bên trong. Trước ngoặc là dấu − : ĐỔI DẤU tất cả các số hạng bên trong."],
+ ["Công thức chu vi, diện tích hình chữ nhật và hình vuông?","HCN: P = (a+b)·2, S = a·b. Hình vuông: P = 4a, S = a<sup>2</sup>."],
+ ["Diện tích hình thoi và hình bình hành tính thế nào?","Thoi: S = (d<sub>1</sub>·d<sub>2</sub>) : 2. Bình hành: S = đáy × chiều cao tương ứng."],
+ ["Số trục đối xứng của hình vuông, chữ nhật, thoi, thang cân, tròn?","Vuông: 4 · Chữ nhật: 2 · Thoi: 2 · Thang cân: 1 · Tròn: vô số. Hình bình hành không có trục đối xứng nhưng có tâm đối xứng."]
+];
+var MMCQ=[
+ {b:"Đề cương · Câu 1",q:"Tập hợp các số nguyên gồm:",o:["Các số nguyên âm và các số nguyên dương.","Số 0 và các số nguyên âm.","Các số nguyên âm, số 0 và các số nguyên dương.","Số 0 và các số nguyên dương."],c:2,e:"Tập hợp số nguyên Z gồm đủ ba phần: các số nguyên âm, số 0 và các số nguyên dương. Đáp án nào thiếu số 0 là sai ngay."},
+ {b:"Đề cương · Câu 2",q:"Bỏ dấu ngoặc của biểu thức 12 − (x + 2) ta được:",o:["12 − x + 2.","12 − x − 2.","12 + x + 2.","−12 − x − 2."],c:1,e:"Trước ngoặc là dấu trừ nên phải đổi dấu mọi số hạng bên trong: −(x + 2) = −x − 2. Vậy 12 − (x + 2) = 12 − x − 2."},
+ {b:"Đề cương · Câu 3",q:"Cho tập hợp H = {x ∈ Z | −2 < x ≤ 3}. Tập hợp H được viết dưới dạng liệt kê các phần tử là:",o:["{−2; −1; 0; 1; 2}.","{−2; −1; 0; 1; 2; 3}.","{−1; 0; 1; 2}.","{−1; 0; 1; 2; 3}."],c:3,e:"Vì −2 < x nên không lấy −2; vì x ≤ 3 nên lấy cả số 3. Vậy H = {−1; 0; 1; 2; 3}."},
+ {b:"Đề cương · Câu 4",q:"Nếu x là số tự nhiên và x<sup>2</sup> = 16 thì x có giá trị bằng:",o:["2.","4.","−2.","12."],c:1,e:"x<sup>2</sup> = 16 nghĩa là x·x = 16. Vì 4·4 = 16 và x là số tự nhiên nên x = 4."},
+ {b:"Đề cương · Câu 5",q:"Tổng các số nguyên x thỏa mãn −5 < x < 5 là:",o:["−5.","5.","0.","10."],c:2,e:"Các số nguyên x là −4; −3; −2; −1; 0; 1; 2; 3; 4. Các cặp số đối nhau cộng lại bằng 0 nên tổng bằng 0."},
+ {b:"Đề cương · Câu 6",q:"Nhiệt độ buổi sáng của phòng ướp lạnh là −9°C. Nhiệt độ buổi chiều của phòng ướp lạnh đó là bao nhiêu, biết nhiệt độ tăng 4°C so với buổi sáng?",o:["13°C.","−50°C.","−5°C.","−13°C."],c:2,e:"Nhiệt độ tăng nghĩa là cộng thêm: −9 + 4 = −5°C."},
+ {b:"Đề cương · Câu 7",q:"Trong các số sau số nào là bội chung của 6 và 8?",o:["1.","2.","12.","24."],c:3,e:"Bội của 6: 6, 12, 18, 24, … Bội của 8: 8, 16, 24, … Số vừa là bội của 6, vừa là bội của 8 là 24."},
+ {b:"Đề cương · Câu 8",q:"Khi phân tích 240 ra thừa số nguyên tố thì kết quả đúng là:",o:["2<sup>4</sup>·3·5.","2<sup>3</sup>·3·5.","2<sup>4</sup>·3.","2<sup>2</sup>·3·5."],c:0,e:"240 = 24·10 = (2<sup>3</sup>·3)·(2·5) = 2<sup>4</sup>·3·5. Kiểm tra lại: 16·3·5 = 240."},
+ {b:"Đề cương · Câu 9",q:"Số nguyên x nào dưới đây thỏa mãn 20 + x = −5?",o:["x = 15.","x = 25.","x = −25.","x = −15."],c:2,e:"x = −5 − 20 = −25. Thử lại: 20 + (−25) = −5, đúng."},
+ {b:"Đề cương · Câu 10",q:"Cho các phân số: 2/4; 3/5; 6/9; 7/8; 5/10. Có bao nhiêu phân số tối giản?",o:["0.","1.","2.","3."],c:2,e:"3/5 và 7/8 là phân số tối giản. Còn 2/4 = 1/2, 6/9 = 2/3, 5/10 = 1/2 đều rút gọn được. Vậy có 2 phân số tối giản. (Câu tương đương do bản gốc dùng hình ảnh.)"},
+ {b:"Đề cương · Câu 11",q:"Chọn phát biểu đúng:",o:["Tổng của một số nguyên âm và một số nguyên dương là một số nguyên âm.","Tổng của một số nguyên âm và một số nguyên âm là một số nguyên dương.","Muốn trừ số nguyên a cho số nguyên b, ta lấy b cộng với số đối của a.","Hai số đối nhau có tổng bằng 0."],c:3,e:"Hai số đối nhau cộng lại luôn bằng 0, ví dụ 7 + (−7) = 0. Ý C sai vì trừ a cho b là lấy a cộng với số đối của b, không phải lấy ngược lại."},
+ {b:"Đề cương · Câu 12",q:"Khẳng định nào sau đây là đúng?",o:["Hình vuông có đúng 1 trục đối xứng.","Hình bình hành có đúng 4 trục đối xứng.","Hình thoi có đúng 2 trục đối xứng.","Hình tròn có đúng 3 trục đối xứng."],c:2,e:"Hình thoi có đúng 2 trục đối xứng, chính là hai đường chéo của nó. Hình vuông có 4 trục, hình bình hành không có trục đối xứng nào, hình tròn có vô số trục."},
+ {b:"Đề cương · Câu 13",q:"Một khung dây trang trí hình thang cân có đáy lớn là 30 cm, đáy nhỏ là 25 cm và cạnh bên là 12 cm. Độ dài khung dây đó là:",o:["67 cm.","55 cm.","79 cm.","69 cm."],c:2,e:"Hình thang cân có hai cạnh bên bằng nhau. Độ dài khung dây = chu vi = 30 + 25 + 12 + 12 = 79 cm."},
+ {b:"Đề cương · Câu 14",q:"Diện tích của một hình thoi là 50 dm<sup>2</sup> và một đường chéo dài 20 dm. Độ dài đường chéo còn lại là:",o:["5 dm.","25 cm.","10 m.","10 dm."],c:0,e:"S = (d<sub>1</sub>·d<sub>2</sub>) : 2 nên đường chéo còn lại = 2·S : d<sub>1</sub> = 2·50 : 20 = 5 dm."},
+ {b:"Đề cương · Câu 15",q:"Trong các hình sau, hình nào có nhiều hơn 1 trục đối xứng? Hình 1: tam giác thường. Hình 2: hình vuông. Hình 3: hình thang cân. Hình 4: hình bình hành.",o:["Hình 1.","Hình 2.","Hình 3.","Hình 4."],c:1,e:"Hình vuông có 4 trục đối xứng — nhiều hơn 1. Tam giác thường không có trục nào, hình thang cân có đúng 1 trục, hình bình hành không có trục đối xứng. (Câu tương đương do bản gốc dùng hình ảnh.)"},
+ {b:"Đề tham khảo · Câu 1",q:"Phân tích số 60 ra thừa số nguyên tố ta được:",o:["60 = 4·15.","60 = 3·4·5.","60 = 2·3·10.","60 = 2<sup>2</sup>·3·5."],c:3,e:"60 = 6·10 = (2·3)·(2·5) = 2<sup>2</sup>·3·5. Các đáp án còn lại vẫn chứa hợp số (4, 10, 15) nên chưa phải là thừa số nguyên tố."},
+ {b:"Đề tham khảo · Câu 2",q:"Với số tự nhiên m, cho A = 3<sup>m</sup> · 3<sup>2</sup>. Số mũ của số A khi viết dưới dạng lũy thừa của 3 là:",o:["2·m.","m : 2.","m + 2.","m − 2."],c:2,e:"Nhân hai lũy thừa cùng cơ số thì cộng số mũ: 3<sup>m</sup> · 3<sup>2</sup> = 3<sup>m+2</sup>."},
+ {b:"Đề tham khảo · Câu 3",q:"Phân số nào dưới đây không phải là phân số tối giản?",o:["2/3.","4/6.","5/7.","7/9."],c:1,e:"4/6 rút gọn được thành 2/3 nên 4/6 chưa phải là phân số tối giản. (Câu tương đương do bản gốc dùng hình ảnh.)"},
+ {b:"Đề tham khảo · Câu 4",q:"Số nào dưới đây là ước chung của 36 và 48?",o:["6.","8.","9.","18."],c:0,e:"36 = 2<sup>2</sup>·3<sup>2</sup> và 48 = 2<sup>4</sup>·3 nên ƯCLN(36, 48) = 2<sup>2</sup>·3 = 12. Các ước chung là ước của 12: 1, 2, 3, 4, 6, 12. Trong các đáp án chỉ có 6."},
+ {b:"Đề tham khảo · Câu 5",q:"Nhiệt độ −10°C có nghĩa là gì?",o:["Nhiệt độ −10°C dưới 0°C.","Nhiệt độ −10°C trên 0°C.","Nhiệt độ 10°C dưới 0°C.","Nhiệt độ 10°C trên 0°C."],c:2,e:"−10°C đọc là “âm mười độ C”, nghĩa là nhiệt độ 10°C dưới 0°C."},
+ {b:"Đề tham khảo · Câu 6",q:"Số nguyên x nào dưới đây thỏa mãn 15 − x = 30?",o:["x = 15.","x = −15.","x = −45.","x = 45."],c:1,e:"x = 15 − 30 = −15. Thử lại: 15 − (−15) = 15 + 15 = 30, đúng."},
+ {b:"Đề tham khảo · Câu 7",q:"Biểu thức (−10) − 4 bằng biểu thức nào sau đây?",o:["10 + 4.","10 + (−4).","(−10) + 4.","(−10) + (−4)."],c:3,e:"Trừ một số chính là cộng với số đối của số đó: (−10) − 4 = (−10) + (−4) = −14."},
+ {b:"Đề tham khảo · Câu 8",q:"Cho tập hợp M = {x ∈ Z | −5 ≤ x < 2}. Phần tử lớn nhất trong tập hợp M là:",o:["−5.","−4.","2.","1."],c:3,e:"M = {−5; −4; −3; −2; −1; 0; 1}. Vì x < 2 nên không lấy số 2; phần tử lớn nhất của M là 1."},
+ {b:"Đề tham khảo · Câu 9",q:"Trong các phát biểu sau, đâu là phát biểu đúng?",o:["Tập hợp các số nguyên bao gồm số nguyên âm và số nguyên dương.","Muốn trừ số nguyên a cho số nguyên b, ta cộng a với số đối của b.","Khi cộng hai số nguyên cùng dấu, kết quả luôn là số dương.","Tổng của số nguyên âm lớn nhất và số nguyên dương nhỏ nhất bằng 2."],c:1,e:"Trừ a cho b = a cộng với số đối của b. Ý A thiếu số 0; ý C sai vì hai số nguyên âm cộng lại cho kết quả âm; ý D sai vì (−1) + 1 = 0."},
+ {b:"Đề tham khảo · Câu 10",q:"Hình bình hành có độ dài một cạnh là 10 cm và chiều cao tương ứng với cạnh đó là 5 cm thì diện tích của hình bình hành là:",o:["15 cm<sup>2</sup>.","50 cm<sup>2</sup>.","30 cm<sup>2</sup>.","25 cm<sup>2</sup>."],c:1,e:"S = đáy × chiều cao tương ứng = 10 × 5 = 50 cm<sup>2</sup>."},
+ {b:"Đề tham khảo · Câu 11",q:"Khẳng định nào sau đây là sai?",o:["Hình vuông có đúng 4 trục đối xứng.","Hình chữ nhật không có trục đối xứng.","Hình thoi có nhiều hơn 1 trục đối xứng.","Hình tròn có vô số trục đối xứng."],c:1,e:"Hình chữ nhật CÓ 2 trục đối xứng, nên khẳng định “Hình chữ nhật không có trục đối xứng” là sai."},
+ {b:"Đề tham khảo · Câu 12",q:"Cho các hình sau: Hình 1: tam giác thường. Hình 2: hình bình hành. Hình 3: hình chữ nhật. Hình 4: chữ F. Hình có trục đối xứng là:",o:["Hình 1.","Hình 2.","Hình 3.","Hình 4."],c:2,e:"Hình chữ nhật có 2 trục đối xứng. Tam giác thường, hình bình hành và chữ F đều không có trục đối xứng. (Câu tương đương do bản gốc dùng hình ảnh.)"}
+];
+var MDS=[
+ {t:"Câu Đ–S Toán 1 · Các số nguyên −2; −11; 8; −12; 0; 11",txt:"Cho các số nguyên: −2; −11; 8; −12; 0; 11. Hãy xét tính đúng, sai của các khẳng định sau:",items:[["Số đối của 11 là −11.",1],["Khi biểu diễn các số đã cho trên trục số nằm ngang, có 3 số biểu diễn bên phải số 0.",0],["Tổng của các số nguyên âm đã cho bằng −25.",1],["Sắp xếp các số đã cho theo thứ tự tăng dần là: −2; −11; −12; 0; 8; 12.",0]],e:"Ý b SAI: bên phải số 0 chỉ có 2 số là 8 và 11. Ý d SAI: thứ tự tăng dần đúng là −12; −11; −2; 0; 8; 11 (trong dãy đã cho cũng không có số 12). Ý a ĐÚNG. Ý c ĐÚNG: (−2) + (−11) + (−12) = −25."},
+ {t:"Câu Đ–S Toán 2 · Ba số a = 25; b = 50; c = 75",txt:"Cho ba số a = 25; b = 50; c = 75. Hãy xét tính đúng, sai của các khẳng định sau:",items:[["Số a là số nguyên tố.",0],["Phân tích số b ra thừa số nguyên tố, ta được b = 2 · 5<sup>2</sup>.",1],["ƯCLN(a, b, c) = 25.",1],["BCNN(a, b, c) = 75.",0]],e:"Ý a SAI: 25 = 5<sup>2</sup> có ba ước (1, 5, 25) nên là hợp số. Ý d SAI: 25 = 5<sup>2</sup>, 50 = 2·5<sup>2</sup>, 75 = 3·5<sup>2</sup> nên BCNN = 2·3·5<sup>2</sup> = 150. Ý b ĐÚNG: 50 = 2·5<sup>2</sup>. Ý c ĐÚNG: ƯCLN = 5<sup>2</sup> = 25."},
+ {t:"Câu Đ–S Toán 3 · Tính chất các hình phẳng",txt:"Trong các phát biểu sau, phát biểu nào đúng, phát biểu nào sai?",items:[["Hình bình hành có các góc đối bằng nhau.",1],["Hình thang cân có hai cạnh bên bằng nhau và hai đường chéo vuông góc.",0],["Mỗi đường chéo là một trục đối xứng của hình bình hành.",0],["Hình vuông có 4 cạnh bằng nhau và 4 góc vuông.",1]],e:"Ý b SAI: hình thang cân có hai đường chéo BẰNG NHAU chứ không vuông góc. Ý c SAI: hình bình hành không có trục đối xứng nên đường chéo không thể là trục đối xứng của nó. Ý a và ý d ĐÚNG."},
+ {t:"Câu Đ–S Toán 4 · Hình thoi ABCD",txt:"Cho hình thoi ABCD có cạnh AB = 5 cm, hai đường chéo AC = 6 cm, BD = 8 cm. Hãy xét tính đúng, sai của các khẳng định sau:",items:[["Cạnh BC = 5 cm.",1],["Hai đường chéo AC và BD vuông góc với nhau.",1],["Đường chéo AC là một trục đối xứng của hình thoi.",1],["Diện tích hình thoi ABCD bằng 48 cm<sup>2</sup>.",0]],e:"Ý d SAI: S = (6 · 8) : 2 = 24 cm<sup>2</sup>, không phải 48 cm<sup>2</sup> — ai quên chia 2 sẽ ra 48. Ba ý còn lại đều ĐÚNG: hình thoi có 4 cạnh bằng nhau, hai đường chéo vuông góc với nhau và mỗi đường chéo là một trục đối xứng."},
+ {t:"Câu Đ–S Toán 5 · Các số nguyên 5; −5; 0; −6 (đề tham khảo câu 13)",txt:"Cho các số nguyên sau: 5; −5; 0; −6. Hãy xét tính đúng, sai của các khẳng định sau:",items:[["Trong các số trên, có 2 số nguyên dương.",0],["Trong các số trên, có 1 số không phải là số nguyên âm cũng không phải là số nguyên dương.",1],["Khi biểu diễn các số nguyên đã cho trên trục số nằm ngang, ta có thứ tự các số nguyên từ trái sang phải là: −5; −6; 0; 5.",0],["Tổng của tất cả các số trên bằng 6.",0]],e:"Ý a SAI: chỉ có 1 số nguyên dương là 5. Ý c SAI: thứ tự từ trái sang phải phải là −6; −5; 0; 5. Ý d SAI: 5 + (−5) + 0 + (−6) = −6. Ý b ĐÚNG: số 0 không phải số nguyên âm, cũng không phải số nguyên dương."},
+ {t:"Câu Đ–S Toán 6 · Hình thang cân MNPQ (đề tham khảo câu 14)",txt:"Cho hình thang cân MNPQ, biết cạnh đáy MN = 3 cm, cạnh đáy PQ = 6 cm và cạnh bên NP = 4 cm. Hãy xét tính đúng, sai của các khẳng định sau:",items:[["Cạnh MN song song với cạnh PQ.",1],["Hai đường chéo MP và NQ bằng nhau.",1],["Đường chéo MP là trục đối xứng của hình thang cân MNPQ.",0],["Chu vi hình thang MNPQ bằng 13 cm.",0]],e:"Ý c SAI: trục đối xứng của hình thang cân là đường thẳng đi qua trung điểm của hai đáy, không phải đường chéo. Ý d SAI: chu vi = 3 + 6 + 4 + 4 = 17 cm (hình thang cân có hai cạnh bên bằng nhau, cạnh còn lại cũng là 4 cm). Ý a và ý b ĐÚNG."}
+];
+var MSHORT=[
+ {q:"Rút gọn phân số 36/48 về phân số tối giản a/b (với a, b là số tự nhiên). Tổng a + b bằng bao nhiêu? (Câu tương đương do bản gốc dùng phân số dạng ảnh.)",a:7,tol:0,h:"ƯCLN(36, 48) = 12. Chia cả tử và mẫu cho 12: 36/48 = 3/4. Vậy a + b = 3 + 4 = 7."},
+ {q:"Kết quả của phép tính −(−271) − (521 + 371 − 731) bằng bao nhiêu?",a:110,tol:0,h:"Tính trong ngoặc trước: 521 + 371 − 731 = 161. Và −(−271) = 271. Vậy 271 − 161 = 110."},
+ {q:"Có bao nhiêu số tự nhiên chẵn x thỏa mãn 24 ⋮ x?",a:6,tol:0,h:"Các ước của 24 là: 1, 2, 3, 4, 6, 8, 12, 24. Trong đó các ước chẵn là 2, 4, 6, 8, 12, 24 — có 6 số."},
+ {q:"Một tấm vải hình chữ nhật có chiều dài là 160 cm, chiều rộng là 120 cm. Người thợ may muốn cắt tấm vải đó thành nhiều miếng vải hình vuông có kích thước như nhau, đồng thời không thừa ra bất kỳ mẩu vải nào. Hỏi người thợ may có thể cắt được các miếng vải hình vuông có cạnh lớn nhất là bao nhiêu cm?",a:40,tol:0,h:"Cạnh hình vuông phải là ước chung của 160 và 120; muốn cạnh lớn nhất thì lấy ƯCLN(160, 120) = 40 cm."},
+ {q:"Cho các hình: tam giác thường, hình bình hành, chữ F, hình tròn. Có bao nhiêu hình không có trục đối xứng? (Câu tương đương do bản gốc dùng hình ảnh.)",a:3,tol:0,h:"Tam giác thường: không có trục đối xứng. Hình bình hành: không có trục đối xứng. Chữ F: không có trục đối xứng. Hình tròn: có vô số trục đối xứng. Vậy có 3 hình không có trục đối xứng."},
+ {q:"Cho các chữ cái sau: H, K, M, N, X. Có bao nhiêu chữ cái vừa có tâm đối xứng, vừa có trục đối xứng?",a:2,tol:0,h:"H: có cả tâm và trục đối xứng. X: có cả tâm và trục đối xứng. K và M: chỉ có trục đối xứng. N: chỉ có tâm đối xứng. Vậy có 2 chữ cái."},
+ {q:"Kết quả của phép tính 3 − 25 bằng bao nhiêu?",a:-22,tol:0,h:"3 − 25 = 3 + (−25) = −22."},
+ {q:"Số tự nhiên x thỏa mãn x ⋮ 6 và 40 < x < 45 là số nào?",a:42,tol:0,h:"Các bội của 6 là: 36, 42, 48, … Số nằm giữa 40 và 45 là 42."},
+ {q:"Có 48 trái táo và 36 trái lê. Người ta muốn chia đều số táo và số lê vào các giỏ sao cho mỗi giỏ có số táo bằng nhau và số lê bằng nhau. Hỏi có thể chia được nhiều nhất bao nhiêu giỏ trái cây?",a:12,tol:0,h:"Số giỏ phải là ước chung của 48 và 36; muốn nhiều nhất thì lấy ƯCLN(48, 36) = 12 giỏ."},
+ {q:"Cho các chữ cái sau: H, K, M, N, X. Có bao nhiêu chữ cái vừa có tâm đối xứng, vừa có trục đối xứng?",a:2,tol:0,h:"Giống câu 6: H và X có cả tâm đối xứng và trục đối xứng; K, M chỉ có trục; N chỉ có tâm. Vậy có 2 chữ cái."}
+];
+var MESSAYS=[
+ {t:"Tự luận 1 · Thực hiện phép tính (tính nhanh nếu có thể)",pts:["a) (−7) − 25 = (−7) + (−25) = <b>−32</b>. (Trừ = cộng số đối; hai số nguyên âm cộng lại, giữ dấu âm.)","b) 15 + (−415) = −(415 − 15) = <b>−400</b>. (Khác dấu: lấy số lớn trừ số nhỏ, kết quả mang dấu âm vì 415 lớn hơn.)","c) (−35) + (−60) = <b>−95</b>. (Cùng dấu âm: cộng hai giá trị tuyệt đối rồi giữ dấu âm.)","g) 35·43 + 35·56 + 35 = 35·(43 + 56 + 1) = 35·100 = <b>3500</b>. (Đặt thừa số chung 35 ra ngoài — nhớ số 35 ở cuối chính là 35·1.)","i) (−133) + (−105) + 133 = [(−133) + 133] + (−105) = 0 + (−105) = <b>−105</b>. (Ghép cặp số đối nhau trước cho nhanh.)","k) (−461) + (−78) + 40 − (−461) = [(−461) + 461] + (−78 + 40) = 0 + (−38) = <b>−38</b>. (Chú ý: −(−461) = +461.)","l) (231 + 267) − (231 − 333) = 231 + 267 − 231 + 333 = (231 − 231) + (267 + 333) = <b>600</b>. (Bỏ ngoặc có dấu trừ đằng trước phải đổi dấu bên trong.)","m) 118 + 107 − (118 − 93) = 118 + 107 − 118 + 93 = (118 − 118) + (107 + 93) = <b>200</b>.","n) 31 + [26 − (53 + 26)] = 31 + [26 − 53 − 26] = 31 + (−53) = <b>−22</b>. (Bỏ ngoặc trong trước: −(53 + 26) phải đổi dấu; 26 − 26 = 0.)"]},
+ {t:"Tự luận 2 · Tìm x",pts:["a) x − 17 = −13 → x = −13 + 17 = <b>4</b>.","b) 21·(x + 5) = 63 → x + 5 = 63 : 21 = 3 → x = 3 − 5 = <b>−2</b>.","f) (x + 5) − 7 = 118 → x + 5 = 118 + 7 = 125 → x = 125 − 5 = <b>120</b>.","g) x ⋮ 18, x ⋮ 36, x ⋮ 45 và 350 < x < 400: x là bội chung của 18, 36, 45. BCNN(18, 36, 45) = 180, các bội chung là 0, 180, 360, 540, … Số nằm giữa 350 và 400 là x = <b>360</b>.","h) x là số tự nhiên lớn nhất khác 0 thỏa mãn 84 ⋮ x và 108 ⋮ x: x = ƯCLN(84, 108) = <b>12</b>."]},
+ {t:"Tự luận 3 · Bài toán cà phê của bác Bình (BCNN)",pts:["Số cây cà phê trồng thành hàng 30, 40 hoặc 45 cây đều không thừa cây nào → số cây là bội chung của 30, 40 và 45.","30 = 2·3·5; 40 = 2<sup>3</sup>·5; 45 = 3<sup>2</sup>·5 → BCNN(30, 40, 45) = 2<sup>3</sup>·3<sup>2</sup>·5 = 360.","Các bội của 360 là: 360, 720, 1080, … Số nằm trong khoảng từ 500 đến 750 là 720.","Vậy bác Bình có <b>720 cây cà phê</b>."]},
+ {t:"Tự luận 4 · Bài toán chia phần quà (ƯCLN)",pts:["Số phần quà phải là ước chung của 108 và 144; muốn chia được nhiều nhất thì số phần quà bằng ƯCLN(108, 144).","108 = 2<sup>2</sup>·3<sup>3</sup>; 144 = 2<sup>4</sup>·3<sup>2</sup> → ƯCLN(108, 144) = 2<sup>2</sup>·3<sup>2</sup> = 36.","Vậy chia được nhiều nhất <b>36 phần quà</b>.","Mỗi phần quà có: 108 : 36 = <b>3 bút chì màu</b> và 144 : 36 = <b>4 chiếc thước</b>."]},
+ {t:"Tự luận 5 · Chu vi và diện tích các hình",pts:["a) Hình chữ nhật dài 15 cm, rộng 8 cm: P = (15 + 8)·2 = <b>46 cm</b>; S = 15·8 = <b>120 cm<sup>2</sup></b>.","b) Hình vuông cạnh 7 cm: P = 4·7 = <b>28 cm</b>; S = 7<sup>2</sup> = <b>49 cm<sup>2</sup></b>.","c) Hình thang cân hai đáy 4 cm và 10 cm, chiều cao 4 cm, cạnh bên 5 cm: P = 4 + 10 + 5 + 5 = <b>24 cm</b>; S = (4 + 10)·4 : 2 = <b>28 cm<sup>2</sup></b>.","d) Hình thoi cạnh 10 cm, hai đường chéo 12 cm và 16 cm: P = 4·10 = <b>40 cm</b>; S = (12·16) : 2 = <b>96 cm<sup>2</sup></b>.","e) Hình bình hành hai cạnh kề 10 cm và 14 cm, chiều cao ứng với cạnh 14 cm bằng 8 cm: P = (10 + 14)·2 = <b>48 cm</b>; S = 14·8 = <b>112 cm<sup>2</sup></b>."]},
+ {t:"Tự luận 6 · Khu vườn hình thang cân của cô Trang",pts:["Khu vườn là hình thang cân: đáy nhỏ 16 m, đáy lớn 40 m, chiều cao 10 m. Phần trồng hoa là hình chữ nhật 16 m × 10 m.","a) Diện tích khu vườn: S = (16 + 40)·10 : 2 = <b>280 m<sup>2</sup></b>.","Diện tích phần trồng hoa: S = 16·10 = <b>160 m<sup>2</sup></b>.","Diện tích phần trồng cây ăn quả: 280 − 160 = <b>120 m<sup>2</sup></b>.","b) Số tiền đầu tư trồng cây ăn quả: 120 × 150 000 = <b>18 000 000 đồng</b>."]},
+ {t:"Tự luận 7 · Đề tham khảo câu 19: tính hợp lí & tìm x",pts:["a) Tính bằng cách hợp lí: (−23) + (123 − 27) + 27 = (−23) + 123 + (−27 + 27) = 100 + 0 = <b>100</b>. (Mẹo: ghép −27 với +27 thành 0 trước.)","b) Tìm số tự nhiên x, biết 2x − 1 = 3<sup>2</sup> + 6: 2x − 1 = 9 + 6 = 15 → 2x = 16 → x = <b>8</b>."]},
+ {t:"Tự luận 8 · Đề tham khảo câu 20 & 22: BCNN và ƯCLN",pts:["Câu 20: Số học sinh xếp hàng 18, 27 hoặc 30 đều vừa đủ → số học sinh là bội chung của 18, 27, 30. BCNN(18, 27, 30) = 270; các bội là 270, 540, 810, … Số nằm trong khoảng 500 đến 600 là <b>540 học sinh</b>.","Câu 22: Tìm các cặp số tự nhiên a < b sao cho a + b = 60 và ƯCLN(a, b) = 12.","Đặt a = 12m, b = 12n với ƯCLN(m, n) = 1 và m + n = 60 : 12 = 5, m < n.","Các cặp (m; n) thỏa mãn: (1; 4) và (2; 3) — cả hai cặp đều có ƯCLN bằng 1.","Vậy các cặp (a; b) cần tìm là <b>(12; 48)</b> và <b>(24; 36)</b>."]}
+];
+
+/* ============ TRẠNG THÁI TOÁN — lưu riêng trên máy này ============ */
+var mKnown={}, mMcqAns={}, mMcqOrder=[], mDsPick={}, mDsDone={}, mShortDone={}, mEssayKnown={}, mErrMap={};
+var M_SAVE_KEY="onthi_toan6_cki_v1";
+function mSave(){ try{ localStorage.setItem(M_SAVE_KEY, JSON.stringify({mKnown:mKnown,mMcqAns:mMcqAns,mDsPick:mDsPick,mDsDone:mDsDone,mShortDone:mShortDone,mEssayKnown:mEssayKnown,mErrMap:mErrMap})); }catch(e){} }
+function mLoad(){ try{ var raw=localStorage.getItem(M_SAVE_KEY); if(!raw)return; var d=JSON.parse(raw);
+  if(d.mKnown)mKnown=d.mKnown; if(d.mMcqAns)mMcqAns=d.mMcqAns; if(d.mDsPick)mDsPick=d.mDsPick;
+  if(d.mDsDone)mDsDone=d.mDsDone; if(d.mShortDone)mShortDone=d.mShortDone; if(d.mEssayKnown)mEssayKnown=d.mEssayKnown; if(d.mErrMap)mErrMap=d.mErrMap; }catch(e){} }
+mLoad();
+var mFlashOrder=MFLASH.map(function(_,i){return i}), mFlashPos=0, mFlipped=false;
+var mExamTimer=null, mExamQs=[], mExamAns={}, mExamLeft=0, mExamDone=false;
+function mAddErr(key,label,correct){ mErrMap[key]={label:label,correct:correct,fixed:false}; mRenderErrs(); mUpdateProgress(); }
+function mRemoveErr(key){ if(mErrMap[key]) mErrMap[key].fixed=true; mRenderErrs(); mUpdateProgress(); }
+function mMarkFixed(key){ if(mErrMap[key]) mErrMap[key].fixed=true; mSave(); mRenderErrs(); mUpdateProgress(); }
+function mUpdateProgress(){
+  var kc=Object.keys(mKnown).filter(function(k){return mKnown[k]}).length;
+  var mc=Object.keys(mMcqAns).filter(function(k){return mMcqAns[k]===true}).length;
+  var dsOk=0; Object.keys(mDsDone).forEach(function(g){ if(MDS[g]) MDS[g].items.forEach(function(it,ii){ if(mDsPick[g+"_"+ii]===it[1]) dsOk++; }); });
+  var sh=Object.keys(mShortDone).filter(function(k){return mShortDone[k]}).length;
+  var es=Object.keys(mEssayKnown).filter(function(k){return mEssayKnown[k]}).length;
+  var total=16+27+24+10+8, done=kc+mc+dsOk+sh+es, pct=Math.round(done/total*100);
+  var pp=$("mProgPct"); if(pp){ pp.textContent=pct+"%"; $("mProgBar").style.width=pct+"%"; }
+  var lp=$("landMPct"); if(lp){ lp.textContent=pct+"%"; $("landMBar").style.width=pct+"%"; }
+  if($("mStCard")){ $("mStCard").textContent=kc+"/16"; $("mStMcq").textContent=mc+"/27";
+    $("mStErr").textContent=Object.keys(mErrMap).filter(function(k){return !mErrMap[k].fixed}).length; }
+  if($("mFlashKnown")) $("mFlashKnown").textContent=kc;
+  var msg = pct===0 ? "Bắt đầu bằng “Học bài” để nắm công thức, rồi lật thẻ nhớ nhé!" :
+    pct<40 ? "Tốt lắm! Cứ học tiếp theo lộ trình: Học bài → Thẻ nhớ → Luyện câu hỏi." :
+    pct<75 ? "Đã đi được hơn nửa đường rồi. Nhớ ghé “Sổ lỗi sai Toán” để vá lỗ hổng nhé!" :
+    pct<100 ? "Sắp về đích! Làm một bài Thi thử Toán bấm giờ để kiểm tra nào." :
+    "Xuất sắc! Con đã ôn hết toàn bộ đề cương Toán. Trước ngày thi chỉ cần xem lại Sổ lỗi sai thôi!";
+  if($("mProgMsg")) $("mProgMsg").textContent=msg;
+  var sc=$("mMcqScore"); if(sc) sc.textContent = Object.keys(mMcqAns).length? ("Đúng "+mc+"/27 câu đã làm") : "";
+  mSave();
+}
+/* ============ TOÁN: HỌC BÀI ============ */
+(function(){
+  var h="";
+  MLESSONS.forEach(function(L){
+    h+='<div class="card lesson"><span class="tag math">➗ TOÁN</span><h3>'+L.t+'</h3><ul>';
+    L.pts.forEach(function(p){h+="<li>"+p+"</li>"});
+    h+='</ul><div class="mem">'+L.mem+'</div></div>';
+  });
+  $("mLessons").innerHTML=h;
+})();
+/* ============ TOÁN: THẺ NHỚ ============ */
+function mShowCard(){
+  var idx=mFlashOrder[mFlashPos]; mFlipped=false; $("mFlashInner").classList.remove("flip");
+  $("mFlashQ").innerHTML=MFLASH[idx][0]; $("mFlashA").innerHTML=MFLASH[idx][1];
+  $("mFlashIdx").textContent=mFlashPos+1;
+}
+$("mFlashInner").addEventListener("click",function(){ mFlipped=!mFlipped; this.classList.toggle("flip",mFlipped); });
+$("mFlashInner").addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault(); this.click();} });
+function mNextCard(){ mFlashPos=(mFlashPos+1)%mFlashOrder.length; mShowCard(); }
+$("mBtnKnow").addEventListener("click",function(){ mKnown[mFlashOrder[mFlashPos]]=true; mNextCard(); mUpdateProgress(); });
+$("mBtnNotKnow").addEventListener("click",function(){ mKnown[mFlashOrder[mFlashPos]]=false; mNextCard(); mUpdateProgress(); });
+$("mBtnNextCard").addEventListener("click",mNextCard);
+$("mBtnPrevCard").addEventListener("click",function(){ mFlashPos=(mFlashPos-1+mFlashOrder.length)%mFlashOrder.length; mShowCard(); });
+$("mBtnShuffleCard").addEventListener("click",function(){ shuffle(mFlashOrder); mFlashPos=0; mShowCard(); });
+mShowCard();
+/* ============ TOÁN: TRẮC NGHIỆM ============ */
+mMcqOrder=MMCQ.map(function(_,i){return i});
+function mRenderMcq(){
+  var h="";
+  mMcqOrder.forEach(function(qi,pos){
+    var Q=MMCQ[qi];
+    h+='<div class="card"><span class="tag math">➗ '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    Q.o.forEach(function(op,oi){
+      var cls="opt", dis="";
+      if(mMcqAns.hasOwnProperty(qi)){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(mMcqAns["pick_"+qi]===oi)cls+=" wrong"; }
+      h+='<button class="'+cls+'" data-mq="'+qi+'" data-mo="'+oi+'"'+dis+'>'+String.fromCharCode(65+oi)+'. '+op+'</button>';
+    });
+    h+='</div><div class="explain'+(mMcqAns.hasOwnProperty(qi)?" show":"")+'" id="mex-'+qi+'">💡 '+Q.e+'</div></div>';
+  });
+  $("mMcqList").innerHTML=h;
+}
+$("mMcqList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||b.disabled)return;
+  var qi=+b.getAttribute("data-mq"), oi=+b.getAttribute("data-mo"), Q=MMCQ[qi];
+  mMcqAns["pick_"+qi]=oi; mMcqAns[qi]=(oi===Q.c);
+  if(oi===Q.c) mRemoveErr("mmcq"+qi); else mAddErr("mmcq"+qi, Q.q, Q.o[Q.c]);
+  mRenderMcq(); mUpdateProgress();
+});
+$("mBtnShuffleMcq").addEventListener("click",function(){ shuffle(mMcqOrder); mRenderMcq(); window.scrollTo({top:0,behavior:"smooth"}); });
+$("mBtnResetMcq").addEventListener("click",function(){ mMcqAns={}; MMCQ.forEach(function(_,i){mRemoveErr("mmcq"+i)}); mRenderMcq(); mUpdateProgress(); });
+mRenderMcq();
+/* ============ TOÁN: ĐÚNG – SAI ============ */
+(function(){
+  var h="";
+  MDS.forEach(function(G,gi){
+    h+='<div class="card"><span class="tag math">➗ TOÁN</span><p class="qtext">'+G.t+'</p><p style="font-size:15px;background:var(--bg);border-radius:10px;padding:10px">'+G.txt+'</p>';
+    G.items.forEach(function(it,ii){
+      h+='<div class="dsitem"><p><b>'+String.fromCharCode(97+ii)+')</b> '+it[0]+' <span class="res" id="mdsr-'+gi+'-'+ii+'"></span></p><div class="dsbtns"><button class="dsbtn" data-mg="'+gi+'" data-mi="'+ii+'" data-mv2="1">Đúng</button><button class="dsbtn" data-mg="'+gi+'" data-mi="'+ii+'" data-mv2="0">Sai</button></div></div>';
+    });
+    h+='<div class="btnrow"><button class="btn small" style="background:var(--math)" data-mcheck="'+gi+'">Kiểm tra câu này</button></div><div class="explain" id="mdsex-'+gi+'">💡 '+G.e+'</div></div>';
+  });
+  $("mDsList").innerHTML=h;
+})();
+$("mDsList").addEventListener("click",function(e){
+  var b=e.target.closest(".dsbtn");
+  if(b){ var g=b.getAttribute("data-mg"),i=b.getAttribute("data-mi"),v=+b.getAttribute("data-mv2"); mDsPick[g+"_"+i]=v;
+    var sibs=b.parentElement.querySelectorAll(".dsbtn"); sibs.forEach(function(x){x.classList.remove("selT","selF")});
+    b.classList.add(v===1?"selT":"selF"); mSave(); return; }
+  var c=e.target.closest("[data-mcheck]");
+  if(c){ var gi=+c.getAttribute("data-mcheck"); mDsDone[gi]=true;
+    MDS[gi].items.forEach(function(it,ii){
+      var r=$("mdsr-"+gi+"-"+ii), pick=mDsPick[gi+"_"+ii];
+      if(pick===undefined){ r.textContent="· chưa chọn"; r.className="res no"; }
+      else if(pick===it[1]){ r.textContent="✓ Đúng rồi!"; r.className="res ok"; mRemoveErr("mds"+gi+"_"+ii); }
+      else { r.textContent="✗ Sai — đáp án: "+(it[1]===1?"Đúng":"Sai"); r.className="res no"; mAddErr("mds"+gi+"_"+ii, MDS[gi].t+" — ý "+String.fromCharCode(97+ii)+": "+it[0], it[1]===1?"Đúng":"Sai"); }
+    });
+    $("mdsex-"+gi).classList.add("show"); mUpdateProgress();
+  }
+});
+/* ============ TOÁN: TRẢ LỜI NGẮN ============ */
+(function(){
+  var h="";
+  MSHORT.forEach(function(S,si){
+    h+='<div class="card"><span class="tag math">➗ TOÁN · TRẢ LỜI NGẮN</span><p class="qtext">Câu '+(si+1)+'. '+S.q+'</p><div class="numrow"><input type="text" inputmode="text" id="msh-in-'+si+'" placeholder="Nhập số…" aria-label="Đáp án câu '+(si+1)+'"><button class="btn" style="background:var(--math)" data-msh="'+si+'">Kiểm tra</button></div><div class="res" id="msh-r-'+si+'"></div><div class="explain" id="msh-e-'+si+'">💡 '+S.h+'</div></div>';
+  });
+  $("mShortList").innerHTML=h;
+})();
+$("mShortList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-msh]"); if(!b)return;
+  var si=+b.getAttribute("data-msh"), S=MSHORT[si];
+  var raw=$("msh-in-"+si).value.trim().replace(",",".").replace("%","").replace("°C","").trim();
+  var val=parseFloat(raw), r=$("msh-r-"+si);
+  if(isNaN(val)){ r.textContent="Con chưa nhập số hợp lệ — chỉ nhập số thôi nhé!"; r.className="res no"; return; }
+  if(Math.abs(val-S.a)<=Math.max(S.tol,0.001)){ r.textContent="🎉 Chính xác! Đáp án: "+String(S.a).replace(".",","); r.className="res ok"; mShortDone[si]=true; mRemoveErr("msh"+si); }
+  else { r.textContent="Chưa đúng rồi. Xem gợi ý bên dưới và tính lại nhé!"; r.className="res no"; mShortDone[si]=false; mAddErr("msh"+si, S.q, String(S.a).replace(".",",")); }
+  $("msh-e-"+si).classList.add("show"); mUpdateProgress();
+});
+/* ============ TOÁN: TỰ LUẬN ============ */
+(function(){
+  var h="";
+  MESSAYS.forEach(function(E,ei){
+    h+='<details class="essay"><summary><span class="tag math">➗ TOÁN</span> '+E.t+' <span style="color:var(--math)">▾</span></summary><ul>';
+    E.pts.forEach(function(p){h+="<li>"+p+"</li>"});
+    h+='</ul><button class="btn small sec2" data-messay="'+ei+'">Đánh dấu đã thuộc</button></details>';
+  });
+  $("mEssayList").innerHTML=h;
+})();
+$("mEssayList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-messay]"); if(!b)return;
+  var ei=+b.getAttribute("data-messay");
+  mEssayKnown[ei]=!mEssayKnown[ei];
+  b.textContent=mEssayKnown[ei]?"✅ Đã thuộc câu này":"Đánh dấu đã thuộc";
+  b.classList.toggle("knownBtn",!!mEssayKnown[ei]); b.classList.toggle("on",!!mEssayKnown[ei]);
+  if(mEssayKnown[ei]){b.style.background="var(--ok)";b.style.color="#fff";b.style.borderColor="var(--ok)"}else{b.style.background="";b.style.color="";b.style.borderColor=""}
+  mUpdateProgress();
+});
+/* ============ TOÁN: THI THỬ ============ */
+function mStartExam(){
+  mExamQs=shuffle(MMCQ.map(function(_,i){return i}).slice()).slice(0,20);
+  mExamAns={}; mExamDone=false; mExamLeft=20*60;
+  $("mExamIntro").style.display="none"; $("mExamResult").innerHTML=""; $("mExamBody").style.display="block";
+  var h="";
+  mExamQs.forEach(function(qi,pos){
+    var Q=MMCQ[qi];
+    h+='<div class="card"><span class="tag math">➗ '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    Q.o.forEach(function(op,oi){ h+='<button class="opt" data-meq="'+qi+'" data-meo="'+oi+'">'+String.fromCharCode(65+oi)+'. '+op+'</button>'; });
+    h+="</div></div>";
+  });
+  $("mExamList").innerHTML=h;
+  $("mExamTimer").textContent=fmtT(mExamLeft); $("mExamTimer").classList.remove("low");
+  clearInterval(mExamTimer);
+  mExamTimer=setInterval(function(){ mExamLeft--; $("mExamTimer").textContent=fmtT(Math.max(mExamLeft,0)); if(mExamLeft<=60)$("mExamTimer").classList.add("low"); if(mExamLeft<=0){ mSubmitExam(true); } },1000);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("mExamList").addEventListener("click",function(e){
+  if(mExamDone)return;
+  var b=e.target.closest(".opt"); if(!b)return;
+  var qi=b.getAttribute("data-meq"); mExamAns[qi]=+b.getAttribute("data-meo");
+  var sibs=b.parentElement.querySelectorAll(".opt"); sibs.forEach(function(x){x.style.borderColor="";x.style.background=""});
+  b.style.borderColor="var(--math)"; b.style.background="var(--math-bg)";
+});
+function mSubmitExam(auto){
+  if(mExamDone)return; mExamDone=true; clearInterval(mExamTimer);
+  var score=0, wrong=[];
+  mExamQs.forEach(function(qi){ var Q=MMCQ[qi]; if(mExamAns[qi]===Q.c){score++; mRemoveErr("mmcq"+qi);} else { wrong.push(qi); mAddErr("mmcq"+qi, Q.q, Q.o[Q.c]); } });
+  var total=mExamQs.length||20;
+  var point=(score/total*10).toFixed(1).replace(".",",");
+  var ratio=total?score/total:0;
+  var h='<div class="card"><p style="text-align:center;margin:0 0 4px;font-weight:900;font-size:19px">➗ Kết quả đề thi thử TOÁN</p><div class="scoreBig">'+score+'/'+total+' câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+(ratio>=0.9?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":ratio>=0.7?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":ratio>=0.5?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai Toán và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
+  if(wrong.length){ h+="<h3>Các câu cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=MMCQ[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
+  else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
+  h+='<div class="btnrow"><button class="btn" style="background:var(--math)" onclick="mStartExam()">Thi thử lại (đề mới)</button><button class="btn sec2" onclick="goM(\'merrors\')">Xem sổ lỗi sai Toán</button></div></div>';
+  $("mExamResult").innerHTML=h; $("mExamBody").style.display="none"; $("mExamIntro").style.display="block";
+  $("mExamIntro").innerHTML='<button class="btn" style="width:100%;background:var(--math)" onclick="mStartExam()">▶ Thi thử lần nữa</button>';
+  mUpdateProgress();
+  $("mExamResult").scrollIntoView({behavior:"smooth"});
+}
+$("mBtnStartExam").addEventListener("click",mStartExam);
+$("mBtnSubmitExam").addEventListener("click",function(){ mSubmitExam(false); });
+/* ============ TOÁN: SỔ LỖI SAI ============ */
+function mRenderErrs(){
+  var keys=Object.keys(mErrMap);
+  if(!keys.length){ $("mErrList").innerHTML='<div class="card empty">🎉 Sổ đang trống — chưa có câu Toán sai nào. Làm bài mà sai thì câu đó sẽ tự xuất hiện ở đây.</div>'; return; }
+  var h="";
+  keys.forEach(function(k){ var E=mErrMap[k]; h+='<div class="card"><p style="margin:0 0 6px;font-weight:600">✗ '+E.label+'</p><p style="margin:0;font-size:15px">Đáp án đúng: <b style="color:var(--ok)">'+E.correct+'</b></p></div>'; });
+  $("mErrList").innerHTML=h;
+}
+$("mBtnClearErr").addEventListener("click",function(){ mErrMap={}; mRenderErrs(); mUpdateProgress(); });
+/* ============ TOÁN: KHÔI PHỤC GIAO DIỆN THEO TIẾN ĐỘ ĐÃ LƯU ============ */
+(function(){
+  MDS.forEach(function(G,gi){
+    G.items.forEach(function(it,ii){
+      var pick=mDsPick[gi+"_"+ii];
+      if(pick!==undefined){
+        var btns=document.querySelectorAll('.dsbtn[data-mg="'+gi+'"][data-mi="'+ii+'"]');
+        btns.forEach(function(x){ if(+x.getAttribute("data-mv2")===pick) x.classList.add(pick===1?"selT":"selF"); });
+      }
+      if(mDsDone[gi]){
+        var r=$("mdsr-"+gi+"-"+ii);
+        if(pick===undefined){ r.textContent="· chưa chọn"; r.className="res no"; }
+        else if(pick===it[1]){ r.textContent="✓ Đúng rồi!"; r.className="res ok"; }
+        else { r.textContent="✗ Sai — đáp án: "+(it[1]===1?"Đúng":"Sai"); r.className="res no"; }
+      }
+    });
+    if(mDsDone[gi]) $("mdsex-"+gi).classList.add("show");
+  });
+  MSHORT.forEach(function(S,si){
+    if(mShortDone[si]){
+      var r=$("msh-r-"+si);
+      r.textContent="🎉 Chính xác! Đáp án: "+String(S.a).replace(".",",");
+      r.className="res ok";
+      $("msh-e-"+si).classList.add("show");
+    }
+  });
+  MESSAYS.forEach(function(E,ei){
+    if(mEssayKnown[ei]){
+      var b=document.querySelector('[data-messay="'+ei+'"]');
+      if(b){ b.textContent="✅ Đã thuộc câu này"; b.classList.add("knownBtn","on"); b.style.background="var(--ok)"; b.style.color="#fff"; b.style.borderColor="var(--ok)"; }
+    }
+  });
+})();
+mRenderErrs(); mUpdateProgress();
+</script>
+<script>
+/* ============ CÔ GIÁO DẠY LẠI KHI SAI — TOÁN: mẹo nhớ + trả lời lại ============ */
+var MEM_MMCQ=[
+"Z gồm đủ ba nhà: số nguyên âm, số 0 và số nguyên dương — thiếu số 0 là sai ngay.",
+"Trước ngoặc là dấu trừ → vào trong đổi dấu hết: −(x + 2) = −x − 2.",
+"Dấu < thì không lấy đầu mút, dấu ≤ thì lấy: −2 < x ≤ 3 lấy từ −1 đến 3.",
+"x² = 16 và x là số tự nhiên → x = 4, vì 4·4 = 16.",
+"Các số đối nhau cộng lại bằng 0: −4 với 4, −3 với 3… nên tổng bằng 0.",
+"Tăng nhiệt độ là CỘNG thêm: −9 + 4 = −5.",
+"Bội chung phải là bội của CẢ HAI số: 24 vừa chia hết cho 6, vừa chia hết cho 8.",
+"240 = 2⁴·3·5 — thử lại: 16·3·5 = 240.",
+"Tìm x trong phép cộng: x = tổng − số hạng đã biết = −5 − 20 = −25.",
+"Tối giản là tử và mẫu không rút gọn được nữa: ở đây là 3/5 và 7/8.",
+"Hai số đối nhau luôn cộng lại bằng 0 — nhớ cặp bài trùng này nhé.",
+"Thoi 2 trục, vuông 4 trục, tròn vô số trục, bình hành 0 trục.",
+"Thang cân có HAI cạnh bên bằng nhau: 30 + 25 + 12 + 12 = 79.",
+"Từ diện tích thoi tìm đường chéo còn lại: lấy 2·S chia cho đường chéo đã biết.",
+"Hình vuông có 4 trục đối xứng; thang cân chỉ có 1 trục thôi.",
+"Phân tích thừa số nguyên tố thì không được còn hợp số như 4, 10, 15.",
+"Nhân lũy thừa cùng cơ số: CỘNG số mũ — đừng nhân số mũ với nhau.",
+"4/6 còn rút gọn được thành 2/3 nên chưa tối giản.",
+"Ước chung phải là ước của CẢ 36 và 48: 6 là ước của cả hai số đó.",
+"−10°C đọc là “âm mười độ”: tức là 10 độ DƯỚI 0°C.",
+"15 − x = 30 → x = 15 − 30 = −15. Thử lại bằng phép trừ có số âm.",
+"Trừ là cộng số đối: (−10) − 4 = (−10) + (−4).",
+"x < 2 thì không lấy số 2; số lớn nhất trong tập M là 1.",
+"Trừ a cho b: lấy A cộng số đối của B — đừng lấy ngược lại.",
+"Diện tích hình bình hành = đáy × chiều cao tương ứng: 10 × 5 = 50.",
+"Hình chữ nhật CÓ 2 trục đối xứng — khẳng định “không có” chính là khẳng định sai.",
+"Hình chữ nhật có trục đối xứng; tam giác thường, hình bình hành và chữ F thì không."
+];
+var MEM_MDS=[
+"Bên phải số 0 trên trục số là các số dương: chỉ có 8 và 11. Sắp tăng dần phải bắt đầu từ số nhỏ nhất là −12.",
+"25 = 5² là hợp số. BCNN phải lấy đủ cả thừa số riêng: 2·3·5² = 150.",
+"Thang cân: hai đường chéo BẰNG nhau chứ không vuông góc. Bình hành không có trục đối xứng.",
+"Diện tích thoi nhớ CHIA 2: (6·8) : 2 = 24 — ra 48 là quên chia 2 rồi.",
+"Số 0 không âm cũng không dương. Cặp 5 và −5 triệt tiêu nhau, tổng còn lại −6.",
+"Trục đối xứng của thang cân đi qua trung điểm hai đáy, không phải đường chéo. Chu vi = 3 + 6 + 4 + 4 = 17."
+];
+var MEM_MSHORT=[
+"Rút gọn = chia tử và mẫu cho ƯCLN: 36/48 = 3/4, nên tổng là 3 + 4 = 7.",
+"Tính trong ngoặc trước: 521 + 371 − 731 = 161; rồi 271 − 161 = 110.",
+"Liệt kê ước của 24 rồi đếm các ước chẵn: 2, 4, 6, 8, 12, 24.",
+"Cạnh hình vuông lớn nhất = ƯCLN của chiều dài và chiều rộng: ƯCLN(160, 120) = 40.",
+"Hình tròn có vô số trục; tam giác thường, hình bình hành và chữ F không có trục nào.",
+"H và X có cả tâm lẫn trục; K, M chỉ có trục; N chỉ có tâm.",
+"3 − 25 = 3 + (−25) = −22 — trừ là cộng số đối.",
+"Đếm bội của 6: 36, 42, 48 — số bị kẹp giữa 40 và 45 là 42.",
+"Chia đều thành nhiều phần nhất → ƯCLN(48, 36) = 12.",
+"Nhớ bộ ba H – O – X: vừa có tâm đối xứng, vừa có trục đối xứng."
+];
+var MEM_MFLASH=[
+"aⁿ là a nhân với chính nó n lần.",
+"Nhân thì cộng mũ, chia thì trừ mũ — cơ số giữ nguyên.",
+"Lũy thừa → nhân chia → cộng trừ; có ngoặc làm trong ngoặc trước.",
+"Tận cùng chẵn là chia hết cho 2; tận cùng 0 hoặc 5 là chia hết cho 5.",
+"Cộng các chữ số lại: chia hết cho 3/9 thì số đó chia hết cho 3/9.",
+"Số nguyên tố chỉ có đúng hai ước; số 1 “đứng ngoài” cả hai nhóm nguyên tố và hợp số.",
+"240 = 16·15 = 2⁴·3·5.",
+"ƯCLN: thừa số chung + số mũ nhỏ.",
+"BCNN: thừa số chung và riêng + số mũ lớn.",
+"Z = âm, 0, dương — ba nhà ở chung một tập hợp.",
+"Số đối: đổi dấu là xong; hai số đối nhau cộng lại bằng 0.",
+"Cùng dấu thì giữ dấu; khác dấu lấy lớn trừ nhỏ, theo dấu của số lớn hơn.",
+"Trước ngoặc là dấu − thì đổi dấu tất cả các số bên trong.",
+"HCN: P = (a+b)·2, S = a·b. Vuông: P = 4a, S = a².",
+"Thoi nhớ chia 2: S = (d1·d2) : 2. Bình hành: S = đáy × cao.",
+"Vuông 4, chữ nhật 2, thoi 2, thang cân 1, tròn vô số trục đối xứng."
+];
+var MEM_MESSAY=[
+"Tính nhanh: tìm cặp số đối nhau và thừa số chung trước — đừng tính lần lượt từ trái sang phải.",
+"Tìm x: chuyển vế thì đổi dấu; gặp dạng 21·(x + 5) thì chia cả hai vế cho 21 trước.",
+"Số chia hết cho nhiều số → tìm BCNN trước, rồi lấy các bội nằm trong khoảng đề cho.",
+"Chia thành nhiều phần bằng nhau nhất → ƯCLN.",
+"Viết công thức ra trước rồi mới thay số — hình thoi và hình thang nhớ chia 2.",
+"Phần còn lại = toàn bộ − phần đã biết; tiền = diện tích × đơn giá.",
+"Ghép các cặp triệt tiêu nhau (như −27 với +27) — bài tính nhanh nào cũng nên tìm cặp này.",
+"Đặt a = 12m, b = 12n thì nhớ điều kiện ƯCLN(m, n) = 1, kẻo thừa cặp."
+];
+function memForMErr(k){
+  var m;
+  if((m=k.match(/^mmcq(\d+)$/))) return MEM_MMCQ[+m[1]]||"";
+  if((m=k.match(/^mds(\d+)_/))) return MEM_MDS[+m[1]]||"";
+  if((m=k.match(/^msh(\d+)$/))) return MEM_MSHORT[+m[1]]||"";
+  return "";
+}
+/* Mẹo nhớ hiện sẵn trong phần giải thích Đúng–Sai / Trả lời ngắn / Tự luận Toán */
+MDS.forEach(function(G,gi){ var ex=$("mdsex-"+gi); if(ex&&MEM_MDS[gi]) ex.insertAdjacentHTML("beforeend",memlineHTML(MEM_MDS[gi])); });
+MSHORT.forEach(function(S,si){ var ex=$("msh-e-"+si); if(ex&&MEM_MSHORT[si]) ex.insertAdjacentHTML("beforeend",memlineHTML(MEM_MSHORT[si])); });
+document.querySelectorAll("#mEssayList details.essay").forEach(function(d,i){ if(MEM_MESSAY[i]){ var div=document.createElement("div"); div.innerHTML=memlineHTML(MEM_MESSAY[i]); var b=d.querySelector("button"); if(b) d.insertBefore(div.firstChild,b); } });
+/* Mẹo nhớ trong giải thích trắc nghiệm Toán mỗi lần vẽ lại */
+var _mRmOrig=mRenderMcq;
+mRenderMcq=function(){
+  _mRmOrig();
+  document.querySelectorAll("#mMcqList .card").forEach(function(card){
+    var opt=card.querySelector(".opt[data-mq]"); if(!opt)return;
+    var qi=+opt.getAttribute("data-mq"); var ex=card.querySelector(".explain");
+    if(ex&&ex.classList.contains("show")&&!ex.querySelector(".memline")) ex.insertAdjacentHTML("beforeend",memlineHTML(MEM_MMCQ[qi]));
+  });
+};
+mRenderMcq();
+/* ---- Khối trả lời lại cho Toán ---- */
+function buildMMcqRetry(area,qi,onSuccess){
+  var Q=MMCQ[qi];
+  var order=shuffle(Q.o.map(function(_,i){return i}));
+  area.innerHTML='<p style="font-weight:800;margin:4px 0 8px">Nghe cô giảng xong rồi, con chọn lại đáp án đúng nhé:</p><div class="opts"></div><div class="praise" style="display:none"></div>';
+  var opts=area.querySelector(".opts"), pr=area.querySelector(".praise");
+  order.forEach(function(oi){
+    var b=document.createElement("button"); b.className="opt"; b.type="button";
+    b.innerHTML=String.fromCharCode(65+oi)+". "+Q.o[oi];
+    b.addEventListener("click",function(){
+      if(oi===Q.c){
+        opts.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+        b.classList.add("right"); pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+        if(onSuccess)onSuccess();
+      }else{
+        b.classList.add("wrong"); b.disabled=true;
+        pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Nhớ lại mẹo nhớ của cô rồi chọn lại nhé!";
+      }
+    });
+    opts.appendChild(b);
+  });
+}
+function buildMDsItemRetry(area,gi,ii,onSuccess){
+  var G=MDS[gi]; var it=G.items[ii]; var ans=it[1];
+  area.innerHTML='<p style="font-weight:700;margin:6px 0 6px">Ý '+String.fromCharCode(97+ii)+'): '+it[0]+'</p><div class="dsbtns"><button class="dsbtn" type="button" data-v="1">Đúng</button><button class="dsbtn" type="button" data-v="0">Sai</button></div><div class="praise" style="display:none"></div>';
+  var pr=area.querySelector(".praise");
+  area.querySelectorAll(".dsbtn").forEach(function(b){
+    b.addEventListener("click",function(){
+      var v=+b.getAttribute("data-v");
+      if(v===ans){
+        area.querySelectorAll(".dsbtn").forEach(function(x){x.disabled=true});
+        b.classList.add(ans===1?"selT":"selF");
+        pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+        mDsPick[gi+"_"+ii]=ans; var r=$("mdsr-"+gi+"-"+ii); if(r){r.textContent="✓ Đúng rồi!"; r.className="res ok";} mSave();
+        if(onSuccess)onSuccess();
+      }else{
+        b.classList.add("wrong"); b.disabled=true;
+        pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Nghe lại lời cô giảng rồi chọn lại nhé!";
+      }
+    });
+  });
+}
+function buildMShortRetry(area,si,onSuccess){
+  area.innerHTML='<div class="numrow"><input type="text" inputmode="text" placeholder="Nhập số…" aria-label="Trả lời lại câu trả lời ngắn"><button class="btn" type="button" style="background:var(--math)">Kiểm tra</button></div><div class="praise" style="display:none"></div>';
+  var inp=area.querySelector("input"), btn=area.querySelector("button"), pr=area.querySelector(".praise");
+  btn.addEventListener("click",function(){
+    var raw=inp.value.trim().replace(",",".").replace("%","").replace("°C","").trim();
+    var val=parseFloat(raw), S=MSHORT[si];
+    if(!isNaN(val)&&Math.abs(val-S.a)<=Math.max(S.tol,0.001)){
+      pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+      mShortDone[si]=true;
+      var r=$("msh-r-"+si); if(r){ r.textContent="🎉 Chính xác! Đáp án: "+String(S.a).replace(".",","); r.className="res ok"; }
+      var ex=$("msh-e-"+si); if(ex)ex.classList.add("show");
+      mUpdateProgress();
+      if(onSuccess)onSuccess();
+    }else{
+      pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Xem lại cách tính cô ghi ở trên rồi nhập lại nhé!";
+    }
+  });
+}
+function teachBoxMMcq(qi){
+  var Q=MMCQ[qi];
+  var pick=mMcqAns["pick_"+qi];
+  var chosen=(pick!==undefined&&Q.o[pick])?Q.o[pick]:null;
+  var box=document.createElement("div"); box.className="teach";
+  box.innerHTML='<h4>👩‍🏫 Cô dạy lại nhé</h4>'
+    +'<p><b>Con sai ở chỗ này:</b> '+(chosen?('Con đã chọn “'+chosen+'”. Đáp án này nghe quen quen nên rất dễ nhầm, nhưng chưa đúng với ý của câu hỏi này đâu con.'):'Con chưa chọn được đáp án đúng cho câu này.')+'</p>'
+    +'<p><b>Đáp án đúng là: '+Q.o[Q.c]+'.</b> '+Q.e+'</p>'
+    +memlineHTML(MEM_MMCQ[qi])
+    +'<div class="retryArea"></div>'
+    +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con trả lời lại</button></div>';
+  var btn=box.querySelector("button");
+  btn.addEventListener("click",function(){
+    btn.parentElement.style.display="none";
+    buildMMcqRetry(box.querySelector(".retryArea"),qi,function(){
+      mMcqAns[qi]=true; mMcqAns["pick_"+qi]=MMCQ[qi].c; mMarkFixed("mmcq"+qi); mRenderMcq(); mUpdateProgress();
+      setTimeout(function(){
+        var nb=document.querySelector('#mMcqList .opt[data-mq="'+qi+'"]'); if(!nb)return;
+        var card=nb.closest(".card"); var d=document.createElement("div"); d.className="teach";
+        d.innerHTML='<p class="praise" style="margin:0">✅ '+praise()+' Câu này con đã sửa đúng rồi!</p>'+memlineHTML(MEM_MMCQ[qi]);
+        card.appendChild(d);
+      },0);
+    });
+  });
+  return box;
+}
+/* Trắc nghiệm luyện tập Toán: sai → cô dạy lại; đúng lần đầu → khen + mẹo */
+$("mMcqList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||!b.hasAttribute("data-mq"))return;
+  var qi=+b.getAttribute("data-mq"), oi=+b.getAttribute("data-mo");
+  setTimeout(function(){
+    var nb=document.querySelector('#mMcqList .opt[data-mq="'+qi+'"]'); if(!nb)return;
+    var card=nb.closest(".card"); var ex=card.querySelector(".explain");
+    if(oi===MMCQ[qi].c){
+      if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
+    }else{
+      if(!card.querySelector(".teach")){ var tb=teachBoxMMcq(qi); card.appendChild(tb); scrollTeach(tb); }
+    }
+  },0);
+});
+/* Đúng – Sai Toán: ý nào sai cô dạy lại ý đó */
+$("mDsList").addEventListener("click",function(e){
+  var c=e.target.closest("[data-mcheck]"); if(!c)return;
+  var gi=+c.getAttribute("data-mcheck"), G=MDS[gi];
+  var card=c.closest(".card"); if(!card)return;
+  var old=card.querySelector(".teach"); if(old)old.remove();
+  var wrong=[], unchosen=[];
+  G.items.forEach(function(it,ii){
+    var p=mDsPick[gi+"_"+ii];
+    if(p===undefined)unchosen.push(ii); else if(p!==it[1])wrong.push(ii);
+  });
+  if(!wrong.length&&!unchosen.length){
+    var ex=card.querySelector(".explain");
+    if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise()+" Cả 4 ý đều đúng hết!"; ex.appendChild(pr); }
+    return;
+  }
+  var box=document.createElement("div"); box.className="teach";
+  var h='<h4>👩‍🏫 Cô dạy lại nhé</h4>';
+  wrong.forEach(function(ii){
+    h+='<p><b>Con sai ở chỗ này:</b> Ý '+String.fromCharCode(97+ii)+') con chọn <b>'+(mDsPick[gi+"_"+ii]===1?"Đúng":"Sai")+'</b> nhưng đáp án đúng là <b>'+(G.items[ii][1]===1?"Đúng":"Sai")+'</b>.</p>';
+  });
+  unchosen.forEach(function(ii){
+    h+='<p><b>Ý '+String.fromCharCode(97+ii)+') con chưa chọn</b> — làm lại cùng cô ở dưới nhé.</p>';
+  });
+  h+='<p><b>Cô giảng lại:</b> '+G.e+'</p>'+memlineHTML(MEM_MDS[gi]);
+  box.innerHTML=h;
+  var todo=wrong.concat(unchosen), remain=todo.length;
+  todo.forEach(function(ii){
+    var area=document.createElement("div"); area.className="retryArea"; box.appendChild(area);
+    buildMDsItemRetry(area,gi,ii,function(){
+      mMarkFixed("mds"+gi+"_"+ii);
+      remain--;
+      if(remain===0){ var pr2=document.createElement("p"); pr2.className="praise"; pr2.textContent="✅ "+praise()+" Con đã sửa đúng hết các ý sai của câu này rồi!"; box.appendChild(pr2); }
+    });
+  });
+  card.appendChild(box);
+  scrollTeach(box);
+});
+/* Trả lời ngắn Toán: sai → cô dạy lại từng bước + nhập lại */
+$("mShortList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-msh]"); if(!b)return;
+  var si=+b.getAttribute("data-msh");
+  setTimeout(function(){
+    var r=$("msh-r-"+si); if(!r)return;
+    var ex=$("msh-e-"+si);
+    if(r.className.indexOf("ok")>=0){
+      if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
+      return;
+    }
+    if(r.className.indexOf("no")<0)return;
+    var raw=$("msh-in-"+si).value.trim();
+    if(raw===""||isNaN(parseFloat(raw.replace(",","."))))return;
+    var card=b.closest(".card"); if(!card||card.querySelector(".teach"))return;
+    var S=MSHORT[si];
+    var box=document.createElement("div"); box.className="teach";
+    box.innerHTML='<h4>👩‍🏫 Cô dạy lại nhé</h4>'
+      +'<p><b>Con sai ở chỗ này:</b> Con vừa nhập số <b>'+raw+'</b> — chưa đúng rồi con. Đừng lo, mình tính lại từng bước với cô nhé.</p>'
+      +'<p><b>Cách tính đúng:</b> '+S.h+'</p>'
+      +memlineHTML(MEM_MSHORT[si])
+      +'<div class="retryArea"></div>'
+      +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con tính lại</button></div>';
+    var btn=box.querySelector("button");
+    btn.addEventListener("click",function(){
+      btn.parentElement.style.display="none";
+      buildMShortRetry(box.querySelector(".retryArea"),si,function(){
+        mMarkFixed("msh"+si);
+        var pr=document.createElement("p"); pr.className="praise"; pr.textContent="✅ Câu này con đã sửa đúng rồi!"; box.appendChild(pr);
+      });
+    });
+    card.appendChild(box);
+    scrollTeach(box);
+  },0);
+});
+/* Thi thử Toán: xem lại kết quả, câu sai có cô dạy lại + trả lời lại */
+var _mSeOrig=mSubmitExam;
+mSubmitExam=function(auto){
+  _mSeOrig(auto);
+  var resEl=$("mExamResult"); if(!resEl)return;
+  var card=resEl.querySelector(".card"); if(!card)return;
+  mExamQs.forEach(function(qi){
+    if(mExamAns[qi]===MMCQ[qi].c)return;
+    var Q=MMCQ[qi];
+    var chosen=(mExamAns[qi]!==undefined&&Q.o[mExamAns[qi]])?Q.o[mExamAns[qi]]:null;
+    var box=document.createElement("div"); box.className="teach";
+    box.innerHTML='<h4>👩‍🏫 Cô dạy lại câu này nhé</h4>'
+      +'<p><b>Câu hỏi:</b> '+Q.q+'</p>'
+      +'<p><b>Con sai ở chỗ này:</b> '+(chosen?('Con đã chọn “'+chosen+'” — đáp án này dễ nhầm nhưng chưa đúng đâu con.'):'Con chưa chọn đáp án cho câu này.')+'</p>'
+      +'<p><b>Đáp án đúng là: '+Q.o[Q.c]+'.</b> '+Q.e+'</p>'
+      +memlineHTML(MEM_MMCQ[qi])
+      +'<div class="retryArea"></div>'
+      +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con trả lời lại</button></div>';
+    var btn=box.querySelector("button");
+    btn.addEventListener("click",function(){
+      btn.parentElement.style.display="none";
+      buildMMcqRetry(box.querySelector(".retryArea"),qi,function(){
+        mMarkFixed("mmcq"+qi);
+        var n=document.createElement("p"); n.className="praise"; n.textContent="✅ Câu này đã được sửa trong Sổ lỗi sai rồi đấy con!"; box.appendChild(n);
+      });
+    });
+    card.appendChild(box);
+  });
+};
+/* Sổ lỗi sai Toán: mẹo nhớ + trạng thái + Học lại câu này */
+function mAfterErrFixed(){
+  mRenderErrs();
+  var l=$("mErrList"); var d=document.createElement("div"); d.className="praise"; d.style.marginBottom="10px"; d.textContent="🎉 "+praise(); if(l)l.insertBefore(d,l.firstChild);
+}
+function mAugmentErrList(){
+  var listEl=$("mErrList"); if(!listEl)return;
+  var keys=Object.keys(mErrMap); if(!keys.length)return;
+  var cards=listEl.querySelectorAll(".card");
+  var unfixed=keys.filter(function(k){return !mErrMap[k].fixed});
+  var banner=document.createElement("div"); banner.className="teach"; banner.style.margin="0 0 12px";
+  if(unfixed.length===0){
+    banner.innerHTML='<p class="praise" style="margin:0">🎉 Con đã sửa hết mọi lỗi sai rồi! Cô tự hào về con — cứ giữ phong độ này đi thi nhé!</p>';
+  }else{
+    banner.innerHTML='<p style="margin:0"><b>⏳ Còn '+unfixed.length+' câu chưa sửa.</b> Bấm “Học lại câu này” để nghe cô dạy lại và trả lời lại cho nhớ nhé con.</p>';
+  }
+  var kindNames={mmcq:"Trắc nghiệm",mds:"Đúng – Sai",msh:"Trả lời ngắn"};
+  var kinds={};
+  keys.forEach(function(k){ var km=k.match(/^[a-z]+/)[0]; kinds[km]=kinds[km]||{all:true,any:false}; kinds[km].any=true; if(!mErrMap[k].fixed)kinds[km].all=false; });
+  Object.keys(kinds).forEach(function(km){ if(kinds[km].any&&kinds[km].all){ var p=document.createElement("p"); p.className="praise"; p.textContent="✅ Dạng "+(kindNames[km]||km)+": con đã sửa hết các câu sai — giỏi lắm!"; banner.appendChild(p); } });
+  listEl.insertBefore(banner,listEl.firstChild);
+  cards.forEach(function(card,idx){
+    var k=keys[idx]; if(!k)return; var E=mErrMap[k];
+    var st=document.createElement("p"); st.className="statusFix";
+    st.innerHTML=E.fixed?'<span style="color:var(--ok)">✅ Đã sửa</span>':'<span style="color:var(--bad)">⏳ Chưa sửa</span>';
+    card.appendChild(st);
+    var mem=memForMErr(k);
+    if(mem){ var w=document.createElement("div"); w.innerHTML=memlineHTML(mem); card.appendChild(w.firstChild); }
+    var btn=document.createElement("button"); btn.className="btn warn small"; btn.type="button"; btn.textContent="📖 Học lại câu này"; btn.style.marginTop="10px";
+    var area=document.createElement("div"); area.className="retryArea";
+    card.appendChild(btn); card.appendChild(area);
+    btn.addEventListener("click",function(){
+      btn.style.display="none";
+      var mm;
+      if((mm=k.match(/^mmcq(\d+)$/))){
+        var qi=+mm[1];
+        buildMMcqRetry(area,qi,function(){ mMcqAns[qi]=true; mMcqAns["pick_"+qi]=MMCQ[qi].c; mSave(); mMarkFixed(k); mAfterErrFixed(); });
+      }else if((mm=k.match(/^mds(\d+)_(\d+)$/))){
+        buildMDsItemRetry(area,+mm[1],+mm[2],function(){ mMarkFixed(k); mAfterErrFixed(); });
+      }else if((mm=k.match(/^msh(\d+)$/))){
+        buildMShortRetry(area,+mm[1],function(){ mMarkFixed(k); mAfterErrFixed(); });
+      }
+    });
+  });
+}
+var _mReOrig=mRenderErrs;
+mRenderErrs=function(){ _mReOrig(); mAugmentErrList(); };
+/* Thẻ nhớ Toán: bấm “Chưa thuộc” → cô nhắc lại thẻ đó + mẹo nhớ */
+document.addEventListener("click",function(e){
+  if(!e.target.closest("#mBtnNotKnow"))return;
+  var idx=mFlashOrder[mFlashPos]; if(idx===undefined)return;
+  var F=MFLASH[idx];
+  var panel=document.getElementById("teachFlashM");
+  if(!panel){
+    panel=document.createElement("div");
+    panel.id="teachFlashM"; panel.className="teach";
+    var flashEl=document.querySelector("#v-mflash .flash");
+    if(flashEl&&flashEl.parentNode)flashEl.parentNode.insertBefore(panel,flashEl.nextSibling);
+  }
+  panel.style.display="block";
+  panel.innerHTML='<h4>👩‍🏫 Cô nhắc lại thẻ vừa rồi nhé</h4>'
+    +'<p><b>Câu hỏi:</b> '+F[0]+'</p>'
+    +'<p><b>Đáp án:</b> '+F[1]+'</p>'
+    +memlineHTML(MEM_MFLASH[idx])
+    +'<div class="btnrow"><button class="btn sec2 small" type="button">Đã hiểu, cảm ơn cô!</button></div>';
+  panel.querySelector("button").addEventListener("click",function(){ panel.style.display="none"; });
+  scrollTeach(panel);
+},true);
+mRenderErrs(); mUpdateProgress();
 </script>
 </body>
 </html>
