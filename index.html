@@ -937,31 +937,56 @@ function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()
    (chiều cao trang có thể ổn định muộn do phông chữ tải sau) và chỉ huỷ khi người
    dùng tự lăn chuột / vuốt / bấm phím cuộn. Bấm lại đúng tab đang mở: nếu vị trí
    hiện tại đã bị lệch khỏi vị trí đã nhớ thì cuộn trở lại đúng chỗ cũ.
+   ĐIỂM ĐỌC XA NHẤT + NEO THAO TÁC (bản sửa lần 5 — ca Toán Trắc nghiệm ↔
+   Đúng–Sai): thanh tab nằm Ở TRÊN nội dung của mọi màn hình, nên muốn bấm tab
+   khác, người dùng buộc phải cuộn ngược lên (qua các câu đã đọc, rồi qua vùng
+   chrome ở đầu trang). Bất kỳ điểm dừng nào trên đường cuộn lên — dừng giữa
+   chừng quá 150ms hay dừng ở đầu trang — cũng từng bị chốt đè lên vị trí thật
+   đang đọc (ví dụ Câu 13), khiến quay lại tab cũ bị văng lên phía trên. Vì vậy
+   vị trí đã lưu của một màn hình CHỈ tiến sâu hơn khi cuộn xuống (điểm đọc xa
+   nhất), cuộn lên không bao giờ kéo lùi nó; ngoại lệ duy nhất: người dùng
+   THAO TÁC ngay tại chỗ đang xem (bấm chọn đáp án, bấm Kiểm tra, lật thẻ, mở
+   dàn ý…) thì điểm thao tác đó thành vị trí mới — xem hàm nghe sự kiện click
+   ở dưới. Mọi điểm chốt vị trí đều đi qua _commitScroll().
    Mọi đường điều hướng (thanh tab 5 môn, thanh dính dưới đáy qua goCur, nút vào môn
    ở trang chính, nút quay lại chọn môn, các nút bấm trong trang) đều chạy qua go()
    ở đây — goG/goT/goE/goM chỉ là vỏ bọc gọi go(). Dữ liệu chỉ nằm trong bộ nhớ. */
 var _scrollMem={}, _curView="subjects", _restoringScroll=false, _restoreGen=0;
 var _candY=0, _candView="subjects", _lastScrollAt=0, _quietT=null;
 function _y(){ return window.scrollY||window.pageYOffset||0; }
+function _commitScroll(y){
+  var prev=_scrollMem[_curView];
+  if(typeof prev==="number"&&y<prev)return;
+  _scrollMem[_curView]=y;
+}
+document.addEventListener("click",function(e){
+  if(_restoringScroll)return;
+  var sec=document.getElementById("v-"+_curView);
+  if(sec&&e.target&&sec.contains(e.target)){
+    _scrollMem[_curView]=_y(); _candY=_y(); _candView=_curView; _lastScrollAt=Date.now();
+  }
+},true);
 window.addEventListener("scroll",function(){
   if(_restoringScroll)return;
   _candY=_y(); _candView=_curView; _lastScrollAt=Date.now();
   if(_quietT)clearTimeout(_quietT);
-  _quietT=setTimeout(function(){ _quietT=null; if(!_restoringScroll&&_candView===_curView){ _scrollMem[_curView]=_candY; } },150);
+  _quietT=setTimeout(function(){ _quietT=null; if(!_restoringScroll&&_candView===_curView){ _commitScroll(_candY); } },150);
 },{passive:true});
 function _stableY(){
-  if(_candView===_curView&&Date.now()-_lastScrollAt>=150)return _candY;
   var m=_scrollMem[_curView];
-  if(typeof m==="number")return m;
-  return _candView===_curView?_candY:_y();
+  if(_candView===_curView){
+    if(typeof m==="number")return Math.max(m,_candY);
+    return _candY;
+  }
+  return typeof m==="number"?m:_y();
 }
-function _saveScrollNow(){ if(_restoringScroll)return; if(Date.now()-_lastScrollAt>=150){ _scrollMem[_curView]=_y(); } }
+function _saveScrollNow(){ if(_restoringScroll)return; if(Date.now()-_lastScrollAt>=150){ _commitScroll(_y()); } }
 function forgetScroll(v){ delete _scrollMem[v]; if(_candView===v)_candY=0; }
 function _cancelRestore(){
   if(!_restoringScroll)return;
   _restoreGen++; _restoringScroll=false;
   _candY=_y(); _candView=_curView; _lastScrollAt=Date.now();
-  _scrollMem[_curView]=_candY;
+  _commitScroll(_candY);
 }
 window.addEventListener("wheel",function(){ _cancelRestore(); },{passive:true});
 window.addEventListener("touchmove",function(){ _cancelRestore(); },{passive:true});
@@ -980,7 +1005,7 @@ function _restoreScroll(y){
     _restoreGen++; _restoringScroll=false;
     timers.forEach(function(t){ clearTimeout(t); });
     _candY=_y(); _candView=_curView; _lastScrollAt=Date.now();
-    _scrollMem[_curView]=_candY;
+    _commitScroll(_candY);
   }
   apply();
   [50,150,300,600].forEach(function(d,i,arr){
@@ -994,7 +1019,7 @@ function go(v){
     if(typeof m==="number"&&Math.abs(_y()-m)>2)_restoreScroll(m);
     return;
   }
-  if(!_restoringScroll)_scrollMem[_curView]=_stableY();
+  if(!_restoringScroll)_commitScroll(_stableY());
   if(_quietT){ clearTimeout(_quietT); _quietT=null; }
   var vs=document.querySelectorAll("section.view");for(var i=0;i<vs.length;i++)vs[i].classList.remove("on");
   target.classList.add("on");
