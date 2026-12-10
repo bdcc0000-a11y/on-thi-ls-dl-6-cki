@@ -926,11 +926,39 @@ var flashOrder=[], flashPos=0, flipped=false;
 var examTimer=null, examQs=[], examAns={}, examLeft=0, examDone=false, examSubject="his";
 function $(id){return document.getElementById(id)}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+/* ============ NHỚ VỊ TRÍ CUỘN THEO TỪNG MÀN HÌNH (chỉ trong phiên đang mở app) ============
+   Mỗi màn hình (khoá = tên view, ví dụ "mcq", "gmcq", "tflash", "subjects") có một
+   vị trí cuộn riêng. Rời màn hình thì lưu lại, quay lại thì khôi phục đúng chỗ cũ —
+   chỉ màn hình chưa từng vào mới bắt đầu ở đầu trang. Bấm lại đúng tab đang mở thì
+   không làm gì cả. Dữ liệu này chỉ nằm trong bộ nhớ, không lưu vào localStorage. */
+var _scrollMem={}, _curView="subjects", _restoringScroll=false, _scrollSaveT=null, _preSavedView=null, _preSavedAt=0, _restoreGen=0;
+function _saveScrollNow(){ _scrollMem[_curView]=window.scrollY||window.pageYOffset||0; _preSavedView=_curView; _preSavedAt=Date.now(); }
+window.addEventListener("scroll",function(){
+  if(_restoringScroll)return;
+  if(_scrollSaveT)return;
+  _scrollSaveT=setTimeout(function(){ _scrollSaveT=null; if(!_restoringScroll){ _scrollMem[_curView]=window.scrollY||window.pageYOffset||0; } },120);
+},{passive:true});
+function forgetScroll(v){ delete _scrollMem[v]; }
+function _restoreScroll(y){
+  var gen=++_restoreGen, de=document.documentElement;
+  function apply(){ if(gen!==_restoreGen)return; var prev=de.style.scrollBehavior; de.style.scrollBehavior="auto"; window.scrollTo(0,y); de.style.scrollBehavior=prev; }
+  function done(){ if(gen!==_restoreGen)return; _restoringScroll=false; _scrollMem[_curView]=window.scrollY||window.pageYOffset||0; }
+  _restoringScroll=true; apply();
+  if(window.requestAnimationFrame){ requestAnimationFrame(function(){ apply(); requestAnimationFrame(function(){ apply(); setTimeout(done,60); }); }); }
+  else setTimeout(done,60);
+}
 function go(v){
+  var target=$("v-"+v); if(!target)return;
+  if(v===_curView&&target.classList.contains("on"))return;
+  if(!(_preSavedView===_curView&&Date.now()-_preSavedAt<1000)){ _scrollMem[_curView]=window.scrollY||window.pageYOffset||0; }
+  _preSavedView=null;
   var vs=document.querySelectorAll("section.view");for(var i=0;i<vs.length;i++)vs[i].classList.remove("on");
-  $("v-"+v).classList.add("on");
+  target.classList.add("on");
   var nb=document.querySelectorAll("#mainNav .navbtn");for(var j=0;j<nb.length;j++)nb[j].classList.toggle("on",nb[j].getAttribute("data-v")===v);
-  window.scrollTo({top:0,behavior:"smooth"}); updateProgress();
+  _curView=v;
+  var saved=_scrollMem[v];
+  _restoreScroll(typeof saved==="number"?saved:0);
+  updateProgress();
 }
 document.getElementById("mainNav").addEventListener("click",function(e){var b=e.target.closest(".navbtn");if(b)go(b.getAttribute("data-v"))});
 function addErr(key,label,correct){ if(!errMap[key]){errMap[key]={label:label,correct:correct};} renderErrs(); updateProgress(); }
@@ -1096,6 +1124,7 @@ function startExam(subj){
   $("examTimer").textContent=fmtT(examLeft); $("examTimer").classList.remove("low");
   clearInterval(examTimer);
   examTimer=setInterval(function(){ examLeft--; $("examTimer").textContent=fmtT(Math.max(examLeft,0)); if(examLeft<=60)$("examTimer").classList.add("low"); if(examLeft<=0){ submitExam(true); } },1000);
+  forgetScroll("exam");
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $("examList").addEventListener("click",function(e){
@@ -1174,6 +1203,7 @@ renderErrs(); updateProgress();
 /* ============ ĐIỀU HƯỚNG 2 MÔN ============ */
 var currentSubject=null;
 function enterSubject(s){
+  if(typeof _saveScrollNow==="function")_saveScrollNow();
   currentSubject=s;
   $("stickyBar").style.display="flex";
   $("lsdlChrome").style.display = s==="lsdl" ? "block" : "none";
@@ -1184,6 +1214,7 @@ function enterSubject(s){
   if(s==="lsdl"){ go("home"); updateProgress(); } else if(s==="gdcd"){ goG("ghome"); } else if(s==="tinhoc"){ goT("thome"); } else if(s==="toan"){ goM("mhome"); } else { goE("ehome"); }
 }
 function goSubjects(){
+  if(typeof _saveScrollNow==="function")_saveScrollNow();
   currentSubject=null;
   $("stickyBar").style.display="none";
   $("lsdlChrome").style.display="none";
@@ -1457,6 +1488,7 @@ function gStartExam(){
   $("gExamTimer").textContent=fmtT(gExamLeft); $("gExamTimer").classList.remove("low");
   clearInterval(gExamTimer);
   gExamTimer=setInterval(function(){ gExamLeft--; $("gExamTimer").textContent=fmtT(Math.max(gExamLeft,0)); if(gExamLeft<=60)$("gExamTimer").classList.add("low"); if(gExamLeft<=0){ gSubmitExam(true); } },1000);
+  forgetScroll("gexam");
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $("gExamList").addEventListener("click",function(e){
@@ -2284,6 +2316,7 @@ function tStartExam(){
   $("tExamTimer").textContent=fmtT(tExamLeft); $("tExamTimer").classList.remove("low");
   clearInterval(tExamTimer);
   tExamTimer=setInterval(function(){ tExamLeft--; $("tExamTimer").textContent=fmtT(Math.max(tExamLeft,0)); if(tExamLeft<=60)$("tExamTimer").classList.add("low"); if(tExamLeft<=0){ tSubmitExam(true); } },1000);
+  forgetScroll("texam");
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $("tExamList").addEventListener("click",function(e){
@@ -3066,6 +3099,7 @@ function eStartExam(){
   $("eExamTimer").textContent=fmtT(eExamLeft); $("eExamTimer").classList.remove("low");
   clearInterval(eExamTimer);
   eExamTimer=setInterval(function(){ eExamLeft--; $("eExamTimer").textContent=fmtT(Math.max(eExamLeft,0)); if(eExamLeft<=60)$("eExamTimer").classList.add("low"); if(eExamLeft<=0){ eSubmitExam(true); } },1000);
+  forgetScroll("eexam");
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $("eExamList").addEventListener("click",function(e){
@@ -3643,6 +3677,7 @@ function mStartExam(){
   $("mExamTimer").textContent=fmtT(mExamLeft); $("mExamTimer").classList.remove("low");
   clearInterval(mExamTimer);
   mExamTimer=setInterval(function(){ mExamLeft--; $("mExamTimer").textContent=fmtT(Math.max(mExamLeft,0)); if(mExamLeft<=60)$("mExamTimer").classList.add("low"); if(mExamLeft<=0){ mSubmitExam(true); } },1000);
+  forgetScroll("mexam");
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $("mExamList").addEventListener("click",function(e){
@@ -4093,8 +4128,9 @@ mRenderErrs(); mUpdateProgress();
    (innerHTML) — trình duyệt di động đánh mất vị trí cuộn và nhảy về đầu trang.
    Các hàm vẽ lại dưới đây được bọc lại: nhớ vị trí cuộn trước khi vẽ, vẽ xong
    khôi phục ngay vị trí cũ (cuộn tức thì, không hiệu ứng trượt).
-   Chỉ khi chuyển hẳn sang màn hình khác (go/goG/goT/goE/goM, bắt đầu thi thử)
-   trang mới cuộn lên đầu như bình thường. */
+   Khi chuyển hẳn sang màn hình khác, hàm go() ở trên tự lưu vị trí cuộn của màn
+   hình cũ và khôi phục vị trí đã lưu của màn hình mới (màn hình chưa từng vào thì
+   bắt đầu ở đầu trang; bắt đầu thi thử luôn ở đầu trang). */
 (function(){
   function keepScroll(fn){
     return function(){
