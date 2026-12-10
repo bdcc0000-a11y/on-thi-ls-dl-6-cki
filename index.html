@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Ôn thi Lớp 6 — Cuối kì I · Lịch sử &amp; Địa lí · GDCD · Tin học</title>
+<title>Ôn thi Lớp 6 — Cuối kì I · Lịch sử &amp; Địa lí · GDCD · Tin học · Tiếng Anh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -13,13 +13,13 @@
   --bg:#eef6f1; --bg2:#ffffff; --card:#ffffff; --ink:#13251f; --muted:#5a6d66;
   --line:#d7e6dd; --teal:#0e7c61; --teal-d:#095c47; --amber:#e8930c; --amber-bg:#fff4dc;
   --terra:#c0532a; --terra-bg:#fdeee6; --geo-bg:#e3f2ec; --ok:#12805c; --ok-bg:#dff5ea;
-  --bad:#c62828; --bad-bg:#fde8e8; --violet:#5b4bc4; --gdc-bg:#ece9ff; --tin:#0369a1; --tin-bg:#e0f2fe;
+  --bad:#c62828; --bad-bg:#fde8e8; --violet:#5b4bc4; --gdc-bg:#ece9ff; --tin:#0369a1; --tin-bg:#e0f2fe; --eng:#be123c; --eng-bg:#ffe4e6;
   --shadow:0 6px 20px rgba(14,60,45,.10);
   --bottom-padding:0px;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0e1d18; --bg2:#12261f; --card:#162e26; --ink:#eaf5ef; --muted:#a7bdb3;
-  --line:#2a463b; --teal:#2fbf9a; --teal-d:#7fe3c6; --amber-bg:#3a2c10; --terra-bg:#3a2115; --gdc-bg:#2c2850; --tin:#7dd3fc; --tin-bg:#123043;
+  --line:#2a463b; --teal:#2fbf9a; --teal-d:#7fe3c6; --amber-bg:#3a2c10; --terra-bg:#3a2115; --gdc-bg:#2c2850; --tin:#7dd3fc; --tin-bg:#123043; --eng:#fda4af; --eng-bg:#43192a;
   --geo-bg:#173a2f; --ok-bg:#14382a; --bad-bg:#3d1a1a; --shadow:0 6px 20px rgba(0,0,0,.35); }
 }
 *{box-sizing:border-box}
@@ -124,10 +124,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
 .subjCard .big{font-size:26px;font-weight:900;color:var(--teal)}
 .subjCard.g .big{color:var(--violet)}
 .subjCard.t .big{color:var(--tin)}
+.subjCard.e .big{color:var(--eng)}
 .tag.gdc{background:var(--gdc-bg);color:var(--violet)}
 .tag.tin{background:var(--tin-bg);color:var(--tin)}
+.tag.eng{background:var(--eng-bg);color:var(--eng)}
 #gNav .navbtn.on{border-color:var(--violet);background:var(--gdc-bg);color:var(--violet)}
 #tNav .navbtn.on{border-color:var(--tin);background:var(--tin-bg);color:var(--tin)}
+#eNav .navbtn.on{border-color:var(--eng);background:var(--eng-bg);color:var(--eng)}
 .teach{margin-top:12px;border:2px solid var(--amber);background:var(--amber-bg);border-radius:14px;padding:14px 14px 12px;font-size:16.5px;line-height:1.55}
 .teach h4{margin:0 0 8px;font-size:18.5px;font-weight:900}
 .teach p{margin:6px 0}
@@ -146,11 +149,12 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
   <div class="hero">
     <div class="school">THCS Nha Trang · Năm học 2026–2027</div>
     <h1>Ôn thi Lớp 6 — Cuối học kì I</h1>
-    <p>Ba môn, ba mục lớn — học theo đúng đề cương của trường. Mỗi buổi 25 phút, làm tới đâu nhớ tới đó, tiến độ của từng môn được lưu riêng trên máy này!</p>
+    <p>Bốn môn, bốn mục lớn — học theo đúng đề cương của trường. Mỗi buổi 25 phút, làm tới đâu nhớ tới đó, tiến độ của từng môn được lưu riêng trên máy này!</p>
     <div class="meta">
       <span class="chip">🏺 Lịch sử &amp; Địa lí: 10 bài</span>
       <span class="chip">⚖️ GDCD: Bài 2–6</span>
       <span class="chip">💻 Tin học: Internet · WWW · Máy tìm kiếm</span>
+      <span class="chip">🇬🇧 Tiếng Anh: Units 1–5</span>
       <span class="chip">⏱ Thi thử Sử / Địa riêng · 15 câu/đề · 15 phút</span>
     </div>
   </div>
@@ -183,6 +187,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
         <div class="row"><span style="font-weight:800">Tiến độ</span><span class="big" id="landTPct">0%</span></div>
         <div class="bar"><i id="landTBar"></i></div>
         <button class="btn" style="width:100%;margin-top:12px;background:var(--tin)" onclick="enterSubject('tinhoc')">Vào ôn Tin học →</button>
+      </div>
+      <div class="subjCard e">
+        <div class="subjIc">🇬🇧</div>
+        <h3>Tiếng Anh</h3>
+        <p>Units 1–5 (Global Success): 7 mảng ngữ pháp, 3 mảng từ vựng. Học bài, 20 thẻ nhớ, 30 trắc nghiệm, đọc hiểu, luyện viết, luyện nói và thi thử.</p>
+        <div class="row"><span style="font-weight:800">Tiến độ</span><span class="big" id="landEPct">0%</span></div>
+        <div class="bar"><i id="landEBar"></i></div>
+        <button class="btn" style="width:100%;margin-top:12px;background:var(--eng)" onclick="enterSubject('anh')">Vào ôn Tiếng Anh →</button>
       </div>
     </div>
   </section>
@@ -261,6 +273,32 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <button class="navbtn" data-tv="tessay"><span class="ic">✍️</span>Tự luận</button>
     <button class="navbtn" data-tv="texam"><span class="ic">⏱</span>Thi thử</button>
     <button class="navbtn" data-tv="terrors"><span class="ic">📕</span>Sổ lỗi sai</button>
+  </nav>
+  </div>
+
+  <div id="anhChrome" style="display:none">
+  <div style="margin-top:14px"><button class="btn sec2 small" onclick="goSubjects()">← Chọn môn khác</button> <b style="font-size:18px">🇬🇧 Tiếng Anh</b></div>
+  <div class="progressBox">
+    <div class="row"><span style="font-weight:800">Tiến độ ôn tập Tiếng Anh của con</span><span class="big" id="eProgPct" style="color:var(--eng)">0%</span></div>
+    <div class="bar"><i id="eProgBar" style="background:linear-gradient(90deg,var(--eng),#fb7185)"></i></div>
+    <div class="stats">
+      <div class="stat"><b id="eStCard">0/20</b><span>Thẻ nhớ đã thuộc</span></div>
+      <div class="stat"><b id="eStMcq">0/30</b><span>Trắc nghiệm đúng</span></div>
+      <div class="stat"><b id="eStErr">0</b><span>Câu trong sổ lỗi sai</span></div>
+    </div>
+    <p style="margin:10px 0 0;font-size:14px;color:var(--muted)" id="eProgMsg">Bắt đầu bằng “Học bài” để nắm ngữ pháp, rồi lật thẻ nhớ nhé!</p>
+  </div>
+
+  <nav class="navgrid" id="eNav" aria-label="Mục ôn tập Tiếng Anh">
+    <button class="navbtn on" data-ev="ehome"><span class="ic">🏠</span>Trang chính</button>
+    <button class="navbtn" data-ev="elearn"><span class="ic">📚</span>Học bài</button>
+    <button class="navbtn" data-ev="eflash"><span class="ic">🃏</span>Thẻ nhớ</button>
+    <button class="navbtn" data-ev="emcq"><span class="ic">✏️</span>Trắc nghiệm</button>
+    <button class="navbtn" data-ev="eread"><span class="ic">📖</span>Đọc hiểu</button>
+    <button class="navbtn" data-ev="ewrite"><span class="ic">✍️</span>Luyện viết</button>
+    <button class="navbtn" data-ev="espeak"><span class="ic">🗣</span>Luyện nói</button>
+    <button class="navbtn" data-ev="eexam"><span class="ic">⏱</span>Thi thử</button>
+    <button class="navbtn" data-ev="eerrors"><span class="ic">📕</span>Sổ lỗi sai</button>
   </nav>
   </div>
 
@@ -540,7 +578,107 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="btnrow"><button class="btn sec2 small" id="tBtnClearErr">Xoá sổ, bắt đầu lại</button></div>
   </section>
 
-  <footer>Ôn tập theo Hướng dẫn ôn tập cuối HK I 2026–2027 · Trường THCS Nha Trang · Môn Lịch sử và Địa lí 6, môn Giáo dục công dân 6 và môn Tin học 6.<br>Tiến độ của từng môn được lưu riêng trên máy này — mở lại là học tiếp được ngay.</footer>
+  <!-- TIẾNG ANH HOME -->
+  <section class="view" id="v-ehome">
+    <h2 class="sec" style="margin-top:16px">🇬🇧 Tiếng Anh — Lộ trình 3 chặng</h2>
+    <div class="plan">
+      <div class="step"><div class="n" style="background:var(--eng)">1</div><div><b>Chặng 1 · Nắm ngữ pháp &amp; từ vựng (Học bài + Thẻ nhớ)</b><p>Đọc tóm tắt 10 mảng (7 ngữ pháp + 3 từ vựng), lật thẻ nhớ cho đến khi bấm “Đã thuộc” hết 20 thẻ.</p></div></div>
+      <div class="step"><div class="n" style="background:var(--eng)">2</div><div><b>Chặng 2 · Luyện theo dạng đề (Trắc nghiệm · Đọc hiểu · Luyện viết · Luyện nói)</b><p>Làm từng câu, sai ở đâu cô dạy lại ở đó kèm mẹo nhớ. Câu sai tự chui vào “Sổ lỗi sai Tiếng Anh” để ôn lại.</p></div></div>
+      <div class="step"><div class="n" style="background:var(--eng)">3</div><div><b>Chặng 3 · Thi thử bấm giờ</b><p>Làm đề thi thử 20 câu trong 20 phút như thi thật. Trước ngày thi, chỉ cần ôn lại Sổ lỗi sai + phần Viết lại câu là đủ tự tin.</p></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin:0 0 6px">📌 Phạm vi thi (theo Hướng dẫn ôn tập Tiếng Anh 6 cuối HK I 2026–2027 của trường, 02/12/2026)</h3>
+      <p style="margin:4px 0;font-size:15.5px"><b>Nội dung:</b> Units 1–5 (Global Success) — My new school · My house · My friends · My neighbourhood · Natural wonders of Viet Nam.</p>
+      <p style="margin:4px 0;font-size:15.5px"><b>Dạng đề:</b> Language Focus (30 câu) · Đọc hiểu (8 câu) · Viết: sắp xếp đoạn văn, chia dạng từ, viết lại câu (22 câu) · Nói: 2 chủ đề.</p>
+      <p style="margin:4px 0;font-size:15.5px">🎧 <b>Lưu ý:</b> phần Nghe (Listening) của đề cương cần file nghe ở lớp nên không có trong app này — con luyện nghe trên lớp nhé!</p>
+      <div class="btnrow"><button class="btn" style="background:var(--eng)" onclick="goE('elearn')">Bắt đầu học bài →</button><button class="btn sec2" onclick="goE('eexam')">Thi thử ngay</button></div>
+    </div>
+  </section>
+
+  <!-- TIẾNG ANH LEARN -->
+  <section class="view" id="v-elearn">
+    <h2 class="sec">📚 Tiếng Anh — Học bài: 10 mảng trọng tâm (Units 1–5)</h2>
+    <p class="sub">Giải thích bằng tiếng Việt, ví dụ bằng tiếng Anh theo đúng đề cương. Nhớ dòng “Mẹo nhớ nhanh” ở cuối mỗi mảng nhé!</p>
+    <div id="eLessons"></div>
+  </section>
+
+  <!-- TIẾNG ANH FLASH -->
+  <section class="view" id="v-eflash">
+    <h2 class="sec">🃏 Tiếng Anh — Thẻ nhớ: chạm để lật thẻ</h2>
+    <p class="sub">Thẻ <span id="eFlashIdx">1</span>/20 · Đã thuộc: <b id="eFlashKnown">0</b> thẻ. Lật thẻ xem đáp án, rồi tự chấm mình trung thực nhé!</p>
+    <div class="flash"><div class="flashInner" id="eFlashInner" role="button" tabindex="0" aria-label="Lật thẻ nhớ Tiếng Anh">
+      <div class="face front"><div class="q" id="eFlashQ"></div><div class="hint">👆 Chạm vào thẻ để xem đáp án</div></div>
+      <div class="face back"><div class="a" id="eFlashA"></div><div class="hint">Chạm để lật lại mặt trước</div></div>
+    </div></div>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn warn" id="eBtnNotKnow" style="flex:1">😅 Chưa thuộc</button>
+      <button class="btn" id="eBtnKnow" style="flex:1;background:var(--eng)">🎉 Đã thuộc!</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn sec2 small" id="eBtnPrevCard">← Thẻ trước</button>
+      <button class="btn sec2 small" id="eBtnNextCard">Thẻ sau →</button>
+      <button class="btn sec2 small" id="eBtnShuffleCard">🔀 Xáo thẻ</button>
+    </div>
+  </section>
+
+  <!-- TIẾNG ANH MCQ -->
+  <section class="view" id="v-emcq">
+    <h2 class="sec">✏️ Tiếng Anh — Trắc nghiệm: 30 câu Language Focus (nguyên văn đề cương)</h2>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích bằng tiếng Việt. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
+    <div class="btnrow"><button class="btn small" style="background:var(--eng)" id="eBtnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="eBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="eMcqScore"></span></div>
+    <div id="eMcqList"></div>
+  </section>
+
+  <!-- TIẾNG ANH READ -->
+  <section class="view" id="v-eread">
+    <h2 class="sec">📖 Tiếng Anh — Đọc hiểu: 2 bài đọc (câu 31–38)</h2>
+    <p class="sub">Đọc kĩ đoạn văn rồi trả lời các câu hỏi bên dưới. Sai câu nào cô dạy lại câu đó.</p>
+    <div id="eReadList"></div>
+  </section>
+
+  <!-- TIẾNG ANH WRITE -->
+  <section class="view" id="v-ewrite">
+    <h2 class="sec">✍️ Tiếng Anh — Luyện viết</h2>
+    <p class="sub">Ba phần: sắp xếp câu thành đoạn văn (39–42) · chia dạng đúng của từ (43–50) · viết lại câu (51–60).</p>
+    <h3 style="margin:14px 0 8px">Phần A · Sắp xếp các câu thành đoạn văn hoàn chỉnh</h3>
+    <div id="eArrList"></div>
+    <h3 style="margin:18px 0 8px">Phần B · Chia dạng đúng của từ trong ngoặc (gõ đáp án)</h3>
+    <p class="sub">Gõ đáp án vào ô trống rồi bấm Kiểm tra. Không cần lo chữ hoa/thường, máy tự hiểu.</p>
+    <div id="eWordList"></div>
+    <h3 style="margin:18px 0 8px">Phần C · Viết lại câu sao cho nghĩa không đổi</h3>
+    <p class="sub">Mở đáp án mẫu ra học thuộc cách viết lại. Học xong câu nào, bấm “Đã thuộc” cho câu đó.</p>
+    <div id="eRewriteList"></div>
+  </section>
+
+  <!-- TIẾNG ANH SPEAK -->
+  <section class="view" id="v-espeak">
+    <h2 class="sec">🗣 Tiếng Anh — Luyện nói: 2 chủ đề</h2>
+    <p class="sub">Học thuộc bài nói mẫu, rồi tự trả lời 5 câu hỏi gợi ý thành tiếng. Luyện xong chủ đề nào, bấm “Đã luyện” cho chủ đề đó.</p>
+    <div id="eSpeakList"></div>
+  </section>
+
+  <!-- TIẾNG ANH EXAM -->
+  <section class="view" id="v-eexam">
+    <h2 class="sec">⏱ Tiếng Anh — Thi thử: 20 câu · 20 phút</h2>
+    <p class="sub">20 câu lấy ngẫu nhiên từ ngân hàng 42 câu trắc nghiệm (30 Language Focus + 8 Đọc hiểu + 4 Sắp xếp đoạn văn). Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <div id="eExamIntro"><button class="btn" id="eBtnStartExam" style="width:100%;background:var(--eng)">▶ Bắt đầu thi thử</button></div>
+    <div id="eExamBody" style="display:none">
+      <div class="timer" id="eExamTimer">20:00</div>
+      <div id="eExamList"></div>
+      <button class="btn" id="eBtnSubmitExam" style="width:100%;background:var(--eng)">Nộp bài</button>
+    </div>
+    <div id="eExamResult"></div>
+  </section>
+
+  <!-- TIẾNG ANH ERRORS -->
+  <section class="view" id="v-eerrors">
+    <h2 class="sec">📕 Sổ lỗi sai Tiếng Anh của con</h2>
+    <p class="sub">Mọi câu Tiếng Anh con từng làm sai đều nằm ở đây. Trước ngày thi chỉ cần ôn lại sổ này là “vá” hết lỗ hổng.</p>
+    <div id="eErrList"></div>
+    <div class="btnrow"><button class="btn sec2 small" id="eBtnClearErr">Xoá sổ, bắt đầu lại</button></div>
+  </section>
+
+  <footer>Ôn tập theo Hướng dẫn ôn tập cuối HK I 2026–2027 · Trường THCS Nha Trang · Môn Lịch sử và Địa lí 6, môn Giáo dục công dân 6, môn Tin học 6 và môn Tiếng Anh 6.<br>Tiến độ của từng môn được lưu riêng trên máy này — mở lại là học tiếp được ngay.</footer>
 </div>
 
 <div class="stickybar" id="stickyBar" style="display:none">
@@ -931,7 +1069,8 @@ function enterSubject(s){
   $("lsdlChrome").style.display = s==="lsdl" ? "block" : "none";
   $("gdcdChrome").style.display = s==="gdcd" ? "block" : "none";
   $("tinChrome").style.display = s==="tinhoc" ? "block" : "none";
-  if(s==="lsdl"){ go("home"); updateProgress(); } else if(s==="gdcd"){ goG("ghome"); } else { goT("thome"); }
+  $("anhChrome").style.display = s==="anh" ? "block" : "none";
+  if(s==="lsdl"){ go("home"); updateProgress(); } else if(s==="gdcd"){ goG("ghome"); } else if(s==="tinhoc"){ goT("thome"); } else { goE("ehome"); }
 }
 function goSubjects(){
   currentSubject=null;
@@ -939,11 +1078,13 @@ function goSubjects(){
   $("lsdlChrome").style.display="none";
   $("gdcdChrome").style.display="none";
   $("tinChrome").style.display="none";
-  go("subjects"); updateProgress(); gUpdateProgress(); tUpdateProgress();
+  $("anhChrome").style.display="none";
+  go("subjects"); updateProgress(); gUpdateProgress(); tUpdateProgress(); eUpdateProgress();
 }
 function goCur(mode){
   if(currentSubject==="gdcd"){ goG("g"+mode); }
   else if(currentSubject==="tinhoc"){ goT("t"+mode); }
+  else if(currentSubject==="anh"){ goE("e"+mode); }
   else if(currentSubject==="lsdl"){ go(mode); }
   else { goSubjects(); }
 }
@@ -954,6 +1095,13 @@ function goT(v){
   tUpdateProgress();
 }
 document.getElementById("tNav").addEventListener("click",function(e){var b=e.target.closest(".navbtn");if(b)goT(b.getAttribute("data-tv"))});
+function goE(v){
+  go(v);
+  var nb=document.querySelectorAll("#eNav .navbtn");
+  for(var j=0;j<nb.length;j++) nb[j].classList.toggle("on", nb[j].getAttribute("data-ev")===v);
+  eUpdateProgress();
+}
+document.getElementById("eNav").addEventListener("click",function(e){var b=e.target.closest(".navbtn");if(b)goE(b.getAttribute("data-ev"))});
 function goG(v){
   go(v);
   var nb=document.querySelectorAll("#gNav .navbtn");
@@ -2367,6 +2515,757 @@ document.addEventListener("click",function(e){
   scrollTeach(panel);
 },true);
 tRenderErrs(); tUpdateProgress();
+</script>
+<script>
+/* ============ DỮ LIỆU TIẾNG ANH (theo Hướng dẫn ôn tập Tiếng Anh 6 CKI 2026–2027, THCS Nha Trang — Units 1–5 Global Success) ============ */
+var ELESSONS=[
+ {t:"Ngữ pháp 1 · Hiện tại đơn (Present Simple) & trạng từ tần suất — Unit 1",pts:["<b>Động từ thường:</b> I/You/We/They + V nguyên mẫu; He/She/It + V(s/es). Phủ định: don't / doesn't + V nguyên mẫu. Câu hỏi: Do/Does + chủ ngữ + V nguyên mẫu?","<b>Động từ be:</b> I am · He/She/It is · You/We/They are. Phủ định: am not / isn't / aren't. Câu hỏi: Am/Is/Are + chủ ngữ …?","<b>Cách dùng:</b> (1) thói quen, hành động lặp đi lặp lại — <i>I usually go to bed at 11 p.m.</i> (2) sự thật hiển nhiên — <i>The sun rises in the east.</i> (3) lịch trình tương lai — <i>The plane takes off at 3 p.m. tomorrow.</i>","<b>Dấu hiệu:</b> every day/week/month/year/morning…; once a week, twice a week, three times a week; always, usually, often, sometimes, rarely, never.","<b>Thêm s/es:</b> thông thường thêm s (work → works). Tận cùng -s, -sh, -ch, -x, -z, -o → thêm es (miss → misses, wash → washes, watch → watches, go → goes). Phụ âm + y → đổi y thành i + es (study → studies); nguyên âm + y → giữ y + s (play → plays).","<b>Trạng từ tần suất</b> (always 100% → usually → often → sometimes → rarely/seldom → never 0%): đứng <b>trước động từ thường</b> (<i>I usually go to the park</i>), đứng <b>sau động từ be / trợ động từ</b> (<i>Jack is never late; I don't often buy chocolate here</i>)."],mem:"💡 He/She/It thì động từ thêm s/es. Trạng từ tần suất: trước động từ thường, sau be."},
+ {t:"Ngữ pháp 2 · Sở hữu cách (Possessive case) — Unit 2",pts:["Sở hữu cách dùng để chỉ <b>sự sở hữu của người/vật</b>: cái gì thuộc về ai.","Danh từ số ít (hoặc không đếm được): thêm <b>'s</b> — <i>Jack's room, children's room</i> (children là số nhiều bất quy tắc, không tận cùng bằng s nên vẫn thêm 's).","Danh từ số nhiều tận cùng bằng <b>s</b>: chỉ thêm dấu <b>'</b> — <i>the parents' room</i> (phòng của bố mẹ)."],mem:"💡 Số ít thêm 's; số nhiều có s sẵn thì chỉ thêm dấu ' thôi."},
+ {t:"Ngữ pháp 3 · Giới từ chỉ nơi chốn (Prepositions of place) — Unit 2",pts:["<b>in</b> — ở bên trong: <i>My toys are in the box.</i>","<b>on</b> — ở trên, có tiếp xúc: <i>There are two apples on the table. The room is on the second floor.</i>","<b>above</b> — ở phía trên, không tiếp xúc: <i>The clock is above the door.</i>","<b>in front of</b> — ở đằng trước: <i>The bus stops in front of her house.</i> · <b>behind</b> — ở đằng sau: <i>I hang my coat behind the door.</i>","<b>next to</b> — ở bên cạnh, kế bên: <i>My house is next to Linda's house.</i> · <b>near</b> — ở gần: <i>My house is near the park.</i>","<b>opposite</b> — đối diện: <i>The bookshop is opposite our school.</i> · <b>between</b> — ở giữa hai vật/người: <i>I sat between my mother and my father.</i> · <b>under</b> — ở bên dưới: <i>The dog is under the bed.</i>"],mem:"💡 on = chạm vào bề mặt; above = ở trên cao không chạm. between luôn đi với hai vật (and)."},
+ {t:"Ngữ pháp 4 · Hiện tại tiếp diễn (Present Continuous) — Unit 3",pts:["<b>Công thức:</b> I am + V-ing · You/We/They are + V-ing · He/She/It is + V-ing. Phủ định: am not / isn't / aren't + V-ing. Câu hỏi: Am/Is/Are + chủ ngữ + V-ing …?","<b>Cách dùng:</b> diễn tả hành động đang xảy ra tại thời điểm nói — <i>She is dancing at the moment.</i>","<b>Dấu hiệu:</b> now, at the moment, at present, Look!, Listen!, Be quiet!","<b>Thêm -ing:</b> thông thường thêm -ing (play → playing). Tận cùng bằng e → bỏ e + ing (write → writing). Một nguyên âm + một phụ âm ở cuối → gấp đôi phụ âm + ing (swim → swimming, run → running, sit → sitting)."],mem:"💡 Thấy Look! / Listen! / now → hiện tại tiếp diễn: be + V-ing."},
+ {t:"Ngữ pháp 5 · So sánh hơn (Comparative adjectives) — Unit 4",pts:["Dùng để so sánh <b>hai</b> người, hai vật hoặc hai nơi với nhau.","<b>Tính từ ngắn</b> (1 âm tiết): S1 + be + adj-<b>er</b> + than + S2 — <i>Nam is taller than Phong.</i>","<b>Tính từ dài</b> (từ 2 âm tiết trở lên): S1 + be + <b>more</b> + adj + than + S2 — <i>The city is more exciting than the countryside.</i>","<b>Quy tắc thêm -er:</b> thông thường thêm -er (tall → taller, cheap → cheaper); tận cùng e → thêm r (large → larger, nice → nicer); một nguyên âm + một phụ âm → gấp đôi phụ âm (big → bigger, hot → hotter, thin → thinner); tận cùng phụ âm + y → y thành i + er (noisy → noisier, busy → busier, happy → happier); một số tính từ 2 âm tiết tận cùng -er, -ow, -le, -et thêm -er (clever → cleverer, narrow → narrower, quiet → quieter).","<b>Bất quy tắc:</b> good → better · bad → worse · far → farther/further · many/much → more · little → less.","<b>Lưu ý vàng:</b> KHÔNG dùng “more” với tính từ ngắn — <i>more bigger</i> ✗ → <i>bigger</i> ✓. Ví dụ đúng: <i>Ho Chi Minh City is busier and more crowded than Nha Trang.</i>"],mem:"💡 Ngắn + er, dài + more. good → better, bad → worse là phải thuộc lòng."},
+ {t:"Ngữ pháp 6 · Danh từ đếm được / không đếm được & lượng từ — Unit 5",pts:["<b>Đếm được (C):</b> có số ít và số nhiều — an apple/apples, an egg/eggs, a banana/bananas.","<b>Không đếm được (UC):</b> không đếm trực tiếp bằng số, thường không có số nhiều — water, bread, milk, information.","<b>some</b> — dùng cho cả C và UC trong câu <b>khẳng định</b> (<i>I want some apples. I need some milk.</i>) và trong câu hỏi khi <b>mời/đề nghị</b> (<i>Would you like some water?</i>).","<b>any</b> — dùng cho cả C và UC trong câu <b>phủ định và nghi vấn</b> (<i>There aren't any carrots. Is there any juice?</i>).","<b>a lot of / lots of</b> — cả C và UC, dùng mọi loại câu. <b>many</b> — chỉ với C, trong phủ định/nghi vấn. <b>much</b> — chỉ với UC, trong phủ định/nghi vấn. <b>How many</b> + C · <b>How much</b> + UC.","<b>a few</b> + C = một ít, đủ dùng (<i>There are a few eggs, so we can make an omelette.</i>) · <b>few</b> + C = ít, gần như không đủ. <b>a little</b> + UC = một ít, đủ dùng · <b>little</b> + UC = ít, gần như không đủ.","<b>Lưu ý:</b> many/much thường dùng trong phủ định và nghi vấn; nhưng <i>too many</i> (với C) và <i>too much</i> (với UC) dùng được trong câu khẳng định: <i>There are too many apples in the basket.</i>"],mem:"💡 many đi với đếm được, much đi với không đếm được. Có chữ “a” (a few/a little) là còn đủ dùng."},
+ {t:"Ngữ pháp 7 · must / mustn't — Unit 5",pts:["<b>Khẳng định:</b> S + <b>must</b> + V nguyên mẫu — diễn tả sự bắt buộc, cần thiết: <i>You must follow the tour guide.</i>","<b>Phủ định:</b> S + <b>mustn't</b> + V nguyên mẫu — diễn tả sự cấm đoán, không được phép làm: <i>You mustn't swim here. It's dangerous.</i>","<b>Lưu ý:</b> must <b>không thay đổi theo chủ ngữ</b> (He musts go ✗ → He must go ✓); sau must/mustn't luôn là động từ nguyên mẫu, <b>không có “to”</b>."],mem:"💡 must = phải làm; mustn't = cấm làm. Sau must là V nguyên mẫu, không “to”, không thêm s."},
+ {t:"Từ vựng Unit 1–2 · Trường mới & ngôi nhà",pts:["<b>Unit 1 — My new school:</b> maths (toán), history (lịch sử), English, science (khoa học), uniform (đồng phục), backpack (ba-lô), school things (đồ dùng học tập), lesson (bài học), homework (bài tập về nhà).","<b>Unit 2 — My house:</b> living room (phòng khách), kitchen (nhà bếp), bedroom (phòng ngủ), bathroom (phòng tắm), hall (sảnh), attic (gác mái).","<b>Đồ đạc:</b> cupboard (tủ đựng chén đĩa/đồ dùng), dishwasher (máy rửa bát), fridge (tủ lạnh), bookshelf (kệ sách), table, chair, bed, lamp, television."],mem:"💡 wash the dishes → dishwasher. cupboard là cái tủ có cửa đựng đồ trong bếp/phòng."},
+ {t:"Từ vựng Unit 3–4 · Bạn bè & khu phố",pts:["<b>Ngoại hình (appearance):</b> tall (cao), short (thấp), slim (mảnh mai), long/short hair (tóc dài/ngắn), round face (mặt tròn), big brown eyes (mắt nâu to).","<b>Tính cách (personality):</b> confident (tự tin), shy (nhút nhát), hard-working (chăm chỉ), lazy (lười), kind (tốt bụng), friendly (thân thiện), clever (thông minh), boring (nhàm chán).","<b>Nơi chốn (places):</b> post office (bưu điện), railway station (nhà ga), library (thư viện), cinema (rạp chiếu phim), bank (ngân hàng), gallery (phòng trưng bày), workshop (xưởng), supermarket (siêu thị), gym (phòng tập), bookshop (hiệu sách), hospital (bệnh viện), market (chợ)."],mem:"💡 confident ↔ shy; hard-working ↔ lazy — học từ theo cặp trái nghĩa là nhớ lâu."},
+ {t:"Từ vựng Unit 5 · Kì quan thiên nhiên & du lịch",pts:["<b>Thiên nhiên:</b> island (đảo), cave (hang động), forest (rừng), waterfall (thác nước), beach (bãi biển), desert (sa mạc), river (sông), lake (hồ), mountain (núi), scenery (phong cảnh).","<b>Đồ dùng du lịch:</b> plasters (băng cá nhân), sun cream (kem chống nắng), sleeping bag (túi ngủ), backpack (ba-lô), torch (đèn pin), raincoat (áo mưa), walking boots (giày đi bộ).","<b>Địa danh nổi tiếng:</b> Ha Long Bay (Vịnh Hạ Long), Phong Nha – Ke Bang, Mui Ne (Mũi Né — nổi tiếng với đồi cát đỏ: red sand dunes), Phu Quoc Island (đảo Phú Quốc), Hoi An (Hội An — có Chùa Cầu Nhật Bản: Japanese Covered Bridge), Ba Be Lake (hồ Ba Bể)."],mem:"💡 Đi đá sắc dễ bị thương → plasters. Mui Ne = red sand dunes (đồi cát đỏ)."}
+];
+var EFLASH=[
+ ["Hiện tại đơn: chủ ngữ He/She/It thì động từ thế nào?","He/She/It + V(s/es). Ví dụ: He goes to school. I/You/We/They + V nguyên mẫu."],
+ ["Động từ watch, wash, go thêm s hay es?","Thêm -es: watches, washes, goes (tận cùng -ch, -sh, -o thì thêm es)."],
+ ["study → thêm s thành gì? play thì sao?","study → studies (phụ âm + y: y → i + es). play → plays (nguyên âm + y: giữ y + s)."],
+ ["Trạng từ tần suất (always, usually…) đứng ở vị trí nào?","Trước động từ thường (I usually go…), sau động từ be/trợ động từ (She is never late)."],
+ ["Xếp độ thường xuyên: never, always, sometimes, often, usually","always (luôn luôn) > usually (thường xuyên) > often (thường) > sometimes (đôi khi) > never (không bao giờ)."],
+ ["Sở hữu cách: “phòng của Jack” và “phòng của bố mẹ (parents)” viết thế nào?","Jack's room (số ít thêm 's) · the parents' room (số nhiều tận cùng s, chỉ thêm dấu ')."],
+ ["children → sở hữu cách là gì?","children's — children là số nhiều bất quy tắc không tận cùng bằng s nên thêm 's."],
+ ["between và opposite nghĩa là gì?","between = ở giữa hai vật/người · opposite = đối diện."],
+ ["next to, in front of, behind, under nghĩa là gì?","next to = bên cạnh · in front of = đằng trước · behind = đằng sau · under = bên dưới."],
+ ["Hiện tại tiếp diễn: công thức?","am/is/are + V-ing. I am · He/She/It is · You/We/They are + V-ing."],
+ ["write và swim thêm -ing thành gì?","writing (bỏ e) · swimming (gấp đôi phụ âm m). run → running, sit → sitting."],
+ ["Dấu hiệu nhận biết hiện tại tiếp diễn?","now, at the moment, at present, Look!, Listen!, Be quiet!"],
+ ["So sánh hơn của tall, large, big, happy?","taller (thêm er) · larger (thêm r) · bigger (gấp đôi g) · happier (y → i + er)."],
+ ["So sánh hơn bất quy tắc: good, bad, far?","good → better · bad → worse · far → farther/further. many/much → more · little → less."],
+ ["some và any dùng khi nào?","some: câu khẳng định + lời mời/đề nghị. any: câu phủ định và nghi vấn."],
+ ["many hay much: ___ sugar? ___ apples?","much sugar (không đếm được) · many apples (đếm được)."],
+ ["a few khác few thế nào? a little khác little thế nào?","a few/a little = một ít, đủ dùng · few/little = ít, gần như không đủ."],
+ ["must có chia theo chủ ngữ không? Sau must có “to” không?","Không và không: He must go (không phải musts). Sau must luôn là V nguyên mẫu, không “to”."],
+ ["dishwasher, cupboard, railway station, post office nghĩa là gì?","dishwasher = máy rửa bát · cupboard = tủ đựng đồ · railway station = nhà ga · post office = bưu điện."],
+ ["plasters, sun cream, sleeping bag, torch nghĩa là gì?","plasters = băng cá nhân · sun cream = kem chống nắng · sleeping bag = túi ngủ · torch = đèn pin."]
+];
+var EMCQ=[
+ {b:"Hiện tại đơn / tiếp diễn",q:"My father usually ______ to work by bus, but today he ______ his car.",o:["goes – drives","is going – drives","goes – is driving","go – is driving"],c:2,e:"“usually” (thường xuyên) là dấu hiệu hiện tại đơn → goes. “today” hôm nay khác mọi ngày, việc đang diễn ra → hiện tại tiếp diễn: is driving."},
+ {b:"Hiện tại đơn",q:"How often ______ your brother ______ judo? – Twice a week.",o:["does – do","does – does","do – does","do – do"],c:0,e:"Chủ ngữ “your brother” tương đương “he” (số ít) → trợ động từ “does”; sau does, động từ trở về nguyên mẫu “do”."},
+ {b:"Từ vựng Unit 2",q:"We use a ______ to wash the dishes after having meals.",o:["cupboard","bookshelf","dishwasher","television"],c:2,e:"Rửa chén bát sau bữa ăn (wash the dishes) → dishwasher là máy rửa bát."},
+ {b:"Sở hữu cách",q:"The ______ room is on the second floor. They share it.",o:["children's","childrens'","children","childs'"],c:0,e:"children là danh từ số nhiều bất quy tắc, không tận cùng bằng s → thêm 's: children's."},
+ {b:"Hiện tại tiếp diễn",q:"Look! Mai and her friends ______ the classroom for Teachers' Day.",o:["decorate","is decorating","decorates","are decorating"],c:3,e:"“Look!” là dấu hiệu hiện tại tiếp diễn; chủ ngữ “Mai and her friends” là số nhiều → are decorating."},
+ {b:"Từ vựng Unit 3",q:"My best friend is very ______. She is never afraid of speaking in front of the class.",o:["confident","shy","lazy","boring"],c:0,e:"Không sợ nói trước lớp = tự tin → confident. shy (nhút nhát) thì ngược lại hẳn."},
+ {b:"Giới từ nơi chốn",q:"Our house is ______ a tall tree and a small bookstore, so it is very easy to find.",o:["behind","in front of","next to","between"],c:3,e:"Có hai vật được nối bằng “and” (a tall tree and a small bookstore) → between = ở giữa hai vật."},
+ {b:"Từ vựng Unit 4",q:"The express train leaves the ______ at 9 o'clock.",o:["railway station","workshop","post office","gallery"],c:0,e:"Tàu (train) khởi hành từ nhà ga → railway station."},
+ {b:"Từ vựng Unit 4",q:"A ______ is a place where we go to buy stamps or send letters.",o:["library","post office","gallery","cinema"],c:1,e:"Mua tem (buy stamps) và gửi thư (send letters) → post office là bưu điện."},
+ {b:"So sánh hơn",q:"The weather today is ______ than yesterday. Let's stay at home.",o:["bad","badder","worse","more bad"],c:2,e:"bad là tính từ bất quy tắc: bad → worse. Không có từ “badder”, cũng không nói “more bad”."},
+ {b:"So sánh hơn",q:"Ho Chi Minh City is ______ and more crowded than Nha Trang.",o:["big","bigger","more big","biggest"],c:1,e:"big là tính từ ngắn: gấp đôi phụ âm g rồi thêm -er → bigger. Tính từ ngắn thì không dùng “more”."},
+ {b:"Từ vựng Unit 4",q:"The Japanese Covered Bridge in Hoi An is a ______ building. It is about 400 years old.",o:["modern","crowded","noisy","historic"],c:3,e:"Công trình 400 năm tuổi → historic (cổ kính, mang tính lịch sử). modern nghĩa là hiện đại — trái ngược."},
+ {b:"Lượng từ",q:"There isn't ______ milk in the fridge, but there are ______ eggs.",o:["any – some","some – any","a – some","some – some"],c:0,e:"Vế phủ định (isn't) dùng any; vế khẳng định (there are) dùng some → any – some."},
+ {b:"Lượng từ",q:"How ______ islands are there in Ha Long Bay?",o:["much","many","some","any"],c:1,e:"islands là danh từ đếm được số nhiều → How many. How much chỉ dùng cho danh từ không đếm được."},
+ {b:"Từ vựng Unit 4",q:"Life in the country is ______. There aren't many things to do there.",o:["exciting","peaceful","boring","quiet"],c:2,e:"Không có nhiều việc để làm → cuộc sống buồn tẻ → boring."},
+ {b:"Giới từ nơi chốn",q:"Turn left ______ the traffic lights and the restaurant is ______ your right.",o:["in – on","at – in","at – on","on – in"],c:2,e:"at the traffic lights = tại chỗ đèn giao thông; on your right = ở phía bên phải của bạn."},
+ {b:"Từ vựng Unit 5",q:"Don't forget to bring ______. You may hurt yourself while walking on the rocks.",o:["a sleeping bag","sun cream","plasters","a backpack"],c:2,e:"Đi trên đá có thể bị thương (hurt yourself) → cần plasters (băng cá nhân) để dán vết thương."},
+ {b:"must / mustn't",q:"Students ______ pick flowers in the school garden.",o:["should","mustn't","shouldn't","must"],c:1,e:"Hái hoa trong vườn trường là việc bị cấm → mustn't (không được phép)."},
+ {b:"Từ đồng nghĩa",q:"My close friends and I often chat about our favourite books during break time. Từ “chat” gần nghĩa nhất với:",o:["listen","talk","run","go"],c:1,e:"chat = talk: trò chuyện, tán gẫu."},
+ {b:"Từ đồng nghĩa",q:"The streets in my neighbourhood are always crowded at rush hour. Từ “crowded” gần nghĩa nhất với:",o:["empty","full of people","quiet","clean"],c:1,e:"crowded = full of people: đông đúc, chật người."},
+ {b:"Từ trái nghĩa",q:"There is a big tree in front of my grandparents' country house. Từ trái nghĩa với “in front of” là:",o:["behind","next to","under","between"],c:0,e:"in front of (ở đằng trước) trái nghĩa với behind (ở đằng sau)."},
+ {b:"Từ trái nghĩa",q:"Phong is very hard-working. He always does his homework carefully. Từ trái nghĩa với “hard-working” là:",o:["lazy","clever","kind","friendly"],c:0,e:"hard-working (chăm chỉ) trái nghĩa với lazy (lười biếng)."},
+ {b:"Tìm lỗi sai",q:"My neighbourhood is more cheap and more peaceful than the city centre, so it is a great place for families. Phần cần sửa là:",o:["is","more cheap","more peaceful","the city centre"],c:1,e:"cheap là tính từ NGẮN nên phải dùng “cheaper”, không dùng “more cheap”. (peaceful là tính từ dài nên “more peaceful” là đúng.)"},
+ {b:"Tìm lỗi sai",q:"I can't find many information on these wonders. Phần cần sửa là:",o:["find","many","information","on"],c:1,e:"information là danh từ KHÔNG đếm được → phải dùng “much”, không dùng “many”."},
+ {b:"Giao tiếp",q:"Nam: “What time can we meet?” – Mai: “__________”",o:["I don't want to","Let's go out","That's fine","How about 8 a.m?"],c:3,e:"Câu hỏi “What time…?” (mấy giờ) cần câu trả lời về giờ → “How about 8 a.m?” (8 giờ sáng nhé?)."},
+ {b:"Giao tiếp",q:"Anna: “Excuse me. How can I get to the nearest gym?” – Sam: “__________”",o:["Yes, there's one next to the supermarket.","Cross the road. Then go straight. It's right on your left.","Oh, I am sorry. I can't go to the gym.","So if there is, what will you do?"],c:1,e:"Hỏi đường (How can I get to…?) thì phải chỉ đường: băng qua đường, đi thẳng, nó ở ngay bên trái bạn."},
+ {b:"Biển báo",q:"What does the sign mean? [biển vẽ bông hoa có dấu gạch chéo]",o:["You can pick flowers here.","There aren't any flowers here.","Don't pick flowers.","You should plant flowers here."],c:2,e:"Hình bông hoa bị gạch chéo = cấm hái hoa → Don't pick flowers."},
+ {b:"Biển báo",q:"What does the sign mean? [biển chữ P bị gạch chéo — cấm đỗ xe]",o:["Cars and buses can go here.","You must park your car here.","You can buy cars here.","You mustn't park your car here."],c:3,e:"Chữ P (park = đỗ xe) bị gạch chéo = cấm đỗ xe → You mustn't park your car here."},
+ {b:"Thông báo",q:"What does the notice mean? [thông báo trong phòng thí nghiệm: phải đeo kính bảo hộ]",o:["Students can remove glasses.","Students must wear safety glasses.","Students must leave the lab.","Students should buy glasses."],c:1,e:"Vào phòng thí nghiệm phải đeo kính bảo hộ → Students must wear safety glasses."},
+ {b:"Thông báo",q:"What does the notice say? [thông báo ở cửa nhà hàng: chỉ bán mang về]",o:["You can eat inside the restaurant.","You can only buy food and take it away.","The restaurant is closed today.","You can't buy any food here."],c:1,e:"“Chỉ bán mang về” nghĩa là chỉ mua đồ ăn rồi mang đi → You can only buy food and take it away."}
+];
+var EREAD=[
+ {title:"Bài đọc 1 · My neighbourhood (điền vào chỗ trống 31–34)",text:"I live in a small neighbourhood (31) ______ the suburbs of Nha Trang. It is quieter and more (32) ______ than the city centre. There is (33) ______ beautiful park near my house, and I often go jogging there with my father. The people here are very (34) ______ and helpful. They always say hello when they meet me. However, there aren't many shops, so it is not very convenient for shopping. I still love my neighbourhood very much.",qs:[
+  {q:"Chỗ trống (31):",o:["on","at","in","to"],c:2,e:"“in the suburbs” = ở vùng ngoại ô. Giới từ đúng là “in”."},
+  {q:"Chỗ trống (32):",o:["peaceful","crowded","noisy","unfriendly"],c:0,e:"“quieter and more ______ than the city centre” — khu phố yên tĩnh và yên bình hơn trung tâm thành phố → peaceful."},
+  {q:"Chỗ trống (33):",o:["the","a","an","any"],c:1,e:"“There is ______ beautiful park” — một công viên được nhắc lần đầu, “beautiful” bắt đầu bằng phụ âm → dùng “a”."},
+  {q:"Chỗ trống (34):",o:["friendly","crowded","noisy","historic"],c:0,e:"“The people here are very ______ and helpful. They always say hello when they meet me.” → friendly (thân thiện)."}
+ ]},
+ {title:"Bài đọc 2 · Phong Nha – Ke Bang National Park (câu 35–38)",text:"Phong Nha – Ke Bang National Park is in Quang Binh Province. It is famous for its beautiful caves and underground rivers. Son Doong, one of the biggest caves in the world, is also a part of this national park. The scenery here is really amazing.<br><br>Every year, a lot of tourists come here. They can go on a boat trip along the Son River, explore the caves and walk through the green forest. If you visit Phong Nha, you must follow the tour guide's instructions. You mustn't write on the cave walls or leave rubbish. You should also bring a torch, a raincoat and a pair of walking boots.",qs:[
+  {q:"What is the main idea of the reading passage?",o:["How to go camping in a forest","Phong Nha – Ke Bang, a natural wonder","A boat trip along the Son River","The weather in Quang Binh"],c:1,e:"Toàn bài giới thiệu Phong Nha – Kẻ Bàng như một kì quan thiên nhiên → ý chính là “Phong Nha – Ke Bang, a natural wonder”."},
+  {q:"According to the passage, which of the following is NOT TRUE?",o:["Phong Nha – Ke Bang is in Quang Binh Province.","Tourists can take a boat trip on the Son River.","Visitors should bring a torch and a raincoat.","Visitors can write their names on the cave walls."],c:3,e:"Bài đọc dặn rõ “You mustn't write on the cave walls” — không được viết lên vách hang, nên ý “Visitors can write their names on the cave walls” là NOT TRUE."},
+  {q:"The word “They” in paragraph 2 refers to ______.",o:["tourists","tour guides","caves","rivers"],c:0,e:"“They” thay thế cho “a lot of tourists” ở câu ngay trước đó — chính du khách là người đi thuyền trên sông Sòn."},
+  {q:"The word “scenery” in paragraph 1 is CLOSEST in meaning to ______.",o:["caves","food","view","weather"],c:2,e:"scenery (phong cảnh) gần nghĩa nhất với view (cảnh, quang cảnh)."}
+ ]}
+];
+var EARR=[
+ {t:"Câu 39 · The new bookshop",intro:"There is a new bookshop near my house. ______",lines:["a. Inside, there are many interesting books and school things.","b. It is only five minutes away on foot, so I often walk there after school.","c. I really enjoy spending my free time reading books there.","d. Besides, the staff there always help me find the books I need."],o:["d-b-c-a","b-d-c-a","b-a-d-c","d-b-a-c"],c:2,e:"Thứ tự hợp lí: b (vị trí — đi bộ 5 phút) → a (bên trong hiệu sách có gì) → d (Besides — nhân viên giúp tìm sách) → c (cảm nghĩ kết bài: em thích đọc sách ở đó)."},
+ {t:"Câu 40 · Wearing uniforms",intro:"Wearing uniforms to school has many benefits. ______",lines:["a. They also help students feel equal because everyone wears the same clothes.","b. First, students don't spend much time choosing what to wear in the morning.","c. Finally, uniforms make students feel proud of their school.","d. So, students can study better at school."],o:["b-a-c-d","a-b-d-c","b-d-c-a","c-b-a-d"],c:0,e:"b mở đầu bằng “First” → a nối tiếp bằng “also” → c khép các ý bằng “Finally” → d kết luận bằng “So”. → b-a-c-d."},
+ {t:"Câu 41 · My neighbourhood",intro:"My neighbourhood is a nice place to live. ______",lines:["a. There are many shops, a park and a modern hospital.","b. The only problem is the traffic, which can be quite noisy at rush hour.","c. However, I still love living in this neighbourhood.","d. People here are friendly and always ready to help each other."],o:["a-b-d-c","d-a-c-b","b-a-d-c","a-d-b-c"],c:3,e:"a (khu phố có những nơi nào) → d (con người thân thiện) → b (The only problem — điểm trừ duy nhất) → c (However — dù vậy vẫn yêu khu phố, kết bài). → a-d-b-c."},
+ {t:"Câu 42 · Ha Long Bay",intro:"Ha Long Bay is a famous natural wonder in Viet Nam. ______",lines:["a. Next, many tourists take a boat trip to see the islands.","b. First, it has many islands and caves.","c. Then, you can also go kayaking there.","d. Finally, you should visit it one day."],o:["b-a-c-d","a-c-b-d","c-a-b-d","a-c-d-b"],c:0,e:"Các từ nối thời gian xếp đúng thứ tự: First (b) → Next (a) → Then (c) → Finally (d). → b-a-c-d."}
+];
+var EWORD=[
+ {q:"Mui Ne is ______ for its red sand dunes.",w:"FAME",a:"famous",e:"Sau động từ “is” cần một tính từ: fame (danh từ: danh tiếng) → famous (tính từ: nổi tiếng)."},
+ {q:"Ha Long Bay is a popular tourist ______ in Viet Nam.",w:"ATTRACT",a:"attraction",e:"Sau tính từ “tourist” cần danh từ: attract (động từ) → attraction (điểm thu hút, điểm du lịch). Cụm “tourist attraction” rất hay gặp trong đề."},
+ {q:"Hoang is ______ next to Mai on the bench.",w:"SIT",a:"sitting",e:"Câu có “is” và hành động đang diễn ra → hiện tại tiếp diễn: is + V-ing. sit tận cùng một nguyên âm + một phụ âm → gấp đôi t: sitting."},
+ {q:"We must ______ the rules when we visit Phu Quoc National Park.",w:"FOLLOW",a:"follow",e:"Sau must luôn là động từ nguyên mẫu không “to” → follow (không phải following)."},
+ {q:"The square in Hoi An is ______ than the square in Ha Noi.",w:"LARGE",a:"larger",e:"Có “than” → so sánh hơn. large tận cùng bằng e → chỉ thêm r: larger."},
+ {q:"The ______ of Ba Be Lake is amazing.",w:"BEAUTIFUL",a:"beauty",e:"Vị trí sau “The” và trước “of” cần danh từ: beautiful (tính từ) → beauty (danh từ: vẻ đẹp)."},
+ {q:"The streets in the city are ______ than those in the countryside.",w:"BUSY",a:"busier",e:"Có “than” → so sánh hơn. busy tận cùng phụ âm + y → đổi y thành i + er: busier."},
+ {q:"Phu Quoc Island is a ______ place to visit.",w:"WONDER",a:"wonderful",e:"Trước danh từ “place” cần tính từ: wonder (danh từ) → wonderful (tính từ: tuyệt vời)."}
+];
+var EREWRITE=[
+ {t:"Câu 51 · So sánh hơn (đổi chiều)",pts:["<b>Câu gốc:</b> My house is smaller than Lan's house.","<b>Gợi ý:</b> Lan's house … — đổi chiều so sánh: nhà của Lan thì to hơn.","<b>Đáp án mẫu:</b> Lan's house is <b>bigger</b> than my house."]},
+ {t:"Câu 52 · Câu cấm đoán với mustn't",pts:["<b>Câu gốc:</b> Don't drop litter at public places or natural landscapes.","<b>Gợi ý:</b> You mustn't … — câu “Don't…” (đừng làm) viết lại bằng “mustn't”.","<b>Đáp án mẫu:</b> You mustn't <b>drop litter at public places or natural landscapes</b>."]},
+ {t:"Câu 53 · Sự cần thiết với must",pts:["<b>Câu gốc:</b> It is necessary for you to wear a helmet when you ride a motorbike.","<b>Gợi ý:</b> You must … — “It is necessary for you to…” = “You must…”.","<b>Đáp án mẫu:</b> You must <b>wear a helmet when you ride a motorbike</b>."]},
+ {t:"Câu 54 · Sở hữu cách",pts:["<b>Câu gốc:</b> This bedroom belongs to Mai.","<b>Gợi ý:</b> This is … — “belongs to Mai” (thuộc về Mai) viết lại bằng sở hữu cách Mai's.","<b>Đáp án mẫu:</b> This is <b>Mai's bedroom</b>."]},
+ {t:"Câu 55 · Not many → Only a few",pts:["<b>Câu gốc:</b> Not many people can book a trip to explore the cave.","<b>Gợi ý:</b> Only a … — “not many” (không nhiều) = “only a few” (chỉ một ít).","<b>Đáp án mẫu:</b> Only a <b>few people can book a trip to explore the cave</b>."]},
+ {t:"Câu 56 · Let's → Shall we",pts:["<b>Câu gốc:</b> Let's go out for a walk around the lake.","<b>Gợi ý:</b> Shall we … ? — “Let's…” (chúng ta hãy…) đổi thành câu hỏi gợi ý “Shall we…?”","<b>Đáp án mẫu:</b> Shall we <b>go out for a walk around the lake</b>?"]},
+ {t:"Câu 57 · little → isn't much",pts:["<b>Câu gốc:</b> There is little traffic on the road these days.","<b>Gợi ý:</b> There isn't … — “little traffic” (ít xe cộ) = “isn't much traffic” vì traffic không đếm được.","<b>Đáp án mẫu:</b> There isn't <b>much traffic on the road these days</b>."]},
+ {t:"Câu 58 · likes best → favourite",pts:["<b>Câu gốc:</b> Lan likes English best.","<b>Gợi ý:</b> English is … — “thích nhất” viết lại bằng “favourite” (yêu thích nhất).","<b>Đáp án mẫu:</b> English is <b>Lan's favourite subject</b>."]},
+ {t:"Câu 59 · Hỏi đường lịch sự",pts:["<b>Câu gốc:</b> How can I get to the bus stop?","<b>Gợi ý:</b> Can you tell me the … ? — hỏi đường bằng mẫu “Can you tell me the way to…?”","<b>Đáp án mẫu:</b> Can you tell me the <b>way to the bus stop</b>?"]},
+ {t:"Câu 60 · So sánh hơn (đổi chiều, tính từ dài)",pts:["<b>Câu gốc:</b> The Blue hotel is cheaper than the Green Hotel.","<b>Gợi ý:</b> The Green Hotel … — đổi chiều: Green Hotel đắt hơn; expensive là tính từ dài → more expensive.","<b>Đáp án mẫu:</b> The Green Hotel is <b>more expensive than the Blue Hotel</b>."],}
+];
+var ESPEAK=[
+ {t:"Topic 1 · Talk about your best friend",sample:"My best friend is Mai. We are classmates. She is tall and slim. She has long black hair, a round face and big brown eyes. Mai is very kind and hard-working. She always helps me with my homework. In our free time, we often go to the park or read books together. This weekend, we are going to the cinema. I am happy to have a friend like her.",qs:["Who is your best friend?","What does he/she look like?","What is he/she like?","What do you often do together in your free time?","What are you doing with your friend this weekend?"]},
+ {t:"Topic 2 · Talk about your neighbourhood",sample:"I live in a neighbourhood near the city centre. There are many places in my neighbourhood, such as a park, a market, a supermarket and a bookshop. I like it because the people are friendly and there are many things to do. The park is my favourite place; I often go jogging there in the morning. However, the streets are noisy and crowded at rush hour. I think my neighbourhood is busier than the countryside, but it is more convenient.",qs:["Where is your neighbourhood?","What places are there in your neighbourhood?","What do you like about your neighbourhood?","What don't you like about it?","Is your neighbourhood quieter or noisier than the countryside?"]}
+];
+/* ============ MẸO NHỚ TIẾNG ANH ============ */
+var MEM_EMCQ=[
+"usually → hiện tại đơn goes; “today” khác thường → is driving.",
+"brother = he → does + động từ nguyên mẫu.",
+"wash the dishes → dishwasher (máy rửa bát).",
+"children không tận cùng bằng s → children's.",
+"Look! → hiện tại tiếp diễn; chủ ngữ số nhiều → are + V-ing.",
+"Không sợ nói trước lớp = confident (tự tin).",
+"Thấy hai vật nối bằng “and” → between.",
+"train (tàu) → railway station (nhà ga).",
+"stamps & letters → post office (bưu điện).",
+"bad → worse: bất quy tắc, thuộc lòng!",
+"big → bigger: gấp đôi g, tính từ ngắn không dùng more.",
+"400 years old → historic (cổ), không phải modern (mới).",
+"Phủ định → any; khẳng định → some.",
+"islands đếm được → How many.",
+"“aren't many things to do” → boring (chán).",
+"at the traffic lights · on your right.",
+"hurt yourself (bị thương) → plasters (băng cá nhân).",
+"Việc bị cấm → mustn't.",
+"chat = talk (nói chuyện).",
+"crowded = full of people (đông người).",
+"in front of ↔ behind: trước ↔ sau.",
+"hard-working ↔ lazy: chăm ↔ lười.",
+"cheap là tính từ ngắn → cheaper, cấm “more cheap”.",
+"information không đếm được → much, không phải many.",
+"Hỏi What time → trả lời bằng giờ: How about 8 a.m?",
+"Hỏi đường → chỉ đường: Cross the road. Go straight.",
+"Hoa bị gạch chéo = CẤM hái hoa: Don't pick flowers.",
+"Chữ P gạch chéo = cấm đỗ xe: mustn't park.",
+"Phòng thí nghiệm → must wear safety glasses.",
+"Take away = mua mang về, không ăn tại chỗ."
+];
+var MEM_EREAD=[
+"in the suburbs = ở vùng ngoại ô.",
+"quieter and more peaceful: yên tĩnh và yên bình hơn.",
+"There is a + danh từ số ít được nhắc lần đầu.",
+"Hay chào hỏi, hay giúp đỡ → friendly (thân thiện).",
+"Ý chính phải bao quát cả bài, không chỉ một chi tiết.",
+"mustn't write on the cave walls → ý được viết tên lên vách hang là SAI.",
+"“They” nhìn về câu trước: a lot of tourists.",
+"scenery = view = phong cảnh."
+];
+var MEM_EARR=[
+"Hiệu sách: vị trí (b) → bên trong (a) → Besides nhân viên (d) → cảm nghĩ (c).",
+"Từ nối dẫn đường: First → also → Finally → So.",
+"Khu phố: nơi chốn (a) → con người (d) → The only problem (b) → However (c).",
+"First → Next → Then → Finally: cứ theo từ nối mà xếp."
+];
+var MEM_EWORD=[
+"fame (danh tiếng) → famous (nổi tiếng).",
+"tourist attraction = điểm du lịch nổi tiếng.",
+"sit → sitting: gấp đôi phụ âm t.",
+"Sau must là động từ nguyên mẫu: follow.",
+"large tận cùng e → larger (chỉ thêm r).",
+"beautiful (tính từ) → beauty (danh từ: vẻ đẹp).",
+"busy: y → i + er thành busier.",
+"wonder (danh từ) → wonderful (tính từ: tuyệt vời)."
+];
+var MEM_EFLASH=[
+"Chủ ngữ ngôi thứ ba số ít thì động từ “đội mũ” s/es.",
+"-s, -sh, -ch, -x, -z, -o: thêm es cho chắc.",
+"y sau phụ âm → ies; y sau nguyên âm → ys.",
+"Trạng từ tần suất “đứng trước động từ thường, nép sau be”.",
+"always 100% … never 0%: hai đầu phải nhớ.",
+"Số ít thêm 's; số nhiều có s rồi thì chỉ thêm dấu '.",
+"children là số nhiều “đặc biệt” → children's.",
+"between = giữa hai; opposite = đối diện.",
+"next to = kề bên; in front of ↔ behind.",
+"be + V-ing là “đang làm gì đó”.",
+"Bỏ e (write→writing); gấp đôi phụ âm (swim→swimming).",
+"Look! Listen! now → đang diễn ra → hiện tại tiếp diễn.",
+"tall→taller, large→larger, big→bigger, happy→happier.",
+"good→better, bad→worse: cặp bất quy tắc nổi tiếng nhất.",
+"some: khẳng định + mời mọc; any: phủ định + câu hỏi.",
+"many đếm được, much không đếm được.",
+"Có “a” (a few/a little) là còn đủ dùng; không “a” là gần như hết.",
+"must không chia, không “to”: He must go.",
+"dishwasher rửa bát; railway station là nhà ga; post office là bưu điện.",
+"plasters dán vết thương; torch là đèn pin soi hang."
+];
+var MEM_EREWRITE=[
+"Đổi chiều so sánh: smaller ↔ bigger, nhớ đổi cả hai vế.",
+"Don't… → You mustn't…: cấm đoán dùng mustn't.",
+"It is necessary for you to… → You must…",
+"belongs to Mai → Mai's: sở hữu cách thay cho “thuộc về”.",
+"not many = only a few: chỉ một ít.",
+"Let's… → Shall we…?: cùng là lời rủ rê.",
+"little + không đếm được → isn't much.",
+"likes best → favourite: thích nhất = yêu thích nhất.",
+"Hỏi đường lịch sự: Can you tell me the way to…?",
+"Đổi chiều với tính từ dài: cheaper ↔ more expensive."
+];
+</script>
+<script>
+/* ============ TRẠNG THÁI TIẾNG ANH — lưu riêng trên máy này ============ */
+var eKnown={}, eMcqAns={}, eMcqOrder=[], eReadAns={}, eArrAns={}, eWordDone={}, eRewriteKnown={}, eSpeakDone={}, eErrMap={};
+var E_SAVE_KEY="onthi_anh6_cki_v1";
+function eSave(){ try{ localStorage.setItem(E_SAVE_KEY, JSON.stringify({eKnown:eKnown,eMcqAns:eMcqAns,eReadAns:eReadAns,eArrAns:eArrAns,eWordDone:eWordDone,eRewriteKnown:eRewriteKnown,eSpeakDone:eSpeakDone,eErrMap:eErrMap})); }catch(e){} }
+function eLoad(){ try{ var raw=localStorage.getItem(E_SAVE_KEY); if(!raw)return; var d=JSON.parse(raw);
+  if(d.eKnown)eKnown=d.eKnown; if(d.eMcqAns)eMcqAns=d.eMcqAns; if(d.eReadAns)eReadAns=d.eReadAns;
+  if(d.eArrAns)eArrAns=d.eArrAns; if(d.eWordDone)eWordDone=d.eWordDone; if(d.eRewriteKnown)eRewriteKnown=d.eRewriteKnown;
+  if(d.eSpeakDone)eSpeakDone=d.eSpeakDone; if(d.eErrMap)eErrMap=d.eErrMap; }catch(e){} }
+eLoad();
+var eFlashOrder=EFLASH.map(function(_,i){return i}), eFlashPos=0, eFlipped=false;
+var eExamTimer=null, eExamQs=[], eExamAns={}, eExamLeft=0, eExamDone=false;
+/* Ngân hàng thi thử: 42 câu = 30 Language Focus + 8 Đọc hiểu + 4 Sắp xếp */
+var EREADFLAT=[];
+EREAD.forEach(function(P,pi){ P.qs.forEach(function(Q,qi){ EREADFLAT.push({pi:pi,qi:qi,q:Q.q,o:Q.o,c:Q.c,e:Q.e}); }); });
+var EALL=[];
+EMCQ.forEach(function(Q,i){ EALL.push({b:Q.b,q:Q.q,o:Q.o,c:Q.c,e:Q.e,mem:MEM_EMCQ[i],rk:"emcq"+i}); });
+EREADFLAT.forEach(function(Q,fi){
+  var q=Q.q;
+  if(Q.pi===0) q="(Bài đọc 1 — điền vào chỗ trống) "+["“I live in a small neighbourhood ______ the suburbs of Nha Trang.”","“It is quieter and more ______ than the city centre.”","“There is ______ beautiful park near my house.”","“The people here are very ______ and helpful.”"][Q.qi];
+  else q="(Bài đọc 2 — Phong Nha – Ke Bang) "+Q.q;
+  EALL.push({b:"Đọc hiểu",q:q,o:Q.o,c:Q.c,e:Q.e,mem:MEM_EREAD[fi],rk:"eread"+Q.pi+"_"+Q.qi});
+});
+EARR.forEach(function(Q,i){ EALL.push({b:"Sắp xếp đoạn văn",q:Q.intro+"<br>"+Q.lines.join("<br>"),o:Q.o,c:Q.c,e:Q.e,mem:MEM_EARR[i],rk:"earr"+i}); });
+function eAddErr(key,label,correct){ eErrMap[key]={label:label,correct:correct,fixed:false}; eRenderErrs(); eUpdateProgress(); }
+function eRemoveErr(key){ if(eErrMap[key]) eErrMap[key].fixed=true; eRenderErrs(); eUpdateProgress(); }
+function eMarkFixed(key){ if(eErrMap[key]) eErrMap[key].fixed=true; eSave(); eRenderErrs(); eUpdateProgress(); }
+function eUpdateProgress(){
+  var kc=Object.keys(eKnown).filter(function(k){return eKnown[k]}).length;
+  var mc=Object.keys(eMcqAns).filter(function(k){return eMcqAns[k]===true}).length;
+  var rd=Object.keys(eReadAns).filter(function(k){return eReadAns[k]===true}).length;
+  var ar=Object.keys(eArrAns).filter(function(k){return eArrAns[k]===true}).length;
+  var wd=Object.keys(eWordDone).filter(function(k){return eWordDone[k]}).length;
+  var rw=Object.keys(eRewriteKnown).filter(function(k){return eRewriteKnown[k]}).length;
+  var sp=Object.keys(eSpeakDone).filter(function(k){return eSpeakDone[k]}).length;
+  var total=20+30+8+4+8+10+2, done=kc+mc+rd+ar+wd+rw+sp, pct=Math.round(done/total*100);
+  var pp=$("eProgPct"); if(pp){ pp.textContent=pct+"%"; $("eProgBar").style.width=pct+"%"; }
+  var lp=$("landEPct"); if(lp){ lp.textContent=pct+"%"; $("landEBar").style.width=pct+"%"; }
+  if($("eStCard")){ $("eStCard").textContent=kc+"/20"; $("eStMcq").textContent=mc+"/30";
+    $("eStErr").textContent=Object.keys(eErrMap).filter(function(k){return !eErrMap[k].fixed}).length; }
+  if($("eFlashKnown")) $("eFlashKnown").textContent=kc;
+  var msg = pct===0 ? "Bắt đầu bằng “Học bài” để nắm ngữ pháp, rồi lật thẻ nhớ nhé!" :
+    pct<40 ? "Tốt lắm! Cứ học tiếp theo lộ trình: Học bài → Thẻ nhớ → Luyện câu hỏi." :
+    pct<75 ? "Đã đi được hơn nửa đường rồi. Nhớ ghé “Sổ lỗi sai Tiếng Anh” để vá lỗ hổng nhé!" :
+    pct<100 ? "Sắp về đích! Làm một bài Thi thử Tiếng Anh bấm giờ để kiểm tra nào." :
+    "Xuất sắc! Con đã ôn hết toàn bộ đề cương Tiếng Anh. Trước ngày thi chỉ cần xem lại Sổ lỗi sai thôi!";
+  if($("eProgMsg")) $("eProgMsg").textContent=msg;
+  var sc=$("eMcqScore"); if(sc) sc.textContent = Object.keys(eMcqAns).length? ("Đúng "+mc+"/30 câu đã làm") : "";
+  eSave();
+}
+/* ============ TIẾNG ANH: HỌC BÀI ============ */
+(function(){
+  var h="";
+  ELESSONS.forEach(function(L){
+    h+='<div class="card lesson"><span class="tag eng">🇬🇧 TIẾNG ANH</span><h3>'+L.t+'</h3><ul>';
+    L.pts.forEach(function(p){h+="<li>"+p+"</li>"});
+    h+='</ul><div class="mem">'+L.mem+'</div></div>';
+  });
+  $("eLessons").innerHTML=h;
+})();
+/* ============ TIẾNG ANH: THẺ NHỚ ============ */
+function eShowCard(){
+  var idx=eFlashOrder[eFlashPos]; eFlipped=false; $("eFlashInner").classList.remove("flip");
+  $("eFlashQ").textContent=EFLASH[idx][0]; $("eFlashA").textContent=EFLASH[idx][1];
+  $("eFlashIdx").textContent=eFlashPos+1;
+}
+$("eFlashInner").addEventListener("click",function(){ eFlipped=!eFlipped; this.classList.toggle("flip",eFlipped); });
+$("eFlashInner").addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault(); this.click();} });
+function eNextCard(){ eFlashPos=(eFlashPos+1)%eFlashOrder.length; eShowCard(); }
+$("eBtnKnow").addEventListener("click",function(){ eKnown[eFlashOrder[eFlashPos]]=true; eNextCard(); eUpdateProgress(); });
+$("eBtnNotKnow").addEventListener("click",function(){ eKnown[eFlashOrder[eFlashPos]]=false; eNextCard(); eUpdateProgress(); });
+$("eBtnNextCard").addEventListener("click",eNextCard);
+$("eBtnPrevCard").addEventListener("click",function(){ eFlashPos=(eFlashPos-1+eFlashOrder.length)%eFlashOrder.length; eShowCard(); });
+$("eBtnShuffleCard").addEventListener("click",function(){ shuffle(eFlashOrder); eFlashPos=0; eShowCard(); });
+eShowCard();
+/* ============ TIẾNG ANH: TRẮC NGHIỆM ============ */
+eMcqOrder=EMCQ.map(function(_,i){return i});
+function eRenderMcq(){
+  var h="";
+  eMcqOrder.forEach(function(qi,pos){
+    var Q=EMCQ[qi];
+    h+='<div class="card"><span class="tag eng">🇬🇧 '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    Q.o.forEach(function(op,oi){
+      var cls="opt", dis="";
+      if(eMcqAns.hasOwnProperty(qi)){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(eMcqAns["pick_"+qi]===oi)cls+=" wrong"; }
+      h+='<button class="'+cls+'" data-eq="'+qi+'" data-eo="'+oi+'"'+dis+'>'+String.fromCharCode(65+oi)+'. '+op+'</button>';
+    });
+    h+='</div><div class="explain'+(eMcqAns.hasOwnProperty(qi)?" show":"")+'" id="eex-'+qi+'">💡 '+Q.e+(eMcqAns.hasOwnProperty(qi)?memlineHTML(MEM_EMCQ[qi]):"")+'</div></div>';
+  });
+  $("eMcqList").innerHTML=h;
+}
+$("eMcqList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||b.disabled)return;
+  var qi=+b.getAttribute("data-eq"), oi=+b.getAttribute("data-eo"), Q=EMCQ[qi];
+  eMcqAns["pick_"+qi]=oi; eMcqAns[qi]=(oi===Q.c);
+  if(oi===Q.c) eRemoveErr("emcq"+qi); else eAddErr("emcq"+qi, Q.q, Q.o[Q.c]);
+  eRenderMcq(); eUpdateProgress();
+});
+$("eBtnShuffleMcq").addEventListener("click",function(){ shuffle(eMcqOrder); eRenderMcq(); window.scrollTo({top:0,behavior:"smooth"}); });
+$("eBtnResetMcq").addEventListener("click",function(){ eMcqAns={}; EMCQ.forEach(function(_,i){eRemoveErr("emcq"+i)}); eRenderMcq(); eUpdateProgress(); });
+eRenderMcq();
+/* ============ TIẾNG ANH: ĐỌC HIỂU ============ */
+function eRenderRead(){
+  var h="";
+  EREAD.forEach(function(P,pi){
+    h+='<div class="card"><span class="tag eng">🇬🇧 ĐỌC HIỂU</span><p class="qtext">'+P.title+'</p><p style="font-size:16px;background:var(--bg);border-radius:10px;padding:12px;line-height:1.65">'+P.text+'</p></div>';
+    P.qs.forEach(function(Q,qi){
+      var fi=pi*4+qi, key=pi+"_"+qi;
+      h+='<div class="card"><span class="tag eng">🇬🇧 Câu '+(31+fi)+'</span><p class="qtext">'+Q.q+'</p><div class="opts">';
+      Q.o.forEach(function(op,oi){
+        var cls="opt", dis="";
+        if(eReadAns.hasOwnProperty(key)){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(eReadAns["pick_"+key]===oi)cls+=" wrong"; }
+        h+='<button class="'+cls+'" data-rq="'+key+'" data-ro="'+oi+'"'+dis+'>'+String.fromCharCode(65+oi)+'. '+op+'</button>';
+      });
+      h+='</div><div class="explain'+(eReadAns.hasOwnProperty(key)?" show":"")+'" id="erex-'+key+'">💡 '+Q.e+(eReadAns.hasOwnProperty(key)?memlineHTML(MEM_EREAD[fi]):"")+'</div></div>';
+    });
+  });
+  $("eReadList").innerHTML=h;
+}
+$("eReadList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||b.disabled)return;
+  var key=b.getAttribute("data-rq"), oi=+b.getAttribute("data-ro");
+  var parts=key.split("_"), Q=EREAD[+parts[0]].qs[+parts[1]];
+  eReadAns["pick_"+key]=oi; eReadAns[key]=(oi===Q.c);
+  if(oi===Q.c) eRemoveErr("eread"+key); else eAddErr("eread"+key, Q.q, Q.o[Q.c]);
+  eRenderRead(); eUpdateProgress();
+});
+eRenderRead();
+/* ============ TIẾNG ANH: LUYỆN VIẾT A — SẮP XẾP ĐOẠN VĂN ============ */
+function eRenderArr(){
+  var h="";
+  EARR.forEach(function(Q,ai){
+    h+='<div class="card"><span class="tag eng">🇬🇧 '+Q.t+'</span><p class="qtext">'+Q.intro+'</p><p style="font-size:15.5px;background:var(--bg);border-radius:10px;padding:10px;line-height:1.6">'+Q.lines.join("<br>")+'</p><div class="opts">';
+    Q.o.forEach(function(op,oi){
+      var cls="opt", dis="";
+      if(eArrAns.hasOwnProperty(ai)){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(eArrAns["pick_"+ai]===oi)cls+=" wrong"; }
+      h+='<button class="'+cls+'" data-aq="'+ai+'" data-ao="'+oi+'"'+dis+'>'+String.fromCharCode(65+oi)+'. '+op+'</button>';
+    });
+    h+='</div><div class="explain'+(eArrAns.hasOwnProperty(ai)?" show":"")+'" id="eaex-'+ai+'">💡 '+Q.e+(eArrAns.hasOwnProperty(ai)?memlineHTML(MEM_EARR[ai]):"")+'</div></div>';
+  });
+  $("eArrList").innerHTML=h;
+}
+$("eArrList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||b.disabled)return;
+  var ai=+b.getAttribute("data-aq"), oi=+b.getAttribute("data-ao"), Q=EARR[ai];
+  eArrAns["pick_"+ai]=oi; eArrAns[ai]=(oi===Q.c);
+  if(oi===Q.c) eRemoveErr("earr"+ai); else eAddErr("earr"+ai, Q.t+" — "+Q.intro, Q.o[Q.c]);
+  eRenderArr(); eUpdateProgress();
+});
+eRenderArr();
+/* ============ TIẾNG ANH: LUYỆN VIẾT B — CHIA DẠNG TỪ (GÕ ĐÁP ÁN) ============ */
+(function(){
+  var h="";
+  EWORD.forEach(function(W,wi){
+    h+='<div class="card"><span class="tag eng">🇬🇧 CHIA DẠNG TỪ · Câu '+(43+wi)+'</span><p class="qtext">'+W.q+' <b>('+W.w+')</b></p><div class="numrow"><input type="text" id="ew-in-'+wi+'" placeholder="Gõ đáp án…" autocomplete="off" aria-label="Đáp án câu '+(43+wi)+'"><button class="btn" style="background:var(--eng)" data-eword="'+wi+'">Kiểm tra</button></div><div class="res" id="ew-r-'+wi+'"></div><div class="explain" id="ew-e-'+wi+'">💡 '+W.e+memlineHTML(MEM_EWORD[wi])+'</div></div>';
+  });
+  $("eWordList").innerHTML=h;
+})();
+function eNormWord(s){ return (s||"").trim().toLowerCase().replace(/\s+/g," "); }
+$("eWordList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-eword]"); if(!b)return;
+  var wi=+b.getAttribute("data-eword"), W=EWORD[wi];
+  var val=eNormWord($("ew-in-"+wi).value), r=$("ew-r-"+wi);
+  if(!val){ r.textContent="Con chưa gõ đáp án — gõ đáp án vào ô trống nhé!"; r.className="res no"; return; }
+  if(val===W.a){ r.textContent="🎉 Chính xác! Đáp án: "+W.a; r.className="res ok"; eWordDone[wi]=true; eRemoveErr("eword"+wi); }
+  else { r.textContent="Chưa đúng rồi. Xem cô dạy lại bên dưới và gõ lại nhé!"; r.className="res no"; eWordDone[wi]=false; eAddErr("eword"+wi, W.q+" ("+W.w+")", W.a); }
+  $("ew-e-"+wi).classList.add("show"); eUpdateProgress();
+});
+/* ============ TIẾNG ANH: LUYỆN VIẾT C — VIẾT LẠI CÂU ============ */
+(function(){
+  var h="";
+  EREWRITE.forEach(function(E,ei){
+    h+='<details class="essay"><summary><span class="tag eng">🇬🇧 VIẾT LẠI CÂU</span> '+E.t+' <span style="color:var(--eng)">▾</span></summary><ul>';
+    E.pts.forEach(function(p){h+="<li>"+p+"</li>"});
+    h+='</ul><div style="margin:0 0 8px">'+memlineHTML(MEM_EREWRITE[ei])+'</div><button class="btn small sec2" data-erw="'+ei+'">Đánh dấu đã thuộc</button></details>';
+  });
+  $("eRewriteList").innerHTML=h;
+})();
+$("eRewriteList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-erw]"); if(!b)return;
+  var ei=+b.getAttribute("data-erw");
+  eRewriteKnown[ei]=!eRewriteKnown[ei];
+  b.textContent=eRewriteKnown[ei]?"✅ Đã thuộc câu này":"Đánh dấu đã thuộc";
+  b.classList.toggle("knownBtn",!!eRewriteKnown[ei]); b.classList.toggle("on",!!eRewriteKnown[ei]);
+  if(eRewriteKnown[ei]){b.style.background="var(--ok)";b.style.color="#fff";b.style.borderColor="var(--ok)"}else{b.style.background="";b.style.color="";b.style.borderColor=""}
+  eUpdateProgress();
+});
+/* ============ TIẾNG ANH: LUYỆN NÓI ============ */
+(function(){
+  var h="";
+  ESPEAK.forEach(function(S,si){
+    h+='<div class="card"><span class="tag eng">🇬🇧 LUYỆN NÓI</span><h3 style="margin:2px 0 8px;font-size:18px">'+S.t+'</h3><p style="font-size:14px;color:var(--muted);margin:0 0 4px;font-weight:700">Bài nói mẫu (học thuộc rồi nói theo giọng của con):</p><p style="font-size:16px;background:var(--bg);border-radius:10px;padding:12px;line-height:1.65;font-style:italic">“'+S.sample+'”</p><p style="font-size:14px;color:var(--muted);margin:10px 0 4px;font-weight:700">5 câu hỏi gợi ý — tự trả lời thành tiếng:</p><ul style="margin:4px 0 10px;padding-left:20px">';
+    S.qs.forEach(function(q){h+="<li style='margin-bottom:4px'>"+q+"</li>"});
+    h+='</ul><button class="btn small sec2" data-espeak="'+si+'">Đánh dấu đã luyện</button></div>';
+  });
+  $("eSpeakList").innerHTML=h;
+})();
+$("eSpeakList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-espeak]"); if(!b)return;
+  var si=+b.getAttribute("data-espeak");
+  eSpeakDone[si]=!eSpeakDone[si];
+  b.textContent=eSpeakDone[si]?"✅ Đã luyện chủ đề này":"Đánh dấu đã luyện";
+  b.classList.toggle("knownBtn",!!eSpeakDone[si]); b.classList.toggle("on",!!eSpeakDone[si]);
+  if(eSpeakDone[si]){b.style.background="var(--ok)";b.style.color="#fff";b.style.borderColor="var(--ok)"}else{b.style.background="";b.style.color="";b.style.borderColor=""}
+  eUpdateProgress();
+});
+/* ============ TIẾNG ANH: THI THỬ ============ */
+function eStartExam(){
+  eExamQs=shuffle(EALL.map(function(_,i){return i}).slice()).slice(0,20);
+  eExamAns={}; eExamDone=false; eExamLeft=20*60;
+  $("eExamIntro").style.display="none"; $("eExamResult").innerHTML=""; $("eExamBody").style.display="block";
+  var h="";
+  eExamQs.forEach(function(ai,pos){
+    var Q=EALL[ai];
+    h+='<div class="card"><span class="tag eng">🇬🇧 '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    Q.o.forEach(function(op,oi){ h+='<button class="opt" data-xq="'+ai+'" data-xo="'+oi+'">'+String.fromCharCode(65+oi)+'. '+op+'</button>'; });
+    h+="</div></div>";
+  });
+  $("eExamList").innerHTML=h;
+  $("eExamTimer").textContent=fmtT(eExamLeft); $("eExamTimer").classList.remove("low");
+  clearInterval(eExamTimer);
+  eExamTimer=setInterval(function(){ eExamLeft--; $("eExamTimer").textContent=fmtT(Math.max(eExamLeft,0)); if(eExamLeft<=60)$("eExamTimer").classList.add("low"); if(eExamLeft<=0){ eSubmitExam(true); } },1000);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("eExamList").addEventListener("click",function(e){
+  if(eExamDone)return;
+  var b=e.target.closest(".opt"); if(!b)return;
+  var ai=b.getAttribute("data-xq"); eExamAns[ai]=+b.getAttribute("data-xo");
+  var sibs=b.parentElement.querySelectorAll(".opt"); sibs.forEach(function(x){x.style.borderColor="";x.style.background=""});
+  b.style.borderColor="var(--eng)"; b.style.background="var(--eng-bg)";
+});
+function eSubmitExam(auto){
+  if(eExamDone)return; eExamDone=true; clearInterval(eExamTimer);
+  var score=0, wrong=[];
+  eExamQs.forEach(function(ai){ var Q=EALL[ai]; if(eExamAns[ai]===Q.c){score++; eRemoveErr(Q.rk);} else { wrong.push(ai); eAddErr(Q.rk, Q.q.replace(/<br>/g," "), Q.o[Q.c]); } });
+  var total=eExamQs.length||20;
+  var point=(score/total*10).toFixed(1).replace(".",",");
+  var ratio=total?score/total:0;
+  var h='<div class="card"><p style="text-align:center;margin:0 0 4px;font-weight:900;font-size:19px">🇬🇧 Kết quả đề thi thử TIẾNG ANH</p><div class="scoreBig">'+score+'/'+total+' câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+(ratio>=0.9?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":ratio>=0.7?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":ratio>=0.5?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai Tiếng Anh và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
+  if(wrong.length){ h+="<h3>Các câu cần ôn lại:</h3>"; wrong.forEach(function(ai){ var Q=EALL[ai]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
+  else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
+  h+='<div class="btnrow"><button class="btn" style="background:var(--eng)" onclick="eStartExam()">Thi thử lại (đề mới)</button><button class="btn sec2" onclick="goE(\'eerrors\')">Xem sổ lỗi sai Tiếng Anh</button></div></div>';
+  $("eExamResult").innerHTML=h; $("eExamBody").style.display="none"; $("eExamIntro").style.display="block";
+  $("eExamIntro").innerHTML='<button class="btn" style="width:100%;background:var(--eng)" onclick="eStartExam()">▶ Thi thử lần nữa</button>';
+  eUpdateProgress();
+  $("eExamResult").scrollIntoView({behavior:"smooth"});
+}
+$("eBtnStartExam").addEventListener("click",eStartExam);
+$("eBtnSubmitExam").addEventListener("click",function(){ eSubmitExam(false); });
+/* ============ TIẾNG ANH: SỔ LỖI SAI ============ */
+function eRenderErrs(){
+  var keys=Object.keys(eErrMap);
+  if(!keys.length){ $("eErrList").innerHTML='<div class="card empty">🎉 Sổ đang trống — chưa có câu Tiếng Anh sai nào. Làm bài mà sai thì câu đó sẽ tự xuất hiện ở đây.</div>'; return; }
+  var h="";
+  keys.forEach(function(k){ var E=eErrMap[k]; h+='<div class="card"><p style="margin:0 0 6px;font-weight:600">✗ '+E.label+'</p><p style="margin:0;font-size:15px">Đáp án đúng: <b style="color:var(--ok)">'+E.correct+'</b></p></div>'; });
+  $("eErrList").innerHTML=h;
+}
+$("eBtnClearErr").addEventListener("click",function(){ eErrMap={}; eRenderErrs(); eUpdateProgress(); });
+/* ============ TIẾNG ANH: KHÔI PHỤC GIAO DIỆN THEO TIẾN ĐỘ ĐÃ LƯU ============ */
+(function(){
+  EWORD.forEach(function(W,wi){
+    if(eWordDone[wi]){
+      var r=$("ew-r-"+wi);
+      if(r){ r.textContent="🎉 Chính xác! Đáp án: "+W.a; r.className="res ok"; }
+      $("ew-e-"+wi).classList.add("show");
+    }
+  });
+  EREWRITE.forEach(function(E,ei){
+    if(eRewriteKnown[ei]){
+      var b=document.querySelector('[data-erw="'+ei+'"]');
+      if(b){ b.textContent="✅ Đã thuộc câu này"; b.classList.add("knownBtn","on"); b.style.background="var(--ok)"; b.style.color="#fff"; b.style.borderColor="var(--ok)"; }
+    }
+  });
+  ESPEAK.forEach(function(S,si){
+    if(eSpeakDone[si]){
+      var b=document.querySelector('[data-espeak="'+si+'"]');
+      if(b){ b.textContent="✅ Đã luyện chủ đề này"; b.classList.add("knownBtn","on"); b.style.background="var(--ok)"; b.style.color="#fff"; b.style.borderColor="var(--ok)"; }
+    }
+  });
+})();
+eRenderErrs(); eUpdateProgress();
+</script>
+<script>
+/* ============ CÔ GIÁO DẠY LẠI KHI SAI — TIẾNG ANH: mẹo nhớ + trả lời lại ============ */
+function memForEErr(k){
+  var m;
+  if((m=k.match(/^emcq(\d+)$/))) return MEM_EMCQ[+m[1]]||"";
+  if((m=k.match(/^eread(\d+)_(\d+)$/))) return MEM_EREAD[(+m[1])*4+(+m[2])]||"";
+  if((m=k.match(/^earr(\d+)$/))) return MEM_EARR[+m[1]]||"";
+  if((m=k.match(/^eword(\d+)$/))) return MEM_EWORD[+m[1]]||"";
+  return "";
+}
+/* ---- Khối trả lời lại dạng trắc nghiệm (dùng chung cho Trắc nghiệm / Đọc hiểu / Sắp xếp / Thi thử / Sổ lỗi) ---- */
+function buildEMcqRetry(area,Q,onSuccess){
+  var order=shuffle(Q.o.map(function(_,i){return i}));
+  area.innerHTML='<p style="font-weight:800;margin:4px 0 8px">Nghe cô giảng xong rồi, con chọn lại đáp án đúng nhé:</p><div class="opts"></div><div class="praise" style="display:none"></div>';
+  var opts=area.querySelector(".opts"), pr=area.querySelector(".praise");
+  order.forEach(function(oi){
+    var b=document.createElement("button"); b.className="opt"; b.type="button";
+    b.textContent=String.fromCharCode(65+oi)+". "+Q.o[oi];
+    b.addEventListener("click",function(){
+      if(oi===Q.c){
+        opts.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+        b.classList.add("right"); pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+        if(onSuccess)onSuccess();
+      }else{
+        b.classList.add("wrong"); b.disabled=true;
+        pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Nhớ lại mẹo nhớ của cô rồi chọn lại nhé!";
+      }
+    });
+    opts.appendChild(b);
+  });
+}
+/* ---- Khối gõ lại cho câu Chia dạng từ ---- */
+function buildEWordRetry(area,wi,onSuccess){
+  var W=EWORD[wi];
+  area.innerHTML='<p style="font-weight:700;margin:6px 0 6px">'+W.q+' <b>('+W.w+')</b></p><div class="numrow"><input type="text" placeholder="Gõ lại đáp án…" autocomplete="off" aria-label="Gõ lại đáp án"><button class="btn" type="button" style="background:var(--eng)">Kiểm tra</button></div><div class="praise" style="display:none"></div>';
+  var inp=area.querySelector("input"), btn=area.querySelector("button"), pr=area.querySelector(".praise");
+  btn.addEventListener("click",function(){
+    var val=eNormWord(inp.value);
+    if(val===W.a){
+      inp.disabled=true; btn.disabled=true;
+      pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+      if(onSuccess)onSuccess();
+    }else{
+      pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Nhớ lại mẹo nhớ của cô rồi gõ lại nhé!";
+    }
+  });
+}
+function teachBoxE(Q,mem,chosen,onFixed){
+  var box=document.createElement("div"); box.className="teach";
+  box.innerHTML='<h4>👩‍🏫 Cô dạy lại nhé</h4>'
+    +'<p><b>Con sai ở chỗ này:</b> '+(chosen?('Con đã chọn “'+chosen+'”. Đáp án này nghe quen quen nên rất dễ nhầm, nhưng chưa đúng với ý của câu hỏi này đâu con.'):'Con chưa chọn được đáp án đúng cho câu này.')+'</p>'
+    +'<p><b>Đáp án đúng là: '+Q.o[Q.c]+'.</b> '+Q.e+'</p>'
+    +memlineHTML(mem)
+    +'<div class="retryArea"></div>'
+    +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con trả lời lại</button></div>';
+  var btn=box.querySelector("button");
+  btn.addEventListener("click",function(){
+    btn.parentElement.style.display="none";
+    buildEMcqRetry(box.querySelector(".retryArea"),Q,function(){ if(onFixed)onFixed(box); });
+  });
+  return box;
+}
+/* Trắc nghiệm luyện tập Tiếng Anh: sai → cô dạy lại; đúng → khen */
+$("eMcqList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||!b.hasAttribute("data-eq"))return;
+  var qi=+b.getAttribute("data-eq"), oi=+b.getAttribute("data-eo");
+  setTimeout(function(){
+    var nb=document.querySelector('#eMcqList .opt[data-eq="'+qi+'"]'); if(!nb)return;
+    var card=nb.closest(".card"); var ex=card.querySelector(".explain");
+    if(oi===EMCQ[qi].c){
+      if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
+    }else{
+      if(!card.querySelector(".teach")){
+        var Q=EMCQ[qi], pick=eMcqAns["pick_"+qi];
+        var tb=teachBoxE(Q,MEM_EMCQ[qi],(pick!==undefined&&Q.o[pick])?Q.o[pick]:null,function(box){
+          eMcqAns[qi]=true; eMcqAns["pick_"+qi]=Q.c; eMarkFixed("emcq"+qi); eRenderMcq(); eUpdateProgress();
+          setTimeout(function(){
+            var nb2=document.querySelector('#eMcqList .opt[data-eq="'+qi+'"]'); if(!nb2)return;
+            var card2=nb2.closest(".card"); var d=document.createElement("div"); d.className="teach";
+            d.innerHTML='<p class="praise" style="margin:0">✅ '+praise()+' Câu này con đã sửa đúng rồi!</p>'+memlineHTML(MEM_EMCQ[qi]);
+            card2.appendChild(d);
+          },0);
+        });
+        card.appendChild(tb); scrollTeach(tb);
+      }
+    }
+  },0);
+});
+/* Đọc hiểu Tiếng Anh: sai → cô dạy lại */
+$("eReadList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||!b.hasAttribute("data-rq"))return;
+  var key=b.getAttribute("data-rq"), oi=+b.getAttribute("data-ro");
+  var parts=key.split("_"), pi=+parts[0], qi=+parts[1], Q=EREAD[pi].qs[qi], fi=pi*4+qi;
+  setTimeout(function(){
+    var nb=document.querySelector('#eReadList .opt[data-rq="'+key+'"]'); if(!nb)return;
+    var card=nb.closest(".card"); var ex=card.querySelector(".explain");
+    if(oi===Q.c){
+      if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
+    }else{
+      if(!card.querySelector(".teach")){
+        var pick=eReadAns["pick_"+key];
+        var tb=teachBoxE(Q,MEM_EREAD[fi],(pick!==undefined&&Q.o[pick])?Q.o[pick]:null,function(box){
+          eReadAns[key]=true; eReadAns["pick_"+key]=Q.c; eMarkFixed("eread"+key); eRenderRead(); eUpdateProgress();
+        });
+        card.appendChild(tb); scrollTeach(tb);
+      }
+    }
+  },0);
+});
+/* Sắp xếp đoạn văn Tiếng Anh: sai → cô dạy lại */
+$("eArrList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||!b.hasAttribute("data-aq"))return;
+  var ai=+b.getAttribute("data-aq"), oi=+b.getAttribute("data-ao"), Q=EARR[ai];
+  setTimeout(function(){
+    var nb=document.querySelector('#eArrList .opt[data-aq="'+ai+'"]'); if(!nb)return;
+    var card=nb.closest(".card"); var ex=card.querySelector(".explain");
+    if(oi===Q.c){
+      if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
+    }else{
+      if(!card.querySelector(".teach")){
+        var pick=eArrAns["pick_"+ai];
+        var QQ={q:Q.intro,o:Q.o,c:Q.c,e:Q.e};
+        var tb=teachBoxE(QQ,MEM_EARR[ai],(pick!==undefined&&Q.o[pick])?Q.o[pick]:null,function(box){
+          eArrAns[ai]=true; eArrAns["pick_"+ai]=Q.c; eMarkFixed("earr"+ai); eRenderArr(); eUpdateProgress();
+        });
+        card.appendChild(tb); scrollTeach(tb);
+      }
+    }
+  },0);
+});
+/* Chia dạng từ Tiếng Anh: sai → cô dạy lại + cho gõ lại ngay trong thẻ */
+$("eWordList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-eword]"); if(!b)return;
+  var wi=+b.getAttribute("data-eword"), W=EWORD[wi];
+  setTimeout(function(){
+    var card=b.closest(".card"); if(!card)return;
+    var val=eNormWord($("ew-in-"+wi).value);
+    if(val===W.a){
+      var ex=card.querySelector(".explain");
+      if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
+      return;
+    }
+    if(!val||card.querySelector(".teach"))return;
+    var box=document.createElement("div"); box.className="teach";
+    box.innerHTML='<h4>👩‍🏫 Cô dạy lại nhé</h4>'
+      +'<p><b>Con sai ở chỗ này:</b> Con đã gõ “'+$("ew-in-"+wi).value.trim()+'”. Đáp án đúng là <b>'+W.a+'</b>.</p>'
+      +'<p><b>Cô giảng lại:</b> '+W.e+'</p>'
+      +memlineHTML(MEM_EWORD[wi])
+      +'<div class="retryArea"></div>';
+    buildEWordRetry(box.querySelector(".retryArea"),wi,function(){
+      eWordDone[wi]=true; eMarkFixed("eword"+wi);
+      var r=$("ew-r-"+wi); if(r){ r.textContent="🎉 Chính xác! Đáp án: "+W.a; r.className="res ok"; }
+      var pr2=document.createElement("p"); pr2.className="praise"; pr2.textContent="✅ "+praise()+" Con đã sửa đúng rồi!"; box.appendChild(pr2);
+      eUpdateProgress();
+    });
+    card.appendChild(box); scrollTeach(box);
+  },0);
+});
+/* Thi thử Tiếng Anh: xem lại kết quả, câu sai có cô dạy lại + trả lời lại */
+var _eSeOrig=eSubmitExam;
+eSubmitExam=function(auto){
+  _eSeOrig(auto);
+  var resEl=$("eExamResult"); if(!resEl)return;
+  var card=resEl.querySelector(".card"); if(!card)return;
+  eExamQs.forEach(function(ai){
+    if(eExamAns[ai]===EALL[ai].c)return;
+    var Q=EALL[ai];
+    var chosen=(eExamAns[ai]!==undefined&&Q.o[eExamAns[ai]])?Q.o[eExamAns[ai]]:null;
+    var box=document.createElement("div"); box.className="teach";
+    box.innerHTML='<h4>👩‍🏫 Cô dạy lại câu này nhé</h4>'
+      +'<p><b>Câu hỏi:</b> '+Q.q+'</p>'
+      +'<p><b>Con sai ở chỗ này:</b> '+(chosen?('Con đã chọn “'+chosen+'” — đáp án này dễ nhầm nhưng chưa đúng đâu con.'):'Con chưa chọn đáp án cho câu này.')+'</p>'
+      +'<p><b>Đáp án đúng là: '+Q.o[Q.c]+'.</b> '+Q.e+'</p>'
+      +memlineHTML(Q.mem)
+      +'<div class="retryArea"></div>'
+      +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con trả lời lại</button></div>';
+    var btn=box.querySelector("button");
+    btn.addEventListener("click",function(){
+      btn.parentElement.style.display="none";
+      buildEMcqRetry(box.querySelector(".retryArea"),Q,function(){
+        eMarkFixed(Q.rk);
+        var n=document.createElement("p"); n.className="praise"; n.textContent="✅ Câu này đã được sửa trong Sổ lỗi sai rồi đấy con!"; box.appendChild(n);
+      });
+    });
+    card.appendChild(box);
+  });
+};
+/* Sổ lỗi sai Tiếng Anh: mẹo nhớ + trạng thái + Học lại câu này */
+function eAfterErrFixed(){
+  eRenderErrs();
+  var l=$("eErrList"); var d=document.createElement("div"); d.className="praise"; d.style.marginBottom="10px"; d.textContent="🎉 "+praise(); if(l)l.insertBefore(d,l.firstChild);
+}
+function eAugmentErrList(){
+  var listEl=$("eErrList"); if(!listEl)return;
+  var keys=Object.keys(eErrMap); if(!keys.length)return;
+  var cards=listEl.querySelectorAll(".card");
+  var unfixed=keys.filter(function(k){return !eErrMap[k].fixed});
+  var banner=document.createElement("div"); banner.className="teach"; banner.style.margin="0 0 12px";
+  if(unfixed.length===0){
+    banner.innerHTML='<p class="praise" style="margin:0">🎉 Con đã sửa hết mọi lỗi sai rồi! Cô tự hào về con — cứ giữ phong độ này đi thi nhé!</p>';
+  }else{
+    banner.innerHTML='<p style="margin:0"><b>⏳ Còn '+unfixed.length+' câu chưa sửa.</b> Bấm “Học lại câu này” để nghe cô dạy lại và trả lời lại cho nhớ nhé con.</p>';
+  }
+  var kindNames={emcq:"Trắc nghiệm",eread:"Đọc hiểu",earr:"Sắp xếp đoạn văn",eword:"Chia dạng từ"};
+  var kinds={};
+  keys.forEach(function(k){ var km=k.match(/^[a-z]+/)[0]; kinds[km]=kinds[km]||{all:true,any:false}; kinds[km].any=true; if(!eErrMap[k].fixed)kinds[km].all=false; });
+  Object.keys(kinds).forEach(function(km){ if(kinds[km].any&&kinds[km].all){ var p=document.createElement("p"); p.className="praise"; p.textContent="✅ Dạng "+(kindNames[km]||km)+": con đã sửa hết các câu sai — giỏi lắm!"; banner.appendChild(p); } });
+  listEl.insertBefore(banner,listEl.firstChild);
+  cards.forEach(function(card,idx){
+    var k=keys[idx]; if(!k)return; var E=eErrMap[k];
+    var st=document.createElement("p"); st.className="statusFix";
+    st.innerHTML=E.fixed?'<span style="color:var(--ok)">✅ Đã sửa</span>':'<span style="color:var(--bad)">⏳ Chưa sửa</span>';
+    card.appendChild(st);
+    var mem=memForEErr(k);
+    if(mem){ var w=document.createElement("div"); w.innerHTML=memlineHTML(mem); card.appendChild(w.firstChild); }
+    var btn=document.createElement("button"); btn.className="btn warn small"; btn.type="button"; btn.textContent="📖 Học lại câu này"; btn.style.marginTop="10px";
+    var area=document.createElement("div"); area.className="retryArea";
+    card.appendChild(btn); card.appendChild(area);
+    btn.addEventListener("click",function(){
+      btn.style.display="none";
+      var m;
+      if((m=k.match(/^emcq(\d+)$/))){
+        var qi=+m[1];
+        buildEMcqRetry(area,EMCQ[qi],function(){ eMcqAns[qi]=true; eMcqAns["pick_"+qi]=EMCQ[qi].c; eSave(); eMarkFixed(k); eRenderMcq(); eAfterErrFixed(); });
+      }else if((m=k.match(/^eread(\d+)_(\d+)$/))){
+        var key=m[1]+"_"+m[2], Q=EREAD[+m[1]].qs[+m[2]];
+        buildEMcqRetry(area,Q,function(){ eReadAns[key]=true; eReadAns["pick_"+key]=Q.c; eSave(); eMarkFixed(k); eRenderRead(); eAfterErrFixed(); });
+      }else if((m=k.match(/^earr(\d+)$/))){
+        var ai=+m[1];
+        buildEMcqRetry(area,EARR[ai],function(){ eArrAns[ai]=true; eArrAns["pick_"+ai]=EARR[ai].c; eSave(); eMarkFixed(k); eRenderArr(); eAfterErrFixed(); });
+      }else if((m=k.match(/^eword(\d+)$/))){
+        buildEWordRetry(area,+m[1],function(){ eWordDone[+m[1]]=true; eSave(); eMarkFixed(k); eAfterErrFixed(); });
+      }
+    });
+  });
+}
+var _eReOrig=eRenderErrs;
+eRenderErrs=function(){ _eReOrig(); eAugmentErrList(); };
+/* Thẻ nhớ Tiếng Anh: bấm “Chưa thuộc” → cô nhắc lại thẻ đó + mẹo nhớ */
+document.addEventListener("click",function(e){
+  if(!e.target.closest("#eBtnNotKnow"))return;
+  var idx=eFlashOrder[eFlashPos]; if(idx===undefined)return;
+  var F=EFLASH[idx];
+  var panel=document.getElementById("teachFlashE");
+  if(!panel){
+    panel=document.createElement("div");
+    panel.id="teachFlashE"; panel.className="teach";
+    var flashEl=document.querySelector("#v-eflash .flash");
+    if(flashEl&&flashEl.parentNode)flashEl.parentNode.insertBefore(panel,flashEl.nextSibling);
+  }
+  panel.style.display="block";
+  panel.innerHTML='<h4>👩‍🏫 Cô nhắc lại thẻ vừa rồi nhé</h4>'
+    +'<p><b>Câu hỏi:</b> '+F[0]+'</p>'
+    +'<p><b>Đáp án:</b> '+F[1]+'</p>'
+    +memlineHTML(MEM_EFLASH[idx])
+    +'<div class="btnrow"><button class="btn sec2 small" type="button">Đã hiểu, cảm ơn cô!</button></div>';
+  panel.querySelector("button").addEventListener("click",function(){ panel.style.display="none"; });
+  scrollTeach(panel);
+},true);
+eRenderErrs(); eUpdateProgress();
 </script>
 </body>
 </html>
