@@ -28,13 +28,6 @@ body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(-
 button{font-family:inherit;cursor:pointer}
 button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
 .wrap{max-width:860px;margin:0 auto;padding:16px 14px 170px}
-.hero{background:linear-gradient(135deg,#0e7c61,#0a5c47 60%,#083f31);color:#fff;border-radius:22px;padding:22px 18px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.hero::after{content:"🌏";position:absolute;right:-6px;top:-14px;font-size:110px;opacity:.16}
-.hero .school{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
-.hero h1{font-size:27px;line-height:1.2;margin:6px 0 6px;font-weight:900}
-.hero p{margin:0;font-size:15.5px;opacity:.95;max-width:92%}
-.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700}
 .progressBox{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;box-shadow:var(--shadow)}
 .progressBox .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .progressBox .big{font-size:30px;font-weight:900;color:var(--teal)}
@@ -143,26 +136,12 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
 .dsbtn.wrong{border-color:var(--bad);background:var(--bad-bg)}
 .statusFix{margin-top:8px;font-size:15.5px;font-weight:800}
 @media (max-width:560px){.subjGrid{grid-template-columns:1fr}}
-@media (max-width:380px){.stats{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:24px}}
+@media (max-width:380px){.stats{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hero">
-    <div class="school">THCS Nha Trang · Năm học 2026–2027</div>
-    <h1>Ôn thi Lớp 6 — Cuối học kì I</h1>
-    <p>Năm môn, năm mục lớn — học theo đúng đề cương của trường. Mỗi buổi 25 phút, làm tới đâu nhớ tới đó, tiến độ của từng môn được lưu riêng trên máy này!</p>
-    <div class="meta">
-      <span class="chip">🏺 Lịch sử &amp; Địa lí: 10 bài</span>
-      <span class="chip">⚖️ GDCD: Bài 2–6</span>
-      <span class="chip">💻 Tin học: Internet · WWW · Máy tìm kiếm</span>
-      <span class="chip">🇬🇧 Tiếng Anh: Units 1–5</span>
-      <span class="chip">➗ Toán: Số học &amp; Hình học</span>
-      <span class="chip">⏱ Thi thử Sử / Địa riêng · 15 câu/đề · 15 phút</span>
-    </div>
-  </div>
-
   <!-- CHỌN MÔN -->
   <section class="view on" id="v-subjects">
     <h2 class="sec" style="margin-top:16px">Chọn môn để ôn tập</h2>
@@ -1026,7 +1005,7 @@ $("mcqList").addEventListener("click",function(e){
   if(oi===Q.c) removeErr("mcq"+qi); else addErr("mcq"+qi, Q.q, Q.o[Q.c]);
   renderMcq(); updateProgress();
 });
-$("btnShuffleMcq").addEventListener("click",function(){ shuffle(mcqOrder); renderMcq(); window.scrollTo({top:0,behavior:"smooth"}); });
+$("btnShuffleMcq").addEventListener("click",function(){ shuffle(mcqOrder); renderMcq(); });
 $("btnResetMcq").addEventListener("click",function(){ mcqAns={}; MCQ.forEach(function(_,i){removeErr("mcq"+i)}); renderMcq(); updateProgress(); });
 renderMcq();
 /* ============ ĐÚNG – SAI ============ */
@@ -1412,7 +1391,7 @@ $("gMcqList").addEventListener("click",function(e){
   if(oi===Q.c) gRemoveErr("gmcq"+qi); else gAddErr("gmcq"+qi, Q.q, Q.o[Q.c]);
   gRenderMcq(); gUpdateProgress();
 });
-$("gBtnShuffleMcq").addEventListener("click",function(){ shuffle(gMcqOrder); gRenderMcq(); window.scrollTo({top:0,behavior:"smooth"}); });
+$("gBtnShuffleMcq").addEventListener("click",function(){ shuffle(gMcqOrder); gRenderMcq(); });
 $("gBtnResetMcq").addEventListener("click",function(){ gMcqAns={}; GMCQ.forEach(function(_,i){gRemoveErr("gmcq"+i)}); gRenderMcq(); gUpdateProgress(); });
 gRenderMcq();
 /* ============ GDCD: ĐÚNG – SAI ============ */
@@ -2239,7 +2218,7 @@ $("tMcqList").addEventListener("click",function(e){
   if(oi===Q.c) tRemoveErr("tmcq"+qi); else tAddErr("tmcq"+qi, Q.q, Q.o[Q.c]);
   tRenderMcq(); tUpdateProgress();
 });
-$("tBtnShuffleMcq").addEventListener("click",function(){ shuffle(tMcqOrder); tRenderMcq(); window.scrollTo({top:0,behavior:"smooth"}); });
+$("tBtnShuffleMcq").addEventListener("click",function(){ shuffle(tMcqOrder); tRenderMcq(); });
 $("tBtnResetMcq").addEventListener("click",function(){ tMcqAns={}; TMCQ.forEach(function(_,i){tRemoveErr("tmcq"+i)}); tRenderMcq(); tUpdateProgress(); });
 tRenderMcq();
 /* ============ TIN HỌC: ĐÚNG – SAI ============ */
@@ -2963,7 +2942,7 @@ $("eMcqList").addEventListener("click",function(e){
   if(oi===Q.c) eRemoveErr("emcq"+qi); else eAddErr("emcq"+qi, Q.q, Q.o[Q.c]);
   eRenderMcq(); eUpdateProgress();
 });
-$("eBtnShuffleMcq").addEventListener("click",function(){ shuffle(eMcqOrder); eRenderMcq(); window.scrollTo({top:0,behavior:"smooth"}); });
+$("eBtnShuffleMcq").addEventListener("click",function(){ shuffle(eMcqOrder); eRenderMcq(); });
 $("eBtnResetMcq").addEventListener("click",function(){ eMcqAns={}; EMCQ.forEach(function(_,i){eRemoveErr("emcq"+i)}); eRenderMcq(); eUpdateProgress(); });
 eRenderMcq();
 /* ============ TIẾNG ANH: ĐỌC HIỂU ============ */
@@ -3580,7 +3559,7 @@ $("mMcqList").addEventListener("click",function(e){
   if(oi===Q.c) mRemoveErr("mmcq"+qi); else mAddErr("mmcq"+qi, Q.q, Q.o[Q.c]);
   mRenderMcq(); mUpdateProgress();
 });
-$("mBtnShuffleMcq").addEventListener("click",function(){ shuffle(mMcqOrder); mRenderMcq(); window.scrollTo({top:0,behavior:"smooth"}); });
+$("mBtnShuffleMcq").addEventListener("click",function(){ shuffle(mMcqOrder); mRenderMcq(); });
 $("mBtnResetMcq").addEventListener("click",function(){ mMcqAns={}; MMCQ.forEach(function(_,i){mRemoveErr("mmcq"+i)}); mRenderMcq(); mUpdateProgress(); });
 mRenderMcq();
 /* ============ TOÁN: ĐÚNG – SAI ============ */
@@ -4107,6 +4086,44 @@ document.addEventListener("click",function(e){
   scrollTeach(panel);
 },true);
 mRenderErrs(); mUpdateProgress();
+</script>
+<script>
+/* ============ GIỮ NGUYÊN VỊ TRÍ CUỘN KHI VẼ LẠI TRONG CÙNG MÀN HÌNH ============
+   Trên điện thoại, mỗi lần chọn đáp án trang vẽ lại toàn bộ danh sách câu hỏi
+   (innerHTML) — trình duyệt di động đánh mất vị trí cuộn và nhảy về đầu trang.
+   Các hàm vẽ lại dưới đây được bọc lại: nhớ vị trí cuộn trước khi vẽ, vẽ xong
+   khôi phục ngay vị trí cũ (cuộn tức thì, không hiệu ứng trượt).
+   Chỉ khi chuyển hẳn sang màn hình khác (go/goG/goT/goE/goM, bắt đầu thi thử)
+   trang mới cuộn lên đầu như bình thường. */
+(function(){
+  function keepScroll(fn){
+    return function(){
+      var y=window.scrollY||window.pageYOffset||0;
+      var r=fn.apply(this,arguments);
+      if(y>0){
+        var de=document.documentElement, prev=de.style.scrollBehavior;
+        de.style.scrollBehavior="auto";
+        window.scrollTo(0,y);
+        de.style.scrollBehavior=prev;
+        if(window.requestAnimationFrame){
+          requestAnimationFrame(function(){
+            if(Math.abs((window.scrollY||0)-y)>2){
+              var p2=de.style.scrollBehavior;
+              de.style.scrollBehavior="auto";
+              window.scrollTo(0,y);
+              de.style.scrollBehavior=p2;
+            }
+          });
+        }
+      }
+      return r;
+    };
+  }
+  ["renderMcq","gRenderMcq","tRenderMcq","eRenderMcq","eRenderRead","eRenderArr","mRenderMcq",
+   "renderErrs","gRenderErrs","tRenderErrs","eRenderErrs","mRenderErrs"].forEach(function(name){
+    if(typeof window[name]==="function") window[name]=keepScroll(window[name]);
+  });
+})();
 </script>
 </body>
 </html>
