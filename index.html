@@ -929,34 +929,79 @@ function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()
 /* ============ NHỚ VỊ TRÍ CUỘN THEO TỪNG MÀN HÌNH (chỉ trong phiên đang mở app) ============
    Mỗi màn hình (khoá = tên view, ví dụ "mcq", "gmcq", "tflash", "subjects") có một
    vị trí cuộn riêng. Rời màn hình thì lưu lại, quay lại thì khôi phục đúng chỗ cũ —
-   chỉ màn hình chưa từng vào mới bắt đầu ở đầu trang. Bấm lại đúng tab đang mở thì
-   không làm gì cả. Dữ liệu này chỉ nằm trong bộ nhớ, không lưu vào localStorage. */
-var _scrollMem={}, _curView="subjects", _restoringScroll=false, _scrollSaveT=null, _preSavedView=null, _preSavedAt=0, _restoreGen=0;
-function _saveScrollNow(){ _scrollMem[_curView]=window.scrollY||window.pageYOffset||0; _preSavedView=_curView; _preSavedAt=Date.now(); }
+   chỉ màn hình chưa từng vào mới bắt đầu ở đầu trang.
+   CHỐNG NHIỄU (bản sửa lần 3): vị trí chỉ được CHỐT vào bộ nhớ sau khi trang đã
+   ngừng cuộn ít nhất 150ms. Khi bấm một nút tab, trình duyệt/công cụ tự động có thể
+   tự cuộn nút đó vào tầm nhìn NGAY TRƯỚC cú bấm — loạt cuộn "giả" đó chưa kịp chốt
+   nên không ghi đè được vị trí thật. Khôi phục thì thử lại ở 0/50/150/300/600ms
+   (chiều cao trang có thể ổn định muộn do phông chữ tải sau) và chỉ huỷ khi người
+   dùng tự lăn chuột / vuốt / bấm phím cuộn. Bấm lại đúng tab đang mở: nếu vị trí
+   hiện tại đã bị lệch khỏi vị trí đã nhớ thì cuộn trở lại đúng chỗ cũ.
+   Mọi đường điều hướng (thanh tab 5 môn, thanh dính dưới đáy qua goCur, nút vào môn
+   ở trang chính, nút quay lại chọn môn, các nút bấm trong trang) đều chạy qua go()
+   ở đây — goG/goT/goE/goM chỉ là vỏ bọc gọi go(). Dữ liệu chỉ nằm trong bộ nhớ. */
+var _scrollMem={}, _curView="subjects", _restoringScroll=false, _restoreGen=0;
+var _candY=0, _candView="subjects", _lastScrollAt=0, _quietT=null;
+function _y(){ return window.scrollY||window.pageYOffset||0; }
 window.addEventListener("scroll",function(){
   if(_restoringScroll)return;
-  if(_scrollSaveT)return;
-  _scrollSaveT=setTimeout(function(){ _scrollSaveT=null; if(!_restoringScroll){ _scrollMem[_curView]=window.scrollY||window.pageYOffset||0; } },120);
+  _candY=_y(); _candView=_curView; _lastScrollAt=Date.now();
+  if(_quietT)clearTimeout(_quietT);
+  _quietT=setTimeout(function(){ _quietT=null; if(!_restoringScroll&&_candView===_curView){ _scrollMem[_curView]=_candY; } },150);
 },{passive:true});
-function forgetScroll(v){ delete _scrollMem[v]; }
+function _stableY(){
+  if(_candView===_curView&&Date.now()-_lastScrollAt>=150)return _candY;
+  var m=_scrollMem[_curView];
+  if(typeof m==="number")return m;
+  return _candView===_curView?_candY:_y();
+}
+function _saveScrollNow(){ if(_restoringScroll)return; if(Date.now()-_lastScrollAt>=150){ _scrollMem[_curView]=_y(); } }
+function forgetScroll(v){ delete _scrollMem[v]; if(_candView===v)_candY=0; }
+function _cancelRestore(){
+  if(!_restoringScroll)return;
+  _restoreGen++; _restoringScroll=false;
+  _candY=_y(); _candView=_curView; _lastScrollAt=Date.now();
+  _scrollMem[_curView]=_candY;
+}
+window.addEventListener("wheel",function(){ _cancelRestore(); },{passive:true});
+window.addEventListener("touchmove",function(){ _cancelRestore(); },{passive:true});
+window.addEventListener("keydown",function(e){ if(_restoringScroll&&/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key))_cancelRestore(); });
 function _restoreScroll(y){
-  var gen=++_restoreGen, de=document.documentElement;
-  function apply(){ if(gen!==_restoreGen)return; var prev=de.style.scrollBehavior; de.style.scrollBehavior="auto"; window.scrollTo(0,y); de.style.scrollBehavior=prev; }
-  function done(){ if(gen!==_restoreGen)return; _restoringScroll=false; _scrollMem[_curView]=window.scrollY||window.pageYOffset||0; }
-  _restoringScroll=true; apply();
-  if(window.requestAnimationFrame){ requestAnimationFrame(function(){ apply(); requestAnimationFrame(function(){ apply(); setTimeout(done,60); }); }); }
-  else setTimeout(done,60);
+  var gen=++_restoreGen, de=document.documentElement, timers=[], hits=0;
+  _restoringScroll=true;
+  function apply(){
+    if(gen!==_restoreGen)return;
+    var prev=de.style.scrollBehavior; de.style.scrollBehavior="auto";
+    window.scrollTo(0,y); de.style.scrollBehavior=prev;
+    if(Math.abs(_y()-y)<=2){ hits++; if(hits>=2)finish(); } else hits=0;
+  }
+  function finish(){
+    if(gen!==_restoreGen)return;
+    _restoreGen++; _restoringScroll=false;
+    timers.forEach(function(t){ clearTimeout(t); });
+    _candY=_y(); _candView=_curView; _lastScrollAt=Date.now();
+    _scrollMem[_curView]=_candY;
+  }
+  apply();
+  [50,150,300,600].forEach(function(d,i,arr){
+    timers.push(setTimeout(function(){ if(gen!==_restoreGen)return; apply(); if(i===arr.length-1)setTimeout(finish,40); },d));
+  });
 }
 function go(v){
   var target=$("v-"+v); if(!target)return;
-  if(v===_curView&&target.classList.contains("on"))return;
-  if(!(_preSavedView===_curView&&Date.now()-_preSavedAt<1000)){ _scrollMem[_curView]=window.scrollY||window.pageYOffset||0; }
-  _preSavedView=null;
+  if(v===_curView&&target.classList.contains("on")){
+    var m=_scrollMem[v];
+    if(typeof m==="number"&&Math.abs(_y()-m)>2)_restoreScroll(m);
+    return;
+  }
+  if(!_restoringScroll)_scrollMem[_curView]=_stableY();
+  if(_quietT){ clearTimeout(_quietT); _quietT=null; }
   var vs=document.querySelectorAll("section.view");for(var i=0;i<vs.length;i++)vs[i].classList.remove("on");
   target.classList.add("on");
   var nb=document.querySelectorAll("#mainNav .navbtn");for(var j=0;j<nb.length;j++)nb[j].classList.toggle("on",nb[j].getAttribute("data-v")===v);
   _curView=v;
   var saved=_scrollMem[v];
+  _candView=v; _candY=(typeof saved==="number")?saved:0;
   _restoreScroll(typeof saved==="number"?saved:0);
   updateProgress();
 }
