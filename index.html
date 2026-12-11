@@ -4231,5 +4231,381 @@ mRenderErrs(); mUpdateProgress();
   });
 })();
 </script>
+<style>
+#tkOverlay{position:fixed;inset:0;background:rgba(10,25,20,.55);z-index:300;display:flex;align-items:center;justify-content:center;padding:14px}
+.tkCard{background:var(--card);color:var(--ink);border-radius:20px;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;padding:20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);overscroll-behavior:contain}
+.tkCard h3{margin:0 0 2px;font-size:21px;font-weight:900;text-align:center}
+.tkWhen{text-align:center;color:var(--muted);font-size:14px;margin:0 0 6px;font-weight:600}
+.tkBig{text-align:center;font-size:46px;font-weight:900;color:var(--teal);line-height:1.15}
+.tkLine{text-align:center;font-weight:800;font-size:17px;margin:4px 0}
+.tkDur{text-align:center;color:var(--muted);font-weight:700;margin:2px 0;font-size:15px}
+.tkCmt{text-align:center;font-weight:700;background:var(--amber-bg);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15.5px}
+.tkListH{font-weight:900;margin:12px 0 6px;font-size:16px}
+.tkItem{font-size:15px;margin:0 0 6px;background:var(--bg);border-radius:10px;padding:8px 10px}
+.tkItem b{color:var(--ok)}
+.tkBtn{margin:0 0 12px}
+.tkHome{margin:10px 0 0;font-size:14px;color:var(--muted);font-weight:600}
+.tkHome b{color:var(--ink)}
+</style>
+<div id="tkOverlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="tkTitle">
+  <div class="tkCard">
+    <h3 id="tkTitle"></h3>
+    <p class="tkWhen" id="tkWhen"></p>
+    <div class="tkBig" id="tkBig"></div>
+    <p class="tkLine" id="tkLine"></p>
+    <p class="tkDur" id="tkDur"></p>
+    <p class="tkCmt" id="tkCmt"></p>
+    <div id="tkList"></div>
+    <div class="btnrow" style="margin-top:14px">
+      <button class="btn warn" id="tkErrBtn" style="display:none;flex:1">📕 Xem sổ lỗi</button>
+      <button class="btn" id="tkCloseBtn" style="flex:1">Đóng</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ============ TỔNG KẾT KẾT QUẢ CHO PHỤ HUYNH (popup + lưu riêng) ============
+   - Tự hiện popup ngay khi một phần chuyển sang trạng thái HOÀN THÀNH lần đầu
+     trong phiên (làm lại từ đầu về 0 thì mới tính lại từ đầu).
+   - Nút "📋 Tổng kết" ở đầu mỗi phần: xem tiến độ hiện tại bất cứ lúc nào.
+   - Mỗi lần hoàn thành, lưu bản tổng kết mới nhất của phần đó vào khoá RIÊNG
+     onthi_tongket_v1 — không đụng tới 5 khoá tiến độ hiện có.
+   - Popup là lớp phủ cố định: mở/đóng không cuộn trang, không đổi vị trí đang xem. */
+var TK_KEY="onthi_tongket_v1";
+var tkStore={};
+try{ var tkRaw=localStorage.getItem(TK_KEY); if(tkRaw){ var tkParsed=JSON.parse(tkRaw); if(tkParsed&&typeof tkParsed==="object") tkStore=tkParsed; } }catch(e){}
+var tkStart={}, tkFired={}, tkOpen=false, tkErrTarget=null;
+
+function tkText(s){ return String(s==null?"":s).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
+function tkTrunc(s,n){ s=tkText(s); return s.length>n? s.slice(0,n-1)+"…" : s; }
+function tkPad(n){ return (n<10?"0":"")+n; }
+function tkFmtDT(ts){ var d=new Date(ts); return tkPad(d.getDate())+"/"+tkPad(d.getMonth()+1)+"/"+d.getFullYear()+" · "+tkPad(d.getHours())+":"+tkPad(d.getMinutes()); }
+function tkFmtDur(s){ if(s==null)return ""; s=Math.round(s); if(s<60)return s+" giây"; var m=Math.floor(s/60), r=s%60; return r? (m+" phút "+r+" giây") : (m+" phút"); }
+function tkComment(pct){ return pct>=90 ? "Rất tốt — cháu nắm vững phần này" : pct>=70 ? "Khá — ôn lại các câu sai bên dưới là ổn" : pct>=50 ? "Cần ôn lại: nên xem lại bài học rồi làm lại các câu sai" : "Chưa vững — nên học lại phần Học bài trước khi làm lại"; }
+function tkHas(o,k){ return Object.prototype.hasOwnProperty.call(o,k); }
+
+/* ---- Bộ thu thập số liệu từng phần (đọc trạng thái hiện có của app) ---- */
+function tkMcqStats(dataName, ansName){
+  return function(){
+    var data=window[dataName], ans=window[ansName], total=data.length, done=0, correct=0, wrong=[];
+    for(var i=0;i<data.length;i++){
+      if(tkHas(ans,i)){ done++; if(ans[i]===true)correct++; else wrong.push({n:"Câu "+(i+1), c:tkText(data[i].o[data[i].c])}); }
+    }
+    return {kind:"graded", total:total, done:done, correct:correct, wrong:wrong};
+  };
+}
+function tkDsStats(dataName, pickName, doneName){
+  return function(){
+    var data=window[dataName], pick=window[pickName], doneMap=window[doneName], total=0, done=0, correct=0, wrong=[];
+    data.forEach(function(G,gi){
+      var checked=!!doneMap[gi];
+      G.items.forEach(function(it,ii){
+        total++;
+        if(checked){ done++; var p=pick[gi+"_"+ii];
+          if(p===it[1])correct++;
+          else wrong.push({n:"Câu "+(gi+1)+" ý "+String.fromCharCode(97+ii)+(p===undefined?" (chưa chọn)":""), c:(it[1]===1?"Đúng":"Sai")});
+        }
+      });
+    });
+    return {kind:"graded", total:total, done:done, correct:correct, wrong:wrong};
+  };
+}
+function tkShortStats(dataName, doneName){
+  return function(){
+    var data=window[dataName], dm=window[doneName], total=data.length, done=0, correct=0, wrong=[];
+    for(var i=0;i<data.length;i++){
+      if(tkHas(dm,i)){ done++; if(dm[i]===true)correct++; else wrong.push({n:"Câu "+(i+1), c:String(data[i].a).replace(".",",")}); }
+    }
+    return {kind:"graded", total:total, done:done, correct:correct, wrong:wrong};
+  };
+}
+function tkFlashStats(dataName, knownName){
+  return function(){
+    var data=window[dataName], kn=window[knownName], total=data.length, done=0, correct=0, wrong=[];
+    for(var i=0;i<data.length;i++){
+      if(tkHas(kn,i)){ done++; if(kn[i]===true)correct++; else wrong.push({n:"Thẻ "+(i+1)+": "+tkTrunc(data[i][0],90), c:""}); }
+    }
+    return {kind:"flash", total:total, done:done, correct:correct, wrong:wrong};
+  };
+}
+function tkKnownStats(dataName, knownName, unit){
+  return function(){
+    var data=window[dataName], kn=window[knownName], total=data.length, done=0, missing=[];
+    for(var i=0;i<data.length;i++){
+      if(kn[i]===true)done++; else missing.push({n:tkText(data[i].t), c:""});
+    }
+    return {kind:"known", unit:unit, total:total, done:done, correct:done, wrong:[], missing:missing};
+  };
+}
+function tkReadStats(){
+  var total=0, done=0, correct=0, wrong=[];
+  EREAD.forEach(function(P,pi){ P.qs.forEach(function(Q,qi){
+    total++; var key=pi+"_"+qi;
+    if(tkHas(eReadAns,key)){ done++; if(eReadAns[key]===true)correct++; else wrong.push({n:"Câu "+(31+pi*4+qi), c:tkText(Q.o[Q.c])}); }
+  }); });
+  return {kind:"graded", total:total, done:done, correct:correct, wrong:wrong};
+}
+function tkArrStats(){
+  var total=EARR.length, done=0, correct=0, wrong=[];
+  EARR.forEach(function(Q,ai){
+    if(tkHas(eArrAns,ai)){ done++; if(eArrAns[ai]===true)correct++; else wrong.push({n:"Câu "+(39+ai), c:tkText(Q.o[Q.c])}); }
+  });
+  return {kind:"graded", total:total, done:done, correct:correct, wrong:wrong};
+}
+function tkWordStats(){
+  var total=EWORD.length, done=0, correct=0, wrong=[];
+  EWORD.forEach(function(W,wi){
+    if(tkHas(eWordDone,wi)){ done++; if(eWordDone[wi]===true)correct++; else wrong.push({n:"Câu "+(43+wi), c:W.a}); }
+  });
+  return {kind:"graded", total:total, done:done, correct:correct, wrong:wrong};
+}
+
+var TK_SUBJ={ ls:"Lịch sử & Địa lí", g:"Giáo dục công dân", t:"Tin học", e:"Tiếng Anh", m:"Toán" };
+var TK_ERR={ ls:{view:"errors", goFn:"go"}, g:{view:"gerrors", goFn:"goG"}, t:{view:"terrors", goFn:"goT"}, e:{view:"eerrors", goFn:"goE"}, m:{view:"merrors", goFn:"goM"} };
+var TK_SECTIONS=[
+ {subj:"ls", sec:"flash", label:"Thẻ nhớ", view:"v-flash", stats:tkFlashStats("FLASH","knownCards")},
+ {subj:"ls", sec:"mcq", label:"Trắc nghiệm", view:"v-mcq", stats:tkMcqStats("MCQ","mcqAns")},
+ {subj:"ls", sec:"ds", label:"Đúng – Sai", view:"v-ds", stats:tkDsStats("DS","dsPick","dsDone")},
+ {subj:"ls", sec:"short", label:"Tính toán", view:"v-short", stats:tkShortStats("SHORT","shortDone")},
+ {subj:"ls", sec:"essay", label:"Tự luận", view:"v-essay", stats:tkKnownStats("ESSAYS","essayKnown","câu")},
+ {subj:"g", sec:"flash", label:"Thẻ nhớ", view:"v-gflash", stats:tkFlashStats("GFLASH","gKnown")},
+ {subj:"g", sec:"mcq", label:"Trắc nghiệm", view:"v-gmcq", stats:tkMcqStats("GMCQ","gMcqAns")},
+ {subj:"g", sec:"ds", label:"Đúng – Sai", view:"v-gds", stats:tkDsStats("GDS","gDsPick","gDsDone")},
+ {subj:"g", sec:"essay", label:"Tự luận", view:"v-gessay", stats:tkKnownStats("GESSAYS","gEssayKnown","câu")},
+ {subj:"t", sec:"flash", label:"Thẻ nhớ", view:"v-tflash", stats:tkFlashStats("TFLASH","tKnown")},
+ {subj:"t", sec:"mcq", label:"Trắc nghiệm", view:"v-tmcq", stats:tkMcqStats("TMCQ","tMcqAns")},
+ {subj:"t", sec:"ds", label:"Đúng – Sai", view:"v-tds", stats:tkDsStats("TDS","tDsPick","tDsDone")},
+ {subj:"t", sec:"essay", label:"Tự luận", view:"v-tessay", stats:tkKnownStats("TESSAYS","tEssayKnown","câu")},
+ {subj:"e", sec:"flash", label:"Thẻ nhớ", view:"v-eflash", stats:tkFlashStats("EFLASH","eKnown")},
+ {subj:"e", sec:"mcq", label:"Trắc nghiệm", view:"v-emcq", stats:tkMcqStats("EMCQ","eMcqAns")},
+ {subj:"e", sec:"read", label:"Đọc hiểu", view:"v-eread", stats:tkReadStats},
+ {subj:"e", sec:"arr", label:"Sắp xếp đoạn văn", view:"v-ewrite", anchor:"eArrList", zone:"#eArrList", stats:tkArrStats},
+ {subj:"e", sec:"word", label:"Chia dạng từ", view:"v-ewrite", anchor:"eWordList", zone:"#eWordList", stats:tkWordStats},
+ {subj:"e", sec:"rewrite", label:"Viết lại câu", view:"v-ewrite", anchor:"eRewriteList", zone:"#eRewriteList", stats:tkKnownStats("EREWRITE","eRewriteKnown","câu")},
+ {subj:"e", sec:"speak", label:"Luyện nói", view:"v-espeak", stats:tkKnownStats("ESPEAK","eSpeakDone","chủ đề")},
+ {subj:"m", sec:"flash", label:"Thẻ nhớ", view:"v-mflash", stats:tkFlashStats("MFLASH","mKnown")},
+ {subj:"m", sec:"mcq", label:"Trắc nghiệm", view:"v-mmcq", stats:tkMcqStats("MMCQ","mMcqAns")},
+ {subj:"m", sec:"ds", label:"Đúng – Sai", view:"v-mds", stats:tkDsStats("MDS","mDsPick","mDsDone")},
+ {subj:"m", sec:"short", label:"Trả lời ngắn", view:"v-mshort", stats:tkShortStats("MSHORT","mShortDone")},
+ {subj:"m", sec:"essay", label:"Tự luận", view:"v-messay", stats:tkKnownStats("MESSAYS","mEssayKnown","câu")}
+];
+function tkIsComplete(st){ return st.total>0 && st.done>=st.total; }
+function tkKey(sec){ return sec.subj+"|"+sec.sec; }
+
+/* ---- Lưu & hiển thị dòng tổng kết gần nhất ở màn hình chính mỗi môn ---- */
+function tkSaveStore(){ try{ localStorage.setItem(TK_KEY, JSON.stringify(tkStore)); }catch(e){} }
+function tkRenderHomeLines(){
+  Object.keys(TK_SUBJ).forEach(function(subj){
+    var el=document.getElementById("tkHome-"+subj); if(!el)return;
+    var best=null;
+    Object.keys(tkStore).forEach(function(k){ var r=tkStore[k]; if(r&&r.subj===subj&&(!best||r.ts>best.ts))best=r; });
+    if(!best){ el.style.display="none"; el.innerHTML=""; return; }
+    var txt;
+    if(best.point!=null) txt="📋 Tổng kết gần nhất: <b>"+best.label+"</b> — <b>"+best.point+" điểm</b> (đúng "+best.correct+"/"+best.total+" câu) · "+tkFmtDT(best.ts);
+    else if(best.kind==="flash") txt="📋 Tổng kết gần nhất: <b>"+best.label+"</b> — thuộc <b>"+best.correct+"/"+best.total+"</b> thẻ ("+best.pct+"%) · "+tkFmtDT(best.ts);
+    else if(best.kind==="known") txt="📋 Tổng kết gần nhất: <b>"+best.label+"</b> — đã thuộc <b>"+best.correct+"/"+best.total+"</b> ("+best.pct+"%) · "+tkFmtDT(best.ts);
+    else txt="📋 Tổng kết gần nhất: <b>"+best.label+"</b> — đúng <b>"+best.correct+"/"+best.total+"</b> câu ("+best.pct+"%) · "+tkFmtDT(best.ts);
+    el.innerHTML=txt; el.style.display="block";
+  });
+}
+(function(){
+  var map={ ls:"progMsg", g:"gProgMsg", t:"tProgMsg", e:"eProgMsg", m:"mProgMsg" };
+  Object.keys(map).forEach(function(subj){
+    var msg=document.getElementById(map[subj]); if(!msg||!msg.parentNode)return;
+    var p=document.createElement("p"); p.className="tkHome"; p.id="tkHome-"+subj; p.style.display="none";
+    msg.parentNode.appendChild(p);
+  });
+})();
+
+/* ---- Dựng nội dung popup ---- */
+function tkShowModel(m){
+  /* m: {subjLabel,label,complete,ts,dur,big,line1,pct,wrong,missing,kind,unit,hasErr,subj} */
+  tkOpen=true;
+  document.getElementById("tkTitle").textContent="📋 Tổng kết — "+m.subjLabel+" · "+m.label;
+  document.getElementById("tkWhen").textContent=(m.complete?"Hoàn thành lúc ":"Đang làm dở — cập nhật lúc ")+tkFmtDT(m.ts);
+  document.getElementById("tkBig").textContent=m.big;
+  document.getElementById("tkLine").textContent=m.line1;
+  var durEl=document.getElementById("tkDur");
+  if(m.dur!=null&&m.dur>0){ durEl.textContent="⏱ Thời gian làm: "+tkFmtDur(m.dur); durEl.style.display="block"; } else durEl.style.display="none";
+  document.getElementById("tkCmt").textContent=m.complete? tkComment(m.pct) : "Cháu đang làm dở phần này — đây là tiến độ hiện tại để cha mẹ theo dõi.";
+  var h="";
+  if(m.wrong&&m.wrong.length){
+    h+='<p class="tkListH">'+(m.kind==="flash"?"Thẻ chưa thuộc:":"Các câu sai cần ôn lại:")+'</p>';
+    m.wrong.forEach(function(w){ h+='<p class="tkItem">'+w.n+(w.c?' — đáp án đúng: <b>'+w.c+'</b>':"")+'</p>'; });
+  }
+  if(m.missing&&m.missing.length){
+    h+='<p class="tkListH">'+(m.kind==="known"?"Chưa thuộc:":"Chưa thuộc:")+'</p>';
+    m.missing.forEach(function(w){ h+='<p class="tkItem">'+w.n+'</p>'; });
+  }
+  if(m.complete&&!(m.wrong&&m.wrong.length)&&!(m.missing&&m.missing.length)){
+    h+='<p style="text-align:center;font-weight:800;font-size:17px;margin:12px 0 2px">'+(m.kind==="flash"?"Thuộc hết tất cả các thẻ 🎉":m.kind==="known"?"Đã thuộc tất cả 🎉":"Đúng tất cả 🎉")+'</p>';
+  }
+  document.getElementById("tkList").innerHTML=h;
+  var errBtn=document.getElementById("tkErrBtn");
+  if(m.hasErr&&m.wrong&&m.wrong.length){ errBtn.style.display="block"; tkErrTarget=TK_ERR[m.subj]; } else { errBtn.style.display="none"; tkErrTarget=null; }
+  document.getElementById("tkOverlay").style.display="flex";
+}
+function tkModelFromStats(sec, st, o){
+  var pct=st.total? Math.round(st.correct/st.total*100):0;
+  var line1, missing=null;
+  if(st.kind==="flash") line1="Thuộc "+st.correct+"/"+st.total+" thẻ · Chưa thuộc "+st.wrong.length+" · Chưa xem "+(st.total-st.done);
+  else if(st.kind==="known"){ line1="Đã "+(sec.sec==="speak"?"luyện":"thuộc")+" "+st.done+"/"+st.total+" "+st.unit+" · Chưa thuộc "+(st.total-st.done)+" "+st.unit; missing=st.missing; }
+  else line1="Đúng "+st.correct+"/"+st.total+" câu · Sai "+(st.wrongPick!=null?st.wrongPick:st.wrong.length)+" · Chưa làm "+(st.total-st.done);
+  return { subj:sec.subj, subjLabel:TK_SUBJ[sec.subj], label:sec.label, complete:!!o.complete, ts:o.ts||Date.now(), dur:(o.dur!=null?o.dur:null),
+    big:pct+"%", pct:pct, line1:line1, wrong:st.wrong, missing:missing, kind:st.kind, hasErr:(st.kind==="graded") };
+}
+function tkModelFromRec(sec, rec){
+  var line1;
+  if(rec.kind==="flash") line1="Thuộc "+rec.correct+"/"+rec.total+" thẻ · Chưa thuộc "+(rec.wrong?rec.wrong.length:0)+" · Chưa xem "+(rec.total-(rec.done||0));
+  else if(rec.kind==="known") line1="Đã thuộc "+rec.correct+"/"+rec.total+" · Chưa thuộc "+(rec.total-rec.correct);
+  else if(rec.point!=null) line1="Đúng "+rec.correct+"/"+rec.total+" câu · Sai "+(rec.wrongPick!=null?rec.wrongPick:(rec.wrong?rec.wrong.length:0))+" · Chưa làm "+(rec.total-(rec.done||0));
+  else line1="Đúng "+rec.correct+"/"+rec.total+" câu · Sai "+(rec.wrong?rec.wrong.length:0)+" · Chưa làm "+(rec.total-(rec.done||0));
+  return { subj:rec.subj, subjLabel:TK_SUBJ[rec.subj], label:rec.label, complete:true, ts:rec.ts, dur:(rec.dur!=null?rec.dur:null),
+    big:(rec.point!=null? rec.point+" điểm" : rec.pct+"%"), pct:rec.pct, line1:line1, wrong:rec.wrong||[], missing:rec.missing||null, kind:rec.kind, hasErr:(rec.kind==="graded"||rec.point!=null) };
+}
+function tkClose(){ tkOpen=false; document.getElementById("tkOverlay").style.display="none"; }
+document.getElementById("tkCloseBtn").addEventListener("click",tkClose);
+document.getElementById("tkOverlay").addEventListener("click",function(e){ if(e.target===this)tkClose(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&tkOpen)tkClose(); });
+document.getElementById("tkErrBtn").addEventListener("click",function(){
+  var t=tkErrTarget; tkClose();
+  if(t&&typeof window[t.goFn]==="function") window[t.goFn](t.view);
+});
+
+/* ---- Hoàn thành một phần: lưu tổng kết + tự hiện popup ---- */
+function tkCompleteSection(sec, st, dur){
+  var pct=st.total? Math.round(st.correct/st.total*100):0;
+  var rec={ subj:sec.subj, sec:sec.sec, label:sec.label, kind:st.kind, correct:st.correct, total:st.total, done:st.done, pct:pct,
+    dur:(dur!=null?dur:null), ts:Date.now(), wrong:st.wrong||[], missing:st.missing||[] };
+  tkStore[tkKey(sec)]=rec; tkSaveStore(); tkRenderHomeLines();
+  if(!tkOpen) tkShowModel(tkModelFromRec(sec, rec));
+}
+function tkCheckSubject(subj){
+  TK_SECTIONS.forEach(function(sec){
+    if(sec.subj!==subj)return;
+    var key=tkKey(sec), st;
+    try{ st=sec.stats(); }catch(e){ return; }
+    if(tkIsComplete(st)){
+      if(!tkFired[key]){
+        tkFired[key]=true;
+        var dur=tkStart[key]? Math.round((Date.now()-tkStart[key])/1000) : null;
+        tkCompleteSection(sec, st, dur);
+      }
+    } else if(st.done===0){ delete tkFired[key]; }
+  });
+}
+/* Mốc ban đầu: phần nào đã hoàn thành từ các phiên trước thì không bật popup lại */
+TK_SECTIONS.forEach(function(sec){ try{ if(tkIsComplete(sec.stats())) tkFired[tkKey(sec)]=true; }catch(e){} });
+tkRenderHomeLines();
+
+/* Bọc các hàm cập nhật tiến độ: mọi thao tác làm bài đều đi qua đây */
+(function(){
+  function wrap(name, subj){ var orig=window[name]; if(typeof orig!=="function")return; window[name]=function(){ var r=orig.apply(this,arguments); tkCheckSubject(subj); return r; }; }
+  wrap("updateProgress","ls"); wrap("gUpdateProgress","g"); wrap("tUpdateProgress","t"); wrap("eUpdateProgress","e"); wrap("mUpdateProgress","m");
+})();
+
+/* Đo thời gian: ghi lại lần tương tác đầu tiên trong mỗi phần ở phiên này */
+document.addEventListener("click",function(e){
+  var t=e.target; if(!t||!t.closest)return;
+  var secEl=t.closest("section.view"); if(!secEl)return;
+  TK_SECTIONS.forEach(function(sec){
+    if(sec.view!==secEl.id)return;
+    if(sec.zone&&!t.closest(sec.zone))return;
+    var key=tkKey(sec); if(!tkStart[key])tkStart[key]=Date.now();
+  });
+},true);
+
+/* Nút "📋 Tổng kết" ở đầu mỗi phần — xem tiến độ bất cứ lúc nào */
+function tkShowProgress(sec){
+  var key=tkKey(sec), rec=tkStore[key], st;
+  try{ st=sec.stats(); }catch(e){ return; }
+  if(tkIsComplete(st)&&rec){ tkShowModel(tkModelFromRec(sec, rec)); return; }
+  var dur=tkStart[key]? Math.round((Date.now()-tkStart[key])/1000) : (rec&&rec.dur!=null?rec.dur:null);
+  tkShowModel(tkModelFromStats(sec, st, {complete:tkIsComplete(st), dur:dur, ts:Date.now()}));
+}
+TK_SECTIONS.forEach(function(sec){
+  var btn=document.createElement("button");
+  btn.type="button"; btn.className="btn sec2 small tkBtn"; btn.textContent="📋 Tổng kết";
+  btn.addEventListener("click",function(){ tkShowProgress(sec); });
+  var anchor=sec.anchor? document.getElementById(sec.anchor) : null;
+  if(anchor&&anchor.parentNode){ anchor.parentNode.insertBefore(btn, anchor); return; }
+  var view=document.getElementById(sec.view); if(!view)return;
+  var h2=view.querySelector("h2");
+  if(h2&&h2.nextSibling)view.insertBefore(btn, h2.nextSibling); else view.insertBefore(btn, view.firstChild);
+});
+
+/* ---- Thi thử: popup tổng kết ngay sau khi nộp bài ---- */
+var TK_EXAMS=[
+ { subj:"ls", view:"v-exam", wrapName:"submitExam", limit:900,
+   label:function(){ return "Thi thử "+(examSubject==="geo"?"Địa lí":"Lịch sử"); },
+   secKey:function(){ return "exam-"+examSubject; },
+   recKeys:["ls|exam-his","ls|exam-geo"],
+   qs:function(){ return examQs; }, ans:function(){ return examAns; }, data:function(){ return MCQ; },
+   left:function(){ return examLeft; }, doneFlag:function(){ return examDone; } },
+ { subj:"g", view:"v-gexam", wrapName:"gSubmitExam", limit:900, label:function(){ return "Thi thử"; }, secKey:function(){ return "exam"; }, recKeys:["g|exam"],
+   qs:function(){ return gExamQs; }, ans:function(){ return gExamAns; }, data:function(){ return GMCQ; },
+   left:function(){ return gExamLeft; }, doneFlag:function(){ return gExamDone; } },
+ { subj:"t", view:"v-texam", wrapName:"tSubmitExam", limit:900, label:function(){ return "Thi thử"; }, secKey:function(){ return "exam"; }, recKeys:["t|exam"],
+   qs:function(){ return tExamQs; }, ans:function(){ return tExamAns; }, data:function(){ return TMCQ; },
+   left:function(){ return tExamLeft; }, doneFlag:function(){ return tExamDone; } },
+ { subj:"e", view:"v-eexam", wrapName:"eSubmitExam", limit:1200, label:function(){ return "Thi thử"; }, secKey:function(){ return "exam"; }, recKeys:["e|exam"],
+   qs:function(){ return eExamQs; }, ans:function(){ return eExamAns; }, data:function(){ return EALL; },
+   left:function(){ return eExamLeft; }, doneFlag:function(){ return eExamDone; } },
+ { subj:"m", view:"v-mexam", wrapName:"mSubmitExam", limit:1200, label:function(){ return "Thi thử"; }, secKey:function(){ return "exam"; }, recKeys:["m|exam"],
+   qs:function(){ return mExamQs; }, ans:function(){ return mExamAns; }, data:function(){ return MMCQ; },
+   left:function(){ return mExamLeft; }, doneFlag:function(){ return mExamDone; } }
+];
+function tkExamStats(cfg){
+  var qs=cfg.qs(), ans=cfg.ans(), data=cfg.data(), total=qs.length, done=0, correct=0, wrong=[], wrongPick=0;
+  qs.forEach(function(qi,pos){
+    var Q=data[qi]; if(!Q)return;
+    if(tkHas(ans,qi)){ done++; if(ans[qi]===Q.c)correct++; else { wrongPick++; wrong.push({n:"Câu "+(pos+1), c:tkText(Q.o[Q.c])}); } }
+    else wrong.push({n:"Câu "+(pos+1)+" (chưa làm)", c:tkText(Q.o[Q.c])});
+  });
+  return {kind:"graded", total:total, done:done, correct:correct, wrong:wrong, wrongPick:wrongPick};
+}
+function tkExamFinish(cfg){
+  var st=tkExamStats(cfg); if(!st.total)return;
+  var point=(st.correct/st.total*10).toFixed(1).replace(".",",");
+  var dur=Math.max(0, cfg.limit-Math.max(cfg.left(),0));
+  var rec={ subj:cfg.subj, sec:cfg.secKey(), label:cfg.label(), kind:"graded", correct:st.correct, total:st.total, done:st.done, wrongPick:st.wrongPick,
+    pct:Math.round(st.correct/st.total*100), point:point, dur:dur, ts:Date.now(), wrong:st.wrong, missing:[] };
+  tkStore[cfg.subj+"|"+cfg.secKey()]=rec; tkSaveStore(); tkRenderHomeLines();
+  /* Chờ màn hình kết quả cuộn tới nơi rồi mới hiện popup, đóng popup là thấy kết quả */
+  setTimeout(function(){ if(!tkOpen) tkShowModel(tkModelFromRec({subj:cfg.subj}, rec)); },550);
+}
+var tkExamSeen={};
+TK_EXAMS.forEach(function(cfg){
+  var orig=window[cfg.wrapName]; if(typeof orig!=="function")return;
+  window[cfg.wrapName]=function(auto){
+    var r=orig.apply(this,arguments);
+    var qs=cfg.qs();
+    if(cfg.doneFlag()&&qs&&qs.length&&tkExamSeen[cfg.wrapName]!==qs){ tkExamSeen[cfg.wrapName]=qs; tkExamFinish(cfg); }
+    return r;
+  };
+});
+/* Nút Tổng kết ở phần Thi thử: đang thi thì xem tiến độ, chưa thi thì xem lần gần nhất */
+TK_EXAMS.forEach(function(cfg){
+  var view=document.getElementById(cfg.view); if(!view)return;
+  var btn=document.createElement("button");
+  btn.type="button"; btn.className="btn sec2 small tkBtn"; btn.textContent="📋 Tổng kết";
+  btn.addEventListener("click",function(){
+    var qs=cfg.qs();
+    if(qs&&qs.length&&!cfg.doneFlag()){
+      var st=tkExamStats(cfg);
+      var fakeSec={subj:cfg.subj, sec:cfg.secKey(), label:cfg.label()+" (đang thi)"};
+      tkShowModel(tkModelFromStats(fakeSec, st, {complete:false, dur:Math.max(0,cfg.limit-Math.max(cfg.left(),0)), ts:Date.now()}));
+      return;
+    }
+    var best=null;
+    cfg.recKeys.forEach(function(k){ var r=tkStore[k]; if(r&&(!best||r.ts>best.ts))best=r; });
+    if(best){ tkShowModel(tkModelFromRec({subj:cfg.subj}, best)); return; }
+    var empty={kind:"graded", total:0, done:0, correct:0, wrong:[]};
+    tkShowModel({ subj:cfg.subj, subjLabel:TK_SUBJ[cfg.subj], label:cfg.label(), complete:false, ts:Date.now(), dur:null, big:"—", pct:0,
+      line1:"Cháu chưa nộp bài thi thử nào trong các lần gần đây.", wrong:[], missing:null, kind:"graded", hasErr:false });
+  });
+  var h2=view.querySelector("h2");
+  if(h2&&h2.nextSibling)view.insertBefore(btn, h2.nextSibling); else view.insertBefore(btn, view.firstChild);
+});
+</script>
 </body>
 </html>
