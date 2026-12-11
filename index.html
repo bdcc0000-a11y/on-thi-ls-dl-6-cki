@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Ôn thi Lớp 6 — Cuối kì I · Lịch sử &amp; Địa lí · GDCD · Tin học · Tiếng Anh · Toán</title>
+<title>Ôn thi Lớp 6 — Cuối kì I · Lịch sử &amp; Địa lí · GDCD · Tin học · Tiếng Anh · Toán · Khoa học tự nhiên · Công nghệ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -15,12 +15,13 @@
   --terra:#c0532a; --terra-bg:#fdeee6; --geo-bg:#e3f2ec; --ok:#12805c; --ok-bg:#dff5ea;
   --bad:#c62828; --bad-bg:#fde8e8; --violet:#5b4bc4; --gdc-bg:#ece9ff; --tin:#0369a1; --tin-bg:#e0f2fe; --eng:#be123c; --eng-bg:#ffe4e6; --math:#b45309; --math-bg:#fef3c7;
   --shadow:0 6px 20px rgba(14,60,45,.10);
+  --khtn:#15803d; --khtn-bg:#dcfce7; --cn:#db2777; --cn-bg:#fce7f3;
   --bottom-padding:0px;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0e1d18; --bg2:#12261f; --card:#162e26; --ink:#eaf5ef; --muted:#a7bdb3;
   --line:#2a463b; --teal:#2fbf9a; --teal-d:#7fe3c6; --amber-bg:#3a2c10; --terra-bg:#3a2115; --gdc-bg:#2c2850; --tin:#7dd3fc; --tin-bg:#123043; --eng:#fda4af; --eng-bg:#43192a; --math:#fcd34d; --math-bg:#38300f;
-  --geo-bg:#173a2f; --ok-bg:#14382a; --bad-bg:#3d1a1a; --shadow:0 6px 20px rgba(0,0,0,.35); }
+  --geo-bg:#173a2f; --ok-bg:#14382a; --bad-bg:#3d1a1a; --shadow:0 6px 20px rgba(0,0,0,.35); --khtn:#4ade80; --khtn-bg:#17351f; --cn:#f9a8d4; --cn-bg:#3d1a2c; }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -119,14 +120,20 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
 .subjCard.t .big{color:var(--tin)}
 .subjCard.e .big{color:var(--eng)}
 .subjCard.m .big{color:var(--math)}
+.subjCard.k .big{color:var(--khtn)}
+.subjCard.n .big{color:var(--cn)}
 .tag.gdc{background:var(--gdc-bg);color:var(--violet)}
 .tag.tin{background:var(--tin-bg);color:var(--tin)}
 .tag.eng{background:var(--eng-bg);color:var(--eng)}
 .tag.math{background:var(--math-bg);color:var(--math)}
+.tag.khtn{background:var(--khtn-bg);color:var(--khtn)}
+.tag.cn{background:var(--cn-bg);color:var(--cn)}
 #gNav .navbtn.on{border-color:var(--violet);background:var(--gdc-bg);color:var(--violet)}
 #tNav .navbtn.on{border-color:var(--tin);background:var(--tin-bg);color:var(--tin)}
 #eNav .navbtn.on{border-color:var(--eng);background:var(--eng-bg);color:var(--eng)}
 #mNav .navbtn.on{border-color:var(--math);background:var(--math-bg);color:var(--math)}
+#kNav .navbtn.on{border-color:var(--khtn);background:var(--khtn-bg);color:var(--khtn)}
+#nNav .navbtn.on{border-color:var(--cn);background:var(--cn-bg);color:var(--cn)}
 .teach{margin-top:12px;border:2px solid var(--amber);background:var(--amber-bg);border-radius:14px;padding:14px 14px 12px;font-size:16.5px;line-height:1.55}
 .teach h4{margin:0 0 8px;font-size:18.5px;font-weight:900}
 .teach p{margin:6px 0}
@@ -186,6 +193,22 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
         <div class="row"><span style="font-weight:800">Tiến độ</span><span class="big" id="landMPct">0%</span></div>
         <div class="bar"><i id="landMBar"></i></div>
         <button class="btn" style="width:100%;margin-top:12px;background:var(--math)" onclick="enterSubject('toan')">Vào ôn Toán →</button>
+      </div>
+      <div class="subjCard k">
+        <div class="subjIc">🔬</div>
+        <h3>Khoa học tự nhiên</h3>
+        <p>Vật lí (Bài 7, 8, 40) · Hóa học (Bài 9, 10, 11) · Sinh học (Bài 22, 23, 24, 26, 27). Học bài, 18 thẻ nhớ, 26 trắc nghiệm, Đúng–Sai, trả lời ngắn, tự luận và thi thử.</p>
+        <div class="row"><span style="font-weight:800">Tiến độ</span><span class="big" id="landKPct">0%</span></div>
+        <div class="bar"><i id="landKBar"></i></div>
+        <button class="btn" style="width:100%;margin-top:12px;background:var(--khtn)" onclick="enterSubject('khtn')">Vào ôn Khoa học tự nhiên →</button>
+      </div>
+      <div class="subjCard n">
+        <div class="subjIc">🏠</div>
+        <h3>Công nghệ</h3>
+        <p>Bài 1–5: Nhà ở · Xây dựng nhà ở · Ngôi nhà thông minh · Thực phẩm và dinh dưỡng · Bảo quản và chế biến thực phẩm. Học bài, 14 thẻ nhớ, 20 trắc nghiệm, Đúng–Sai, tự luận và thi thử.</p>
+        <div class="row"><span style="font-weight:800">Tiến độ</span><span class="big" id="landNPct">0%</span></div>
+        <div class="bar"><i id="landNBar"></i></div>
+        <button class="btn" style="width:100%;margin-top:12px;background:var(--cn)" onclick="enterSubject('congnghe')">Vào ôn Công nghệ →</button>
       </div>
     </div>
   </section>
@@ -316,6 +339,57 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <button class="navbtn" data-mv="messay"><span class="ic">📝</span>Tự luận</button>
     <button class="navbtn" data-mv="mexam"><span class="ic">⏱</span>Thi thử</button>
     <button class="navbtn" data-mv="merrors"><span class="ic">📕</span>Sổ lỗi sai</button>
+  </nav>
+  </div>
+
+  <div id="kChrome" style="display:none">
+  <div style="margin-top:14px"><button class="btn sec2 small" onclick="goSubjects()">← Chọn môn khác</button> <b style="font-size:18px">🔬 Khoa học tự nhiên</b></div>
+  <div class="progressBox">
+    <div class="row"><span style="font-weight:800">Tiến độ ôn tập KHTN của con</span><span class="big" id="kProgPct" style="color:var(--khtn)">0%</span></div>
+    <div class="bar"><i id="kProgBar" style="background:linear-gradient(90deg,var(--khtn),#4ade80)"></i></div>
+    <div class="stats">
+      <div class="stat"><b id="kStCard">0/18</b><span>Thẻ nhớ đã thuộc</span></div>
+      <div class="stat"><b id="kStMcq">0/26</b><span>Trắc nghiệm đúng</span></div>
+      <div class="stat"><b id="kStErr">0</b><span>Câu trong sổ lỗi sai</span></div>
+    </div>
+    <p style="margin:10px 0 0;font-size:14px;color:var(--muted)" id="kProgMsg">Bắt đầu bằng “Học bài” để nắm ý chính, rồi lật thẻ nhớ nhé!</p>
+  </div>
+
+  <nav class="navgrid" id="kNav" aria-label="Mục ôn tập Khoa học tự nhiên">
+    <button class="navbtn on" data-kv="khome"><span class="ic">🏠</span>Trang chính</button>
+    <button class="navbtn" data-kv="klearn"><span class="ic">📖</span>Học bài</button>
+    <button class="navbtn" data-kv="kflash"><span class="ic">🃏</span>Thẻ nhớ</button>
+    <button class="navbtn" data-kv="kmcq"><span class="ic">✅</span>Trắc nghiệm</button>
+    <button class="navbtn" data-kv="kds"><span class="ic">⚖️</span>Đúng – Sai</button>
+    <button class="navbtn" data-kv="kshort"><span class="ic">🔢</span>Trả lời ngắn</button>
+    <button class="navbtn" data-kv="kessay"><span class="ic">✍️</span>Tự luận</button>
+    <button class="navbtn" data-kv="kexam"><span class="ic">⏱</span>Thi thử</button>
+    <button class="navbtn" data-kv="kerrors"><span class="ic">📕</span>Sổ lỗi sai</button>
+  </nav>
+  </div>
+
+  <div id="nChrome" style="display:none">
+  <div style="margin-top:14px"><button class="btn sec2 small" onclick="goSubjects()">← Chọn môn khác</button> <b style="font-size:18px">🏠 Công nghệ</b></div>
+  <div class="progressBox">
+    <div class="row"><span style="font-weight:800">Tiến độ ôn tập Công nghệ của con</span><span class="big" id="nProgPct" style="color:var(--cn)">0%</span></div>
+    <div class="bar"><i id="nProgBar" style="background:linear-gradient(90deg,var(--cn),#f472b6)"></i></div>
+    <div class="stats">
+      <div class="stat"><b id="nStCard">0/14</b><span>Thẻ nhớ đã thuộc</span></div>
+      <div class="stat"><b id="nStMcq">0/20</b><span>Trắc nghiệm đúng</span></div>
+      <div class="stat"><b id="nStErr">0</b><span>Câu trong sổ lỗi sai</span></div>
+    </div>
+    <p style="margin:10px 0 0;font-size:14px;color:var(--muted)" id="nProgMsg">Bắt đầu bằng “Học bài” để nắm ý chính, rồi lật thẻ nhớ nhé!</p>
+  </div>
+
+  <nav class="navgrid" id="nNav" aria-label="Mục ôn tập Công nghệ">
+    <button class="navbtn on" data-nv="nhome"><span class="ic">🏠</span>Trang chính</button>
+    <button class="navbtn" data-nv="nlearn"><span class="ic">📖</span>Học bài</button>
+    <button class="navbtn" data-nv="nflash"><span class="ic">🃏</span>Thẻ nhớ</button>
+    <button class="navbtn" data-nv="nmcq"><span class="ic">✅</span>Trắc nghiệm</button>
+    <button class="navbtn" data-nv="nds"><span class="ic">⚖️</span>Đúng – Sai</button>
+    <button class="navbtn" data-nv="nessay"><span class="ic">✍️</span>Tự luận</button>
+    <button class="navbtn" data-nv="nexam"><span class="ic">⏱</span>Thi thử</button>
+    <button class="navbtn" data-nv="nerrors"><span class="ic">📕</span>Sổ lỗi sai</button>
   </nav>
   </div>
 
@@ -788,7 +862,186 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="btnrow"><button class="btn sec2 small" id="mBtnClearErr">Xoá sổ, bắt đầu lại</button></div>
   </section>
 
-  <footer>Ôn tập theo Hướng dẫn ôn tập cuối HK I 2026–2027 · Trường THCS Nha Trang · Môn Lịch sử và Địa lí 6, môn Giáo dục công dân 6, môn Tin học 6, môn Tiếng Anh 6 và môn Toán 6.<br>Tiến độ của từng môn được lưu riêng trên máy này — mở lại là học tiếp được ngay.</footer>
+  <!-- KHTN HOME -->
+  <section class="view" id="v-khome">
+    <h2 class="sec" style="margin-top:16px">🔬 Khoa học tự nhiên — Lộ trình 3 chặng</h2>
+    <div class="plan">
+      <div class="step"><div class="n" style="background:var(--khtn)">1</div><div><b>Chặng 1 · Nắm ý chính (Học bài + Thẻ nhớ)</b><p>Đọc tóm tắt 10 bài của cả 3 phần Vật lí – Hóa học – Sinh học, lật thẻ nhớ cho đến khi bấm “Đã thuộc” hết 18 thẻ.</p></div></div>
+      <div class="step"><div class="n" style="background:var(--khtn)">2</div><div><b>Chặng 2 · Luyện theo dạng đề (Trắc nghiệm · Đúng–Sai · Trả lời ngắn · Tự luận)</b><p>Làm từng câu, sai ở đâu cô dạy lại ở đó kèm mẹo nhớ. Câu sai tự chui vào “Sổ lỗi sai KHTN” để ôn lại.</p></div></div>
+      <div class="step"><div class="n" style="background:var(--khtn)">3</div><div><b>Chặng 3 · Thi thử bấm giờ</b><p>Làm đề thi thử 20 câu trong 20 phút như thi thật. Trước ngày thi, chỉ cần ôn lại Sổ lỗi sai + 14 câu tự luận là đủ tự tin.</p></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin:0 0 6px">📌 Phạm vi thi (theo Hướng dẫn ôn tập KHTN 6 cuối HK I 2026–2027 của trường, 04/12/2026)</h3>
+      <p style="margin:4px 0;font-size:15.5px"><b>Vật lí:</b> Bài 7 Đo thời gian · Bài 8 Đo nhiệt độ · Bài 40 Lực.</p>
+      <p style="margin:4px 0;font-size:15.5px"><b>Hóa học:</b> Bài 9 Sự đa dạng của chất · Bài 10 Các thể của chất và sự chuyển thể · Bài 11 Oxygen – Không khí.</p>
+      <p style="margin:4px 0;font-size:15.5px"><b>Sinh học:</b> Bài 22 Cơ thể sinh vật · Bài 23 Tổ chức cơ thể đa bào · Bài 24 Thực hành quan sát · Bài 26 Khóa lưỡng phân · Bài 27 Vi khuẩn.</p>
+      <p style="margin:4px 0;font-size:15.5px"><b>Dạng đề:</b> 26 câu trắc nghiệm · 5 nhóm Đúng–Sai · 10 câu trả lời ngắn · 14 câu tự luận.</p>
+      <div class="btnrow"><button class="btn" style="background:var(--khtn)" onclick="goK('klearn')">Bắt đầu học bài →</button><button class="btn sec2" onclick="goK('kexam')">Thi thử ngay</button></div>
+    </div>
+  </section>
+
+  <!-- KHTN LEARN -->
+  <section class="view" id="v-klearn">
+    <h2 class="sec">📖 KHTN — Học bài: tóm tắt 10 bài trọng tâm</h2>
+    <p class="sub">Đọc kĩ từng bài, nhớ dòng “Mẹo nhớ nhanh” ở cuối mỗi bài — đó là ý chắc chắn có trong đề.</p>
+    <div id="kLessons"></div>
+  </section>
+
+  <!-- KHTN FLASH -->
+  <section class="view" id="v-kflash">
+    <h2 class="sec">🃏 KHTN — Thẻ nhớ: chạm để lật thẻ</h2>
+    <p class="sub">Thẻ <span id="kFlashIdx">1</span>/18 · Đã thuộc: <b id="kFlashKnown">0</b> thẻ. Lật thẻ xem đáp án, rồi tự chấm mình trung thực nhé!</p>
+    <div class="flash"><div class="flashInner" id="kFlashInner" role="button" tabindex="0" aria-label="Lật thẻ nhớ Khoa học tự nhiên">
+      <div class="face front"><div class="q" id="kFlashQ"></div><div class="hint">👆 Chạm vào thẻ để xem đáp án</div></div>
+      <div class="face back"><div class="a" id="kFlashA"></div><div class="hint">Chạm để lật lại mặt trước</div></div>
+    </div></div>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn warn" id="kBtnNotKnow" style="flex:1">😅 Chưa thuộc</button>
+      <button class="btn" id="kBtnKnow" style="flex:1;background:var(--khtn)">🎉 Đã thuộc!</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn sec2 small" id="kBtnPrevCard">← Thẻ trước</button>
+      <button class="btn sec2 small" id="kBtnNextCard">Thẻ sau →</button>
+      <button class="btn sec2 small" id="kBtnShuffleCard">🔀 Xáo thẻ</button>
+    </div>
+  </section>
+
+  <!-- KHTN MCQ -->
+  <section class="view" id="v-kmcq">
+    <h2 class="sec">✅ KHTN — Trắc nghiệm: 26 câu (Vật lí 8 · Hóa học 8 · Sinh học 10)</h2>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
+    <div class="btnrow"><button class="btn small" style="background:var(--khtn)" id="kBtnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="kBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="kMcqScore"></span></div>
+    <div id="kMcqList"></div>
+  </section>
+
+  <!-- KHTN DS -->
+  <section class="view" id="v-kds">
+    <h2 class="sec">⚖️ KHTN — Đúng – Sai: 5 câu × 4 ý</h2>
+    <p class="sub">Đọc kĩ từng ý, chọn Đúng/Sai rồi bấm Kiểm tra. Thấy các chữ “tất cả”, “chỉ”, số liệu phần trăm bị đảo ngược thì phải cảnh giác — đó thường là bẫy Sai.</p>
+    <div id="kDsList"></div>
+  </section>
+
+  <!-- KHTN SHORT -->
+  <section class="view" id="v-kshort">
+    <h2 class="sec">🔢 KHTN — Trả lời ngắn: 10 câu</h2>
+    <p class="sub">Chỉ nhập <b>số</b> (không kèm đơn vị), giống cách ghi đáp án trong bài thi.</p>
+    <div id="kShortList"></div>
+  </section>
+
+  <!-- KHTN ESSAY -->
+  <section class="view" id="v-kessay">
+    <h2 class="sec">✍️ KHTN — Tự luận: 14 câu có dàn ý mẫu</h2>
+    <p class="sub">Mở dàn ý ra học thuộc từng ý gạch đầu dòng. Học xong câu nào, bấm “Đã thuộc” cho câu đó.</p>
+    <div id="kEssayList"></div>
+  </section>
+
+  <!-- KHTN EXAM -->
+  <section class="view" id="v-kexam">
+    <h2 class="sec">⏱ KHTN — Thi thử: 20 câu · 20 phút</h2>
+    <p class="sub">20 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 26 câu KHTN (cả Vật lí, Hóa học và Sinh học). Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <div id="kExamIntro"><button class="btn" id="kBtnStartExam" style="width:100%;background:var(--khtn)">▶ Bắt đầu thi thử</button></div>
+    <div id="kExamBody" style="display:none">
+      <div class="timer" id="kExamTimer">20:00</div>
+      <div id="kExamList"></div>
+      <button class="btn" id="kBtnSubmitExam" style="width:100%;background:var(--khtn)">Nộp bài</button>
+    </div>
+    <div id="kExamResult"></div>
+  </section>
+
+  <!-- KHTN ERRORS -->
+  <section class="view" id="v-kerrors">
+    <h2 class="sec">📕 Sổ lỗi sai KHTN của con</h2>
+    <p class="sub">Mọi câu KHTN con từng làm sai đều nằm ở đây. Trước ngày thi chỉ cần ôn lại sổ này là “vá” hết lỗ hổng.</p>
+    <div id="kErrList"></div>
+    <div class="btnrow"><button class="btn sec2 small" id="kBtnClearErr">Xoá sổ, bắt đầu lại</button></div>
+  </section>
+
+  <!-- CÔNG NGHỆ HOME -->
+  <section class="view" id="v-nhome">
+    <h2 class="sec" style="margin-top:16px">🏠 Công nghệ — Lộ trình 3 chặng</h2>
+    <div class="plan">
+      <div class="step"><div class="n" style="background:var(--cn)">1</div><div><b>Chặng 1 · Nắm ý chính (Học bài + Thẻ nhớ)</b><p>Đọc tóm tắt 5 bài, lật thẻ nhớ cho đến khi bấm “Đã thuộc” hết 14 thẻ.</p></div></div>
+      <div class="step"><div class="n" style="background:var(--cn)">2</div><div><b>Chặng 2 · Luyện theo dạng đề (Trắc nghiệm · Đúng–Sai · Tự luận)</b><p>Làm từng câu, sai ở đâu cô dạy lại ở đó kèm mẹo nhớ. Câu sai tự chui vào “Sổ lỗi sai Công nghệ” để ôn lại.</p></div></div>
+      <div class="step"><div class="n" style="background:var(--cn)">3</div><div><b>Chặng 3 · Thi thử bấm giờ</b><p>Làm đề thi thử 15 câu trong 15 phút như thi thật. Trước ngày thi, chỉ cần ôn lại Sổ lỗi sai + 4 câu tự luận là đủ tự tin.</p></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin:0 0 6px">📌 Phạm vi thi (theo Hướng dẫn ôn tập Công nghệ 6 cuối HK I 2026–2027 của trường, 04/12/2026 — giới hạn đến tuần 14)</h3>
+      <p style="margin:4px 0;font-size:15.5px"><b>Nội dung:</b> Bài 1 Khái quát về nhà ở · Bài 2 Xây dựng nhà ở · Bài 3 Ngôi nhà thông minh · Bài 4 Thực phẩm và dinh dưỡng · Bài 5 Phương pháp bảo quản và chế biến thực phẩm.</p>
+      <p style="margin:4px 0;font-size:15.5px"><b>Dạng đề:</b> 20 câu trắc nghiệm · 4 nhóm Đúng–Sai · 4 câu tự luận.</p>
+      <div class="btnrow"><button class="btn" style="background:var(--cn)" onclick="goN('nlearn')">Bắt đầu học bài →</button><button class="btn sec2" onclick="goN('nexam')">Thi thử ngay</button></div>
+    </div>
+  </section>
+
+  <!-- CÔNG NGHỆ LEARN -->
+  <section class="view" id="v-nlearn">
+    <h2 class="sec">📖 Công nghệ — Học bài: tóm tắt 5 bài trọng tâm</h2>
+    <p class="sub">Đọc kĩ từng bài, nhớ dòng “Mẹo nhớ nhanh” ở cuối mỗi bài — đó là ý chắc chắn có trong đề.</p>
+    <div id="nLessons"></div>
+  </section>
+
+  <!-- CÔNG NGHỆ FLASH -->
+  <section class="view" id="v-nflash">
+    <h2 class="sec">🃏 Công nghệ — Thẻ nhớ: chạm để lật thẻ</h2>
+    <p class="sub">Thẻ <span id="nFlashIdx">1</span>/14 · Đã thuộc: <b id="nFlashKnown">0</b> thẻ. Lật thẻ xem đáp án, rồi tự chấm mình trung thực nhé!</p>
+    <div class="flash"><div class="flashInner" id="nFlashInner" role="button" tabindex="0" aria-label="Lật thẻ nhớ Công nghệ">
+      <div class="face front"><div class="q" id="nFlashQ"></div><div class="hint">👆 Chạm vào thẻ để xem đáp án</div></div>
+      <div class="face back"><div class="a" id="nFlashA"></div><div class="hint">Chạm để lật lại mặt trước</div></div>
+    </div></div>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn warn" id="nBtnNotKnow" style="flex:1">😅 Chưa thuộc</button>
+      <button class="btn" id="nBtnKnow" style="flex:1;background:var(--cn)">🎉 Đã thuộc!</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn sec2 small" id="nBtnPrevCard">← Thẻ trước</button>
+      <button class="btn sec2 small" id="nBtnNextCard">Thẻ sau →</button>
+      <button class="btn sec2 small" id="nBtnShuffleCard">🔀 Xáo thẻ</button>
+    </div>
+  </section>
+
+  <!-- CÔNG NGHỆ MCQ -->
+  <section class="view" id="v-nmcq">
+    <h2 class="sec">✅ Công nghệ — Trắc nghiệm: 20 câu (nguyên văn đề cương)</h2>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
+    <div class="btnrow"><button class="btn small" style="background:var(--cn)" id="nBtnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="nBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="nMcqScore"></span></div>
+    <div id="nMcqList"></div>
+  </section>
+
+  <!-- CÔNG NGHỆ DS -->
+  <section class="view" id="v-nds">
+    <h2 class="sec">⚖️ Công nghệ — Đúng – Sai: 4 câu tình huống × 4 ý</h2>
+    <p class="sub">Đọc kĩ tình huống, chọn Đúng/Sai cho từng ý a, b, c, d rồi bấm Kiểm tra. Ý nào rủ rê làm việc mất vệ sinh, mất an toàn (dùng chung dao thớt sống – chín, dầu chiên lại, công khai mã khóa cửa) thì ý đó thường là SAI.</p>
+    <div id="nDsList"></div>
+  </section>
+
+  <!-- CÔNG NGHỆ ESSAY -->
+  <section class="view" id="v-nessay">
+    <h2 class="sec">✍️ Công nghệ — Tự luận: 4 câu có dàn ý mẫu</h2>
+    <p class="sub">Mở dàn ý ra học thuộc từng ý gạch đầu dòng — dàn ý lấy đúng theo “Hướng dẫn trả lời” trong đề cương. Học xong câu nào, bấm “Đã thuộc” cho câu đó.</p>
+    <div id="nEssayList"></div>
+  </section>
+
+  <!-- CÔNG NGHỆ EXAM -->
+  <section class="view" id="v-nexam">
+    <h2 class="sec">⏱ Công nghệ — Thi thử: 15 câu · 15 phút</h2>
+    <p class="sub">15 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 20 câu Công nghệ. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <div id="nExamIntro"><button class="btn" id="nBtnStartExam" style="width:100%;background:var(--cn)">▶ Bắt đầu thi thử</button></div>
+    <div id="nExamBody" style="display:none">
+      <div class="timer" id="nExamTimer">15:00</div>
+      <div id="nExamList"></div>
+      <button class="btn" id="nBtnSubmitExam" style="width:100%;background:var(--cn)">Nộp bài</button>
+    </div>
+    <div id="nExamResult"></div>
+  </section>
+
+  <!-- CÔNG NGHỆ ERRORS -->
+  <section class="view" id="v-nerrors">
+    <h2 class="sec">📕 Sổ lỗi sai Công nghệ của con</h2>
+    <p class="sub">Mọi câu Công nghệ con từng làm sai đều nằm ở đây. Trước ngày thi chỉ cần ôn lại sổ này là “vá” hết lỗ hổng.</p>
+    <div id="nErrList"></div>
+    <div class="btnrow"><button class="btn sec2 small" id="nBtnClearErr">Xoá sổ, bắt đầu lại</button></div>
+  </section>
+
+  <footer>Ôn tập theo Hướng dẫn ôn tập cuối HK I 2026–2027 · Trường THCS Nha Trang · Môn Lịch sử và Địa lí 6, môn Giáo dục công dân 6, môn Tin học 6, môn Tiếng Anh 6, môn Toán 6, môn Khoa học tự nhiên 6 và môn Công nghệ 6.<br>Tiến độ của từng môn được lưu riêng trên máy này — mở lại là học tiếp được ngay.</footer>
 </div>
 
 <div class="stickybar" id="stickyBar" style="display:none">
@@ -1281,7 +1534,9 @@ function enterSubject(s){
   $("tinChrome").style.display = s==="tinhoc" ? "block" : "none";
   $("anhChrome").style.display = s==="anh" ? "block" : "none";
   $("mathChrome").style.display = s==="toan" ? "block" : "none";
-  if(s==="lsdl"){ go("home"); updateProgress(); } else if(s==="gdcd"){ goG("ghome"); } else if(s==="tinhoc"){ goT("thome"); } else if(s==="toan"){ goM("mhome"); } else { goE("ehome"); }
+  $("kChrome").style.display = s==="khtn" ? "block" : "none";
+  $("nChrome").style.display = s==="congnghe" ? "block" : "none";
+  if(s==="lsdl"){ go("home"); updateProgress(); } else if(s==="gdcd"){ goG("ghome"); } else if(s==="tinhoc"){ goT("thome"); } else if(s==="toan"){ goM("mhome"); } else if(s==="khtn"){ goK("khome"); } else if(s==="congnghe"){ goN("nhome"); } else { goE("ehome"); }
 }
 function goSubjects(){
   if(typeof _saveScrollNow==="function")_saveScrollNow();
@@ -1292,13 +1547,17 @@ function goSubjects(){
   $("tinChrome").style.display="none";
   $("anhChrome").style.display="none";
   $("mathChrome").style.display="none";
-  go("subjects"); updateProgress(); gUpdateProgress(); tUpdateProgress(); eUpdateProgress(); mUpdateProgress();
+  $("kChrome").style.display="none";
+  $("nChrome").style.display="none";
+  go("subjects"); updateProgress(); gUpdateProgress(); tUpdateProgress(); eUpdateProgress(); mUpdateProgress(); if(window.kUpdateProgress)kUpdateProgress(); if(window.nUpdateProgress)nUpdateProgress();
 }
 function goCur(mode){
   if(currentSubject==="gdcd"){ goG("g"+mode); }
   else if(currentSubject==="tinhoc"){ goT("t"+mode); }
   else if(currentSubject==="toan"){ goM("m"+mode); }
   else if(currentSubject==="anh"){ goE("e"+mode); }
+  else if(currentSubject==="khtn"){ goK("k"+mode); }
+  else if(currentSubject==="congnghe"){ goN("n"+mode); }
   else if(currentSubject==="lsdl"){ go(mode); }
   else { goSubjects(); }
 }
@@ -4231,6 +4490,859 @@ mRenderErrs(); mUpdateProgress();
   });
 })();
 </script>
+<script>
+/* ============ DỮ LIỆU KHOA HỌC TỰ NHIÊN (theo Hướng dẫn ôn tập KHTN 6 CKI 2026–2027, THCS Nha Trang) ============ */
+var KLESSONS=[
+ {t:"Bài 7 · Đo thời gian (Vật lí)",pts:["Trong hệ đơn vị đo lường hợp pháp của nước ta, đơn vị đo thời gian cơ bản là <b>giây (s)</b>. Ngoài ra còn có phút, giờ, ngày, tháng, năm, thế kỉ…","Đổi đơn vị phải thuộc lòng: <b>1 giờ = 60 phút = 3600 giây</b> · 1 ngày = 24 giờ · 1 thế kỉ = 100 năm · 1 năm = 12 tháng.","<b>Dụng cụ đo thời gian là đồng hồ</b>: đồng hồ bấm giây, đồng hồ đeo tay, đồng hồ quả lắc, đồng hồ treo tường…","Khi đo thời gian, cần chọn đồng hồ có giới hạn đo và độ chia nhỏ nhất phù hợp với khoảng thời gian cần đo."],mem:"💡 1 giờ = 3600 giây vì 60 phút × 60 giây. Đơn vị cơ bản của thời gian là GIÂY."},
+ {t:"Bài 8 · Đo nhiệt độ (Vật lí)",pts:["<b>Nhiệt độ là số đo độ nóng, lạnh của vật.</b> Cảm giác nóng – lạnh của tay chỉ là tương đối, không cho số đo chính xác.","Dụng cụ đo nhiệt độ là <b>nhiệt kế</b>, chế tạo dựa trên <b>sự nở vì nhiệt của chất lỏng</b>.","Thang <b>Celsius (°C)</b>: nước đá đang tan <b>0°C</b>, hơi nước đang sôi <b>100°C</b>. Đây là đơn vị thường dùng ở Việt Nam.","Thang <b>Fahrenheit (°F)</b>: nước đá đang tan <b>32°F</b>, hơi nước đang sôi <b>212°F</b>. Đơn vị đo nhiệt độ trong hệ SI là <b>Kelvin (K)</b>.","Công thức đổi: <b>°F = °C × 1,8 + 32</b>.","Đo nhiệt độ cơ thể bằng nhiệt kế y tế thủy ngân: vẩy mạnh cho cột thủy ngân xuống dưới 35°C, đặt bầu nhiệt kế vào nách, giữ khoảng 3 phút rồi đọc kết quả. Thao tác sai hay gặp: không vẩy nhiệt kế trước khi đo, lấy ra đọc quá sớm, đặt lệch bầu nhiệt kế."],mem:"💡 °C thì 0–100, °F thì 32–212. Đổi °C sang °F: “nhân 1,8 rồi cộng 32”."},
+ {t:"Bài 40 · Lực (Vật lí)",pts:["<b>Lực là tác dụng đẩy hoặc kéo của vật này lên vật khác.</b> Ví dụ: tay đẩy xe, chân đá bóng, nam châm hút đinh sắt.","Lực tác dụng lên vật có thể gây ra: <b>thay đổi tốc độ</b>, <b>thay đổi hướng chuyển động</b> và <b>làm vật biến dạng</b> — nhiều khi cả ba xảy ra cùng lúc, như khi đá quả bóng: bóng vừa méo đi vừa bay lên.","<b>Lực tiếp xúc</b>: xuất hiện khi vật gây ra lực có sự tiếp xúc với vật chịu lực. Ví dụ: tay nâng hộp, chân đá bóng, người kéo dây co.","<b>Lực không tiếp xúc</b>: xuất hiện khi vật gây ra lực không tiếp xúc với vật chịu lực. Ví dụ: nam châm hút đinh sắt ở gần, Trái Đất hút quả táo rơi (lực hút của Trái Đất), hai nam châm đẩy nhau.","Khi ném bóng tennis vào tường: bóng tác dụng lực làm tường <b>biến dạng</b> (dù rất ít, khó thấy) nhưng <b>không</b> làm tường thay đổi chuyển động — tường vẫn đứng yên."],mem:"💡 Chạm vào nhau mới truyền lực = tiếp xúc; hút hay đẩy từ xa = không tiếp xúc. Tường bị bóng đập chỉ biến dạng, không hề chuyển động."},
+ {t:"Bài 9 · Sự đa dạng của chất (Hóa học)",pts:["Phân biệt <b>vật thể</b> và <b>chất</b>: vật thể là những vật cụ thể quanh ta (dây điện, cái bàn, vỏ cách điện); chất là thành phần cấu tạo nên vật thể (đồng, cao su, gỗ, nhựa…).","Vật thể tự nhiên: núi đá, cây xanh, con sông. Vật thể nhân tạo: bàn học, xe đạp, quyển sách. Còn có vật sống và vật không sống.","<b>Tính chất vật lí</b>: màu sắc, mùi, vị, trạng thái (rắn/lỏng/khí), tính tan trong nước, nhiệt độ nóng chảy, nhiệt độ sôi… — quan sát, đo được mà chất không biến thành chất khác. Ví dụ đường: màu trắng, tan trong nước, là chất rắn ở nhiệt độ phòng.","<b>Tính chất hóa học</b>: khả năng biến đổi thành chất khác. Ví dụ: đường cháy trong oxygen tạo thành khí carbon dioxide và nước; sắt bị gỉ; oxygen làm sắt gỉ và tác dụng với than tạo CO₂.","Quá trình có biến đổi chất (lên men, thiu, cháy khét) là biến đổi hóa học; làm đông đá chỉ đổi thể, không tạo chất mới."],mem:"💡 “Biến thành chất KHÁC” là tính chất hóa học; “nhìn – ngửi – đo được” là tính chất vật lí."},
+ {t:"Bài 10 · Các thể của chất và sự chuyển thể (Hóa học)",pts:["<b>Thể rắn</b>: có hình dạng cố định, rất khó nén. Ví dụ: đá, sắt, gỗ, muối ăn.","<b>Thể lỏng</b>: có hình dạng của vật chứa nó, khó bị nén, có khả năng chảy. Ví dụ: nước, dầu ăn, sữa.","<b>Thể khí</b>: không có hình dạng cố định, lan tỏa chiếm hết vật chứa, dễ bị nén. Ví dụ: không khí, oxygen, hơi nước.","<b>Nóng chảy</b>: rắn → lỏng (sáp nến chảy khi đốt nến). <b>Đông đặc</b>: lỏng → rắn (nước thành đá trong tủ lạnh).","<b>Bay hơi</b>: lỏng → khí, xảy ra trên bề mặt (cốc nước để ngoài nắng cạn dần). <b>Sôi</b> là sự bay hơi xảy ra cả trong lòng chất lỏng. <b>Ngưng tụ</b>: khí → lỏng (sương đọng trên lá cây)."],mem:"💡 Rắn giữ hình, lỏng theo khuôn, khí lan tỏa. Nóng chảy – đông đặc là cặp ngược nhau; bay hơi – ngưng tụ cũng vậy."},
+ {t:"Bài 11 · Oxygen – Không khí (Hóa học)",pts:["Thành phần không khí theo thể tích: <b>nitrogen 78% · oxygen 21% · các khí khác khoảng 1%</b> (carbon dioxide, hơi nước…). Đừng đọc ngược hai số này!","<b>Oxygen</b> ở điều kiện thường là chất khí, không màu, không mùi, <b>ít tan trong nước, nặng hơn không khí</b>; cần thiết cho sự hô hấp và duy trì sự cháy. Que đóm còn tàn đỏ đưa vào lọ oxygen sẽ bùng cháy.","Vai trò của các chất trong không khí: oxygen cho hô hấp của người, động vật và sự cháy; carbon dioxide cho quang hợp của cây xanh; nitrogen là nguồn đạm cho cây; hơi nước tạo mây, mưa.","<b>Ô nhiễm không khí</b>: khi thành phần không khí thay đổi theo hướng có hại cho con người, sinh vật và môi trường. Nguyên nhân: khói xe, khí thải nhà máy, đốt rác…","Biện pháp hạn chế ô nhiễm: dùng phương tiện giao thông công cộng, trồng nhiều cây xanh, không đốt rác, xử lí khí thải trước khi thải ra môi trường.","Cảnh giác: đốt than trong phòng kín làm oxygen giảm dần, lửa tắt và sinh khí CO gây ngộ độc rất nguy hiểm."],mem:"💡 78 – 21 – 1: Nitrogen “anh cả” 78%, Oxygen 21% duy trì sự cháy và hô hấp."},
+ {t:"Bài 22 · Cơ thể sinh vật (Sinh học)",pts:["<b>Cơ thể sống</b> thực hiện được các hoạt động sống: trao đổi chất, sinh trưởng (lớn lên), sinh sản, cảm ứng… Chiếc xe máy di chuyển được và tốn nhiên liệu nhưng không sinh trưởng, không sinh sản, không trao đổi chất nên <b>không phải</b> cơ thể sống.","<b>Cơ thể đơn bào</b>: cấu tạo từ <b>một tế bào duy nhất</b>; mọi hoạt động sống (trao đổi chất, lớn lên, sinh sản) diễn ra ngay trong tế bào đó. Ví dụ: trùng roi xanh, trùng biến hình, vi khuẩn, tảo lục đơn bào.","<b>Cơ thể đa bào</b>: cấu tạo từ <b>nhiều tế bào</b> phối hợp hoạt động. Ví dụ: cây cà chua, con ếch, con người."],mem:"💡 Đơn bào = một tế bào “làm hết mọi việc”; đa bào = nhiều tế bào chia việc nhau làm."},
+ {t:"Bài 23 + 24 · Tổ chức cơ thể đa bào & thực hành quan sát (Sinh học)",pts:["<b>Mô</b>: tập hợp một nhóm tế bào giống nhau về hình dạng và cùng thực hiện một chức năng nhất định. Ví dụ: mô biểu bì lá, mô cơ, mô thần kinh.","<b>Cơ quan</b>: tập hợp nhiều mô cùng phối hợp thực hiện một chức năng. Ví dụ: lá cây (mô biểu bì + mô mềm + mô dẫn cùng làm quang hợp), tim, dạ dày.","<b>Hệ cơ quan</b>: tập hợp một số cơ quan cùng hoạt động để thực hiện một chức năng nhất định. Ví dụ: hệ tiêu hóa, hệ tuần hoàn; ở thực vật có hệ chồi và hệ rễ.","<b>Cơ thể</b>: cấp tổ chức sống hoàn chỉnh, thực hiện đầy đủ các quá trình sống cơ bản.","Thứ tự các cấp tổ chức: <b>Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể</b>. Ví dụ cây xanh: tế bào mạch rây → mô dẫn → thân cây → hệ chồi → cây phượng.","Bài thực hành: quan sát và mô tả cơ thể đơn bào (trùng roi, trùng biến hình…) và cơ quan thực vật, hệ cơ quan của cơ thể người."],mem:"💡 Nhớ chuỗi 5 cấp: Tế bào – Mô – Cơ quan – Hệ cơ quan – Cơ thể, như xếp tháp từ nhỏ lên lớn."},
+ {t:"Bài 26 · Khóa lưỡng phân (Sinh học)",pts:["<b>Khóa lưỡng phân</b> là cách phân loại sinh vật dựa trên <b>một đôi đặc điểm đối lập</b> để phân chia chúng thành hai nhóm.","<b>Nguyên tắc</b>: từ một tập hợp các đối tượng ban đầu, mỗi bước tách thành hai nhóm có những đặc điểm đối lập nhau; sau mỗi lần tách được hai nhóm nhỏ hơn và khác nhau, cứ thế cho đến khi xác định được từng sinh vật.","Đặc điểm dùng để tách nhóm phải <b>rõ ràng, đối lập thật sự và dễ quan sát</b>. Với nhóm cây bàng – con gà – cá rô phi – con ếch, cặp tách đầu tiên rõ nhất là: <b>có khả năng di chuyển / không có khả năng di chuyển</b>.","<b>Ý nghĩa</b>: giúp xác định vị trí phân loại của loài một cách thuận lợi; khóa lưỡng phân là khóa phân loại phổ biến nhất."],mem:"💡 “Lưỡng phân” = mỗi bước chia ĐÔI theo một cặp đặc điểm NGƯỢC nhau (có / không có)."},
+ {t:"Bài 27 · Vi khuẩn (Sinh học)",pts:["<b>Vi khuẩn</b> là sinh vật <b>đơn bào</b>, kích thước hiển vi (chỉ quan sát được dưới kính hiển vi), tế bào thuộc nhóm <b>nhân sơ</b> — chưa có màng nhân, nhân chưa hoàn chỉnh. Không phải loài vi khuẩn nào cũng có roi để di chuyển.","<b>Vai trò có lợi</b>: phân giải xác sinh vật chết và chất thải hữu cơ thành chất vô cơ, làm sạch môi trường và tạo nguồn dinh dưỡng cho cây trồng; vi khuẩn lactic lên men tạo vị chua cho dưa muối, sữa chua — môi trường acid còn ức chế vi khuẩn gây thối; vi khuẩn cố định đạm trong phân vi sinh giúp đất phì nhiêu.","<b>Tác hại</b>: một số vi khuẩn gây bệnh cho người, vật nuôi, cây trồng và làm hư hỏng thực phẩm.","<b>Phòng, chống bệnh do vi khuẩn</b>: giữ vệ sinh cá nhân và môi trường, rửa tay thường xuyên, ăn chín uống sôi, bảo quản thực phẩm đúng cách, tiêm vắc-xin phòng bệnh."],mem:"💡 Vi khuẩn “nhỏ mà hai mặt”: vừa giúp phân giải, lên men, vừa có thể gây bệnh. Nhớ: đơn bào – nhân sơ – hiển vi."}
+];
+var KFLASH=[
+ ["Đơn vị đo thời gian cơ bản trong hệ đo lường của nước ta là gì?","Giây (s)."],
+ ["1 giờ bằng bao nhiêu phút, bao nhiêu giây?","1 giờ = 60 phút = 3600 giây."],
+ ["Nhiệt độ là gì? Đo nhiệt độ bằng dụng cụ nào?","Nhiệt độ là số đo độ nóng, lạnh của vật. Đo bằng nhiệt kế."],
+ ["Thang Celsius: nước đá đang tan và hơi nước đang sôi là bao nhiêu độ?","Nước đá đang tan: 0°C · Hơi nước đang sôi: 100°C."],
+ ["Thang Fahrenheit: nước đá đang tan và hơi nước đang sôi là bao nhiêu độ?","Nước đá đang tan: 32°F · Hơi nước đang sôi: 212°F."],
+ ["Công thức đổi nhiệt độ từ °C sang °F?","°F = °C × 1,8 + 32."],
+ ["Lực là gì?","Lực là tác dụng đẩy hoặc kéo của vật này lên vật khác."],
+ ["Lực tác dụng lên vật gây ra những kết quả nào?","Thay đổi tốc độ, thay đổi hướng chuyển động và làm vật biến dạng."],
+ ["Lực tiếp xúc là gì? Cho ví dụ.","Lực xuất hiện khi vật gây lực có tiếp xúc với vật chịu lực. Ví dụ: tay đẩy xe, chân đá bóng."],
+ ["Lực không tiếp xúc là gì? Cho ví dụ.","Lực xuất hiện khi vật gây lực không tiếp xúc với vật chịu lực. Ví dụ: nam châm hút đinh sắt, Trái Đất hút quả táo."],
+ ["Tính chất vật lí khác tính chất hóa học ở điểm nào?","Tính chất vật lí: quan sát, đo được, chất không đổi. Tính chất hóa học: khả năng biến đổi thành chất khác."],
+ ["Nêu đặc điểm hình dạng và khả năng nén của chất ở thể rắn.","Thể rắn: hình dạng cố định, rất khó nén."],
+ ["Kể tên các sự chuyển thể cơ bản.","Nóng chảy, đông đặc, bay hơi (gồm sự sôi), ngưng tụ."],
+ ["Không khí gồm những thành phần nào theo thể tích?","Nitrogen 78% · Oxygen 21% · Khí khác (carbon dioxide, hơi nước…) khoảng 1%."],
+ ["Cơ thể đơn bào khác cơ thể đa bào ở điểm nào?","Đơn bào: cấu tạo từ 1 tế bào, mọi hoạt động sống diễn ra trong tế bào đó. Đa bào: nhiều tế bào phối hợp hoạt động."],
+ ["Nêu thứ tự các cấp tổ chức của cơ thể đa bào.","Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể."],
+ ["Khóa lưỡng phân dựa trên nguyên tắc nào?","Dựa trên một đôi đặc điểm đối lập, mỗi bước tách tập hợp thành hai nhóm nhỏ hơn, khác nhau."],
+ ["Vi khuẩn có đặc điểm cấu tạo gì nổi bật?","Sinh vật đơn bào, kích thước hiển vi, tế bào nhân sơ (chưa có màng nhân)."]
+];
+var KMCQ=[
+ {b:"Vật lí",q:"Đơn vị đo thời gian trong hệ thống đo lường chính thức ở nước ta là",o:["tuần","ngày","giây","giờ"],c:2,e:"Đơn vị đo thời gian cơ bản trong hệ đo lường chính thức ở nước ta là giây (s). Tuần, ngày, giờ cũng là đơn vị thời gian nhưng không phải đơn vị cơ bản."},
+ {b:"Vật lí",q:"Dụng cụ đo thời gian là",o:["cân","thước","đồng hồ","lực kế"],c:2,e:"Đo thời gian dùng đồng hồ (bấm giây, đeo tay, quả lắc…). Cân đo khối lượng, thước đo độ dài, lực kế đo lực."},
+ {b:"Vật lí",q:"Đơn vị đo nhiệt độ trong hệ SI là gì?",o:["°F","°C","Kelvin (kí hiệu K)","°F và °C"],c:2,e:"Trong hệ SI, đơn vị đo nhiệt độ là Kelvin (kí hiệu K). °C là đơn vị thường dùng ở Việt Nam, °F dùng ở một số nước khác."},
+ {b:"Vật lí",q:"Đơn vị đo nhiệt độ thường dùng ở Việt Nam là gì?",o:["°F","°C","Kelvin (kí hiệu K)","°F và °C"],c:1,e:"Ở Việt Nam, nhiệt độ thường được đo bằng độ C (thang Celsius): nước đá tan 0°C, hơi nước sôi 100°C."},
+ {b:"Vật lí",q:"Một quả bóng nằm yên được tác dụng một lực đẩy, khẳng định nào sau đây đúng?",o:["Quả bóng chỉ bị biến đổi chuyển động","Quả bóng chỉ bị biến đổi hình dạng","Quả bóng vừa bị biến đổi hình dạng, vừa bị biến đổi chuyển động","Quả bóng không bị biến đổi"],c:2,e:"Khi bị đẩy (như bị đá), quả bóng vừa bị nén méo trong khoảnh khắc (biến đổi hình dạng) vừa bắt đầu chuyển động (biến đổi chuyển động) — cả hai kết quả cùng xảy ra."},
+ {b:"Vật lí",q:"Phát biểu nào sau đây là không đúng? Ném mạnh một quả bóng tennis vào mặt tường phẳng: Lực mà quả bóng tác dụng vào mặt tường",o:["làm mặt tường bị biến dạng","làm biến đổi chuyển động của mặt tường","không làm mặt tường biến dạng","vừa làm mặt tường bị biến dạng, vừa làm biến đổi chuyển động của mặt tường"],c:1,e:"Phát biểu KHÔNG đúng là B: quả bóng đập vào tường chỉ làm tường biến dạng (rất ít, khó nhìn thấy) chứ KHÔNG làm tường biến đổi chuyển động — bức tường vẫn đứng yên tại chỗ. Vì vậy ý D (vừa biến dạng vừa biến đổi chuyển động) cũng sai theo cùng lí do, nhưng đáp án của đề là B — ý trực tiếp khẳng định tường bị biến đổi chuyển động."},
+ {b:"Vật lí",q:"Nguyên tắc nào dưới đây được sử dụng để chế tạo nhiệt kế thường dùng?",o:["Dãn nở vì nhiệt của chất lỏng","Dãn nở vì nhiệt của chất khí","Thay đổi màu sắc của vật theo nhiệt độ","Hiện tượng nóng chảy của các chất"],c:0,e:"Nhiệt kế thường dùng hoạt động nhờ sự dãn nở vì nhiệt của chất lỏng (thủy ngân hoặc rượu màu): nóng thì cột chất lỏng dâng lên, lạnh thì hạ xuống."},
+ {b:"Vật lí",q:"Một người đang ở ngoài trời nắng gắt bước vào phòng có bật điều hòa ở mức 26°C thì thấy rất mát, trong khi người đang ở sẵn trong phòng lại thấy bình thường. Điều này cho thấy",o:["Nhiệt độ trong phòng tự động giảm xuống khi có người mới vào","Cảm giác nóng, lạnh của cơ thể chỉ mang tính tương đối, không xác định chính xác nhiệt độ","Nhiệt độ 26°C là quá lạnh đối với con người","Điều hòa hoạt động không ổn định"],c:1,e:"Cùng một nhiệt độ 26°C mà hai người cảm nhận khác nhau — chứng tỏ cảm giác nóng, lạnh chỉ mang tính tương đối. Muốn biết nhiệt độ chính xác phải dùng nhiệt kế."},
+ {b:"Hóa học",q:"Tính chất nào sau đây là tính chất hóa học của đường?",o:["Tan trong nước","Có màu trắng","Là chất rắn ở nhiệt độ phòng","Khả năng cháy trong oxygen tạo thành khí carbon dioxide và nước"],c:3,e:"Cháy trong oxygen tạo thành chất mới (CO₂ và nước) là sự biến đổi thành chất khác → tính chất hóa học. Tan trong nước, màu trắng, trạng thái rắn đều là tính chất vật lí."},
+ {b:"Hóa học",q:"Quá trình nào sau đây không có sự biến đổi chất này thành chất khác?",o:["Làm đông đá","Sữa chua lên men","Cơm nguội bị thiu","Trứng rán bị cháy khét"],c:0,e:"Làm đông đá chỉ là sự chuyển thể của nước (lỏng → rắn), không tạo chất mới. Lên men, thiu, cháy khét đều tạo ra chất mới."},
+ {b:"Hóa học",q:"Hãy phân biệt vật thể và chất trong các từ sau của câu: “Dây điện được làm bằng đồng, vỏ cách điện làm bằng cao su.”",o:["Chất là đồng, cao su; Vật thể là dây điện, vỏ cách điện","Chất là dây điện, cao su; Vật thể là đồng, vỏ cách điện","Chất là đồng, vỏ cách điện; Vật thể là dây điện, cao su","Chất là đồng, dây điện; Vật thể là cao su, vỏ cách điện"],c:0,e:"Đồng và cao su là các chất (thành phần cấu tạo). Dây điện và vỏ cách điện là những vật cụ thể → vật thể."},
+ {b:"Hóa học",q:"Trong các trường hợp dưới đây, trường hợp nào liên quan đến sự bay hơi?",o:["Đưa nước vào trong tủ lạnh để làm đá","Miếng bơ để bên ngoài tủ lạnh sau một thời gian bị chảy lỏng","Cốc nước bị cạn dần khi để ngoài trời nắng","Sương đọng trên lá cây"],c:2,e:"Cốc nước cạn dần vì nước bay hơi (lỏng → khí). Làm đá là đông đặc, bơ chảy là nóng chảy, sương đọng là ngưng tụ."},
+ {b:"Hóa học",q:"Phát biểu nào dưới đây là đúng khi nói về những đặc điểm của chất ở thể rắn?",o:["Có hình dạng của vật chứa nó, dễ bị nén","Có hình dạng cố định, dễ bị nén","Có hình dạng của phần vật chứa nó, dễ lan tỏa trong không gian","Có hình dạng cố định, rất khó nén"],c:3,e:"Chất ở thể rắn có hình dạng cố định và rất khó nén. Hình dạng theo vật chứa là của thể lỏng và thể khí; dễ bị nén là của thể khí."},
+ {b:"Hóa học",q:"Khi đốt nến, ta thấy cây nến tỏa nhiệt làm sáp nến chảy dần trên thân cây nến. Quá trình chuyển thể này được gọi là",o:["quá trình nóng chảy","quá trình bay hơi","quá trình đông đặc","quá trình ngưng tụ"],c:0,e:"Sáp nến từ thể rắn chuyển sang thể lỏng gọi là sự nóng chảy."},
+ {b:"Hóa học",q:"Trong các tính chất sau, có bao nhiêu tính chất hóa học của oxygen? a) Chất khí ở điều kiện thường. b) Nặng hơn không khí. c) Làm sắt bị gỉ. d) Ít tan trong nước. e) Không màu, không mùi. g) Tác dụng với than tạo thành khí carbon dioxide.",o:["2","3","4","5"],c:0,e:"Tính chất hóa học là những tính chất có biến đổi thành chất khác: c) làm sắt bị gỉ và g) tác dụng với than tạo CO₂ → có 2 tính chất hóa học. Các ý còn lại là tính chất vật lí."},
+ {b:"Hóa học",q:"Trong các vật thể sau, nhóm nào gồm các vật thể tự nhiên?",o:["Núi đá, cây xanh, con sông","Bàn học, cây xanh, con sông","Ngôi nhà, quyển sách, hòn đá","Xe đạp, con mèo, cây lúa"],c:0,e:"Núi đá, cây xanh, con sông đều có sẵn trong tự nhiên, không do con người làm ra. Các nhóm còn lại đều lẫn vật thể nhân tạo (bàn học, ngôi nhà, quyển sách, xe đạp)."},
+ {b:"Sinh học",q:"Trong các đối tượng sau, đối tượng nào là cơ thể sống?",o:["Chiếc xe đạp","Hòn đá cuội bên suối","Cây cà chua ngoài vườn","Cái bàn gỗ"],c:2,e:"Cây cà chua thực hiện đầy đủ hoạt động sống: trao đổi chất, sinh trưởng, sinh sản. Xe đạp, hòn đá, bàn gỗ đều là vật không sống."},
+ {b:"Sinh học",q:"Vì sao một chiếc xe máy không được gọi là cơ thể sống dù có thể di chuyển và tiêu thụ nhiên liệu?",o:["Vì xe máy được con người tạo ra từ kim loại và nhựa","Vì xe máy không có khả năng sinh trưởng, sinh sản và trao đổi chất như sinh vật","Vì xe máy không thể di chuyển nếu thiếu người điều khiển","Vì xe máy có kích thước lớn hơn nhiều sinh vật nhỏ"],c:1,e:"Cơ thể sống phải sinh trưởng, sinh sản và trao đổi chất. Xe máy chỉ là máy móc do người chế tạo, không có các hoạt động sống đó."},
+ {b:"Sinh học",q:"Ở cơ thể đơn bào, các hoạt động sống của cơ thể (như trao đổi chất, lớn lên, sinh sản) diễn ra ở đâu?",o:["Ở nhiều cơ quan khác nhau","Ngay bên trong một tế bào duy nhất đó","Ở bên ngoài tế bào","Ở hệ cơ quan tiêu hóa và hô hấp"],c:1,e:"Cơ thể đơn bào chỉ có một tế bào duy nhất nên mọi hoạt động sống đều diễn ra ngay trong tế bào đó — nó không có cơ quan hay hệ cơ quan."},
+ {b:"Sinh học",q:"Điểm khác biệt cơ bản giữa cơ thể đơn bào và cơ thể đa bào là gì?",o:["Cơ thể đơn bào sống dưới nước, cơ thể đa bào sống trên cạn","Cơ thể đơn bào cấu tạo từ một tế bào, cơ thể đa bào cấu tạo từ nhiều tế bào phối hợp hoạt động","Cơ thể đơn bào không thực hiện hô hấp, cơ thể đa bào có hô hấp","Cơ thể đơn bào chỉ có ở thực vật, cơ thể đa bào chỉ có ở động vật"],c:1,e:"Khác biệt cơ bản nằm ở số lượng tế bào cấu tạo: đơn bào = 1 tế bào; đa bào = nhiều tế bào phối hợp hoạt động."},
+ {b:"Sinh học",q:"Tập hợp một nhóm tế bào giống nhau về hình dạng và cùng thực hiện một chức năng nhất định được gọi là gì?",o:["Mô","Cơ quan","Hệ cơ quan","Cơ thể"],c:0,e:"Đó là định nghĩa của mô. Nhiều mô hợp thành cơ quan; nhiều cơ quan hợp thành hệ cơ quan; các hệ cơ quan hợp thành cơ thể."},
+ {b:"Sinh học",q:"Ở cây xoài, lá cây được xếp vào cấp độ cơ quan vì lý do nào sau đây?",o:["Lá chỉ được cấu tạo từ một loại tế bào duy nhất là tế bào biểu bì","Lá do nhiều loại mô (mô biểu bì, mô mềm, mô dẫn...) cùng phối hợp để thực hiện chức năng quang hợp và thoát hơi nước","Lá có khả năng tách khỏi thân cây và phát triển thành cây mới","Lá là cấp độ tổ chức nhỏ nhất trong cơ thể thực vật"],c:1,e:"Lá gồm nhiều loại mô khác nhau cùng phối hợp làm một chức năng → đúng tiêu chuẩn của cấp cơ quan."},
+ {b:"Sinh học",q:"Sắp xếp các cấp độ tổ chức sau đây ở cây xanh theo trình tự từ thấp đến cao: (1) Mô dẫn; (2) Tế bào mạch rây; (3) Cây phượng; (4) Hệ chồi; (5) Thân cây.",o:["(2), (1), (5), (4), (3)","(1), (2), (5), (4), (3)","(2), (5), (1), (4), (3)","(2), (1), (4), (5), (3)"],c:0,e:"Thứ tự đúng: Tế bào mạch rây (2) → Mô dẫn (1) → Thân cây là cơ quan (5) → Hệ chồi (4) → Cây phượng là cơ thể (3)."},
+ {b:"Sinh học",q:"Khi phân loại nhóm sinh vật gồm: cây bàng, con gà, cá rô phi, con ếch, cặp đặc điểm tương phản nào phù hợp và rõ ràng nhất để tách nhóm này ngay ở bước đầu tiên?",o:["Có vảy và không có vảy","Có lông vũ và không có lông vũ","Có khả năng di chuyển và không có khả năng di chuyển","Đẻ trứng và đẻ con"],c:2,e:"Cây bàng không di chuyển được, còn gà, cá rô phi và ếch đều di chuyển được → cặp “có khả năng di chuyển / không có khả năng di chuyển” tách nhóm rõ ràng nhất ngay bước đầu. Các cặp còn lại hoặc không đối lập hết nhóm, hoặc khó quan sát."},
+ {b:"Sinh học",q:"Ở thực vật có hoa, thân cây thực hiện chức năng nào sau đây?",o:["Hấp thụ nước và muối khoáng từ đất","Vận chuyển nước và muối khoáng hòa tan từ rễ lên các bộ phận phía trên của cây","Thực hiện quá trình quang hợp tạo chất dinh dưỡng","Bảo vệ hạt và giúp phát tán hạt đi xa"],c:1,e:"Thân cây vận chuyển nước và muối khoáng từ rễ lên các bộ phận phía trên (và nâng đỡ cây). Hấp thụ nước là việc của rễ; quang hợp chủ yếu ở lá; bảo vệ hạt là việc của quả."},
+ {b:"Sinh học",q:"Vi khuẩn có đặc điểm cấu tạo nào sau đây?",o:["Cơ thể đa bào, tế bào có nhân thực","Cơ thể đơn bào, tế bào nhân sơ (chưa có màng nhân)","Chưa có cấu tạo tế bào, sống kí sinh bắt buộc","Cơ thể đa bào, có lục lạp để quang hợp"],c:1,e:"Vi khuẩn là sinh vật đơn bào, tế bào nhân sơ — chưa có màng nhân bao bọc vật chất di truyền."}
+];
+var KDS=[
+ {b:"Hóa học",t:"Câu Đ–S Hóa học 1 · Không khí và ô nhiễm không khí",txt:"Không khí xung quanh ta ngoài oxygen còn có các thành phần như: carbon dioxide, nitrogen, hơi nước và các khí khác. Không khí có vai trò quan trọng đối với sự sống. Tuy nhiên, các hoạt động sản xuất, giao thông và sinh hoạt của con người có thể làm ô nhiễm môi trường không khí.",items:[["Ở điều kiện thường: Oxygen ở thể lỏng và thể rắn, không mùi, ít tan trong nước và nặng hơn không khí.",0],["Oxygen cần thiết cho sự hô hấp của người và động vật; carbon dioxide cần cho quá trình quang hợp của cây xanh.",1],["Không khí bị ô nhiễm khi thành phần không khí thay đổi theo hướng có hại cho con người và sinh vật, gây ảnh hưởng xấu đến môi trường và sức khỏe.",1],["Để hạn chế ô nhiễm không khí, chúng ta nên tăng cường sử dụng phương tiện giao thông công cộng, trồng nhiều cây xanh, không đốt rác và xử lí khí thải trước khi thải ra môi trường.",1]],e:"Ý a SAI: ở điều kiện thường oxygen ở thể KHÍ (không màu, không mùi, ít tan trong nước, nặng hơn không khí). Ba ý b, c, d đều ĐÚNG."},
+ {b:"Hóa học",t:"Câu Đ–S Hóa học 2 · Oxygen và sự cháy",txt:"Oxygen là thành phần quan trọng của không khí, có ở khắp mọi nơi trên Trái Đất. Trong đời sống hằng ngày, oxygen tham gia vào quá trình hô hấp của con người, động vật, thực vật và quá trình đốt cháy nhiên liệu.",items:[["Oxygen cần thiết cho sự cháy, nếu không có oxygen thì sự cháy không thể xảy ra.",1],["Không khí chứa 21% nitrogen, 78% oxygen về thể tích, còn lại là carbon dioxide, hơi nước, các khí khác.",0],["Cho một que đóm còn tàn đỏ vào một lọ thủy tinh chứa khí oxygen, que đóm sẽ bùng cháy.",1],["Khi đốt than trong phòng đóng kín, ngọn lửa có thể yếu dần rồi tắt do lượng oxygen trong phòng giảm; than cháy không hoàn toàn có thể tạo ra khí carbon monoxide (CO) gây ngộ độc, nguy hiểm đến tính mạng con người.",1]],e:"Ý b SAI vì đọc ngược số liệu: không khí chứa 78% nitrogen và 21% oxygen. Ba ý còn lại ĐÚNG — đặc biệt ý d là cảnh báo an toàn rất quan trọng."},
+ {b:"Hóa học",t:"Câu Đ–S Hóa học 3 · Đèn cồn và oxygen duy trì sự cháy",txt:"Trong tiết học môn Khoa học tự nhiên, học sinh sử dụng đèn cồn để đun nóng chén sứ có chứa đường. Khi ngọn lửa đèn cồn đang cháy, một bạn dùng nắp úp kín lên đèn cồn. Sau một thời gian, ngọn lửa tắt.",items:[["Ở điều kiện thường oxygen ít tan trong nước, nặng hơn không khí.",1],["Trong không khí oxygen chiếm khoảng 4/5 về thể tích.",0],["Khi ngọn lửa đèn cồn đang cháy, oxygen trong không khí tham gia vào quá trình cháy của cồn.",1],["Dùng nắp úp kín lên đèn cồn đang cháy, ngọn lửa tắt do lượng oxygen cung cấp cho sự cháy bị hạn chế. Điều này chứng tỏ oxygen là chất khí duy trì sự cháy.",1]],e:"Ý b SAI: oxygen chỉ chiếm khoảng 1/5 thể tích không khí (21%); khí chiếm 4/5 (78%) là nitrogen. Ba ý còn lại ĐÚNG."},
+ {b:"Sinh học",t:"Câu Đ–S Sinh học 1 · Muối dưa và vi khuẩn lactic",txt:"Trong công nghiệp thực phẩm, lên men nhờ vi khuẩn là phương pháp bảo quản và chế biến rau củ truyền thống rất phổ biến (như muối dưa cải, muối cà).",items:[["Vi khuẩn lactic tham gia vào quá trình lên men tạo vị chua đặc trưng cho dưa muối.",1],["Quá trình muối dưa chỉ có sự tham gia của vi khuẩn gây thối làm hỏng rau củ.",0],["Môi trường axit được tạo ra từ quá trình lên men lactic giúp ức chế các vi khuẩn gây thối, nhờ đó bảo quản rau củ được lâu hơn.",1],["Khi muối dưa cải, nếu cho quá nhiều muối hoặc để dưa ở nơi quá lạnh (dưới 5°C) ngay từ đầu thì dưa sẽ nhanh chua và giòn hơn.",0]],e:"Ý b SAI: muối dưa là nhờ vi khuẩn lactic CÓ LỢI lên men, không phải vi khuẩn gây thối. Ý d SAI: quá nhiều muối hoặc quá lạnh làm vi khuẩn lactic hoạt động yếu, dưa lâu chua, dễ hỏng. Ý a, c ĐÚNG."},
+ {b:"Sinh học",t:"Câu Đ–S Sinh học 2 · Vai trò của vi khuẩn trong tự nhiên",txt:"Vi khuẩn có vai trò vô cùng quan trọng trong tự nhiên và đời sống con người.",items:[["Vi khuẩn giúp phân giải xác sinh vật chết và chất thải hữu cơ thành chất vô cơ.",1],["Tất cả các loài vi khuẩn đều gây hại cho cây trồng và vật nuôi.",0],["Nhờ hoạt động phân giải của vi khuẩn mà môi trường được làm sạch và tạo ra nguồn dinh dưỡng cho cây trồng hấp thụ.",1],["Để tăng độ phì nhiêu cho đất bạc màu, nông dân nên bón thêm phân vi sinh chứa vi khuẩn cố định đạm thay vì lạm dụng phân bón hóa học.",1]],e:"Ý b SAI: chỉ một số vi khuẩn gây hại; rất nhiều vi khuẩn có lợi (phân giải, lên men, cố định đạm). Thấy chữ “tất cả” trong câu về vi khuẩn là phải cảnh giác. Ba ý còn lại ĐÚNG."}
+];
+var KSHORT=[
+ {b:"Vật lí",q:"1 năm có bao nhiêu tháng?",a:12,tol:0,h:"1 năm có 12 tháng. Chỉ ghi số: 12"},
+ {b:"Vật lí",q:"Nhiệt độ phòng học vào một ngày mát mẻ thường ước lượng khoảng 20°C. Nếu tăng thêm 3°C thì nhiệt độ phòng lúc đó là bao nhiêu độ C?",a:23,tol:0,h:"Phép tính: 20 + 3 = 23 (°C)."},
+ {b:"Vật lí",q:"Trong thang nhiệt độ Farenhai, nhiệt độ của hơi nước đang sôi là bao nhiêu độ F?",a:212,tol:0,h:"Hơi nước đang sôi: 100°C tương ứng 212°F."},
+ {b:"Vật lí",q:"Trong thang nhiệt độ Celcius, nhiệt độ của nước đá đang tan là bao nhiêu độ C?",a:0,tol:0,h:"Nước đá đang tan là mốc 0°C của thang Celsius."},
+ {b:"Vật lí",q:"Một nhiệt kế thủy ngân treo tường có thang đo từ -10°C đến 50°C. Khoảng cách từ vạch 0°C đến vạch 10°C được chia làm 5 khoảng bằng nhau. Độ chia nhỏ nhất của nhiệt kế là bao nhiêu độ C?",a:2,tol:0,h:"Từ 0°C đến 10°C chênh nhau 10 độ, chia thành 5 khoảng → mỗi khoảng = 10 ÷ 5 = 2 (°C)."},
+ {b:"Sinh học",q:"Cơ thể đơn bào được cấu tạo từ bao nhiêu tế bào?",a:1,tol:0,h:"Đơn bào nghĩa là cấu tạo từ đúng 1 tế bào duy nhất."},
+ {b:"Sinh học",q:"Trong một giọt nước ao soi dưới kính hiển vi, người ta đếm được: 3 cá thể trùng roi xanh, 2 cá thể trùng biến hình, 1 con rận nước (giáp xác nhỏ có cấu tạo nhiều cơ quan) và 4 tế bào tảo lục đơn bào. Tổng số tế bào cấu tạo nên toàn bộ các cơ thể đơn bào có trong giọt nước ao đó là bao nhiêu?",a:9,tol:0,h:"Chỉ tính các cơ thể ĐƠN BÀO (mỗi cơ thể = 1 tế bào): 3 trùng roi + 2 trùng biến hình + 4 tảo lục = 9. Rận nước là cơ thể đa bào nên không tính."},
+ {b:"Sinh học",q:"Một nhóm học sinh thực hành phân loại các mẫu vật thành 5 cấp độ tổ chức của cơ thể đa bào: (1) cơ tim, (2) hệ tuần hoàn, (3) tế bào hồng cầu, (4) con ếch đồng, (5) tim ếch, (6) dạ dày ếch. Nhóm học sinh trên đã quan sát được mẫu vật thuộc bao nhiêu cấp độ tổ chức khác nhau?",a:5,tol:0,h:"(3) là tế bào, (1) là mô, (5) và (6) là cơ quan, (2) là hệ cơ quan, (4) là cơ thể → đủ cả 5 cấp độ khác nhau."},
+ {b:"Sinh học",q:"Trong 4 nhận định dưới đây về cấu tạo và đặc điểm của vi khuẩn, có bao nhiêu nhận định đúng? (1) Vi khuẩn có kích thước hiển vi nên chỉ quan sát được dưới kính hiển vi. (2) Tế bào vi khuẩn chưa có nhân hoàn chỉnh (thuộc nhóm nhân sơ). (3) Tất cả các loài vi khuẩn đều có roi để di chuyển. (4) Vi khuẩn là những sinh vật đơn bào.",a:3,tol:0,h:"Đúng: (1), (2), (4). Sai: (3) — không phải loài vi khuẩn nào cũng có roi."},
+ {b:"Sinh học",q:"Trong 4 đặc điểm dưới đây, có bao nhiêu đặc điểm phù hợp để dùng làm tiêu chí đối lập phân chia nhóm chim bồ câu và cá vàng trong khóa lưỡng phân? (1) Có lông vũ / Không có lông vũ. (2) Biết bay / Không biết bay. (3) Đẻ trứng / Đẻ con. (4) Sống trên cạn / Sống dưới nước.",a:3,tol:0,h:"Phù hợp: (1), (2), (4) — mỗi cặp đều đối lập thật sự giữa hai loài. (3) không phù hợp vì cả chim bồ câu và cá vàng đều đẻ trứng, không tách nhóm được."}
+];
+var KESSAYS=[
+ {b:"Vật lí",t:"VL 1 · Lực là gì? Cho ví dụ.",pts:["<b>Lực là tác dụng đẩy hoặc kéo của vật này lên vật khác.</b>","Ví dụ về lực đẩy: tay đẩy xe hàng, chân đá quả bóng.","Ví dụ về lực kéo: người kéo dây trong trò kéo co, đầu máy kéo toa tàu.","Ví dụ lực không cần tiếp xúc: nam châm hút đinh sắt."]},
+ {b:"Vật lí",t:"VL 2 · Lực tác dụng lên vật gây ra những kết quả nào? Cho ví dụ minh họa.",pts:["<b>Làm thay đổi tốc độ của vật:</b> xe đạp đang chạy bị phanh thì chậm dần; quả bóng đang nằm yên bị đá thì bay đi.","<b>Làm thay đổi hướng chuyển động của vật:</b> vợt đánh vào quả cầu lông làm cầu đổi hướng bay.","<b>Làm vật biến dạng:</b> tay bóp quả bóng cao su làm bóng méo đi; kéo lò xo làm lò xo dãn ra.","Ba kết quả có thể xảy ra đồng thời: đá quả bóng — bóng vừa biến dạng vừa thay đổi tốc độ và hướng chuyển động."]},
+ {b:"Vật lí",t:"VL 3 · Lực tiếp xúc và lực không tiếp xúc",pts:["<b>a) Lực tiếp xúc</b> là lực xuất hiện khi vật gây ra lực có sự tiếp xúc với vật chịu tác dụng của lực.","Ví dụ lực tiếp xúc: tay đẩy xe, chân đá bóng, người nâng hộp lên.","<b>b) Lực không tiếp xúc</b> là lực xuất hiện khi vật gây ra lực không có sự tiếp xúc với vật chịu tác dụng của lực.","Ví dụ lực không tiếp xúc: nam châm hút đinh sắt ở gần, Trái Đất hút quả táo làm táo rơi xuống, hai cực cùng tên của nam châm đẩy nhau."]},
+ {b:"Vật lí",t:"VL 4 · Chọn nhiệt kế phù hợp (Thủy ngân: -10°C đến 110°C · Rượu: -30°C đến 60°C · Y tế: 34°C đến 42°C)",pts:["<b>a) Đo nhiệt độ cơ thể người → nhiệt kế Y TẾ</b>, vì giới hạn đo 34°C đến 42°C vừa đúng khoảng nhiệt độ cơ thể (khoảng 37°C).","<b>b) Đo nhiệt độ nước sôi → nhiệt kế THỦY NGÂN</b>, vì nước sôi ở 100°C, chỉ nhiệt kế thủy ngân (đến 110°C) mới đo được; nhiệt kế rượu (đến 60°C) và y tế (đến 42°C) đều bị vượt giới hạn.","<b>c) Đo nhiệt độ không khí trong phòng → nhiệt kế RƯỢU</b>, vì nhiệt độ phòng (khoảng 18–30°C) nằm trong khoảng -30°C đến 60°C của nhiệt kế rượu.","Nguyên tắc chọn: nhiệt độ cần đo phải nằm TRONG giới hạn đo của nhiệt kế."]},
+ {b:"Vật lí",t:"VL 5 · Công thức đổi nhiệt độ từ °C sang °F và áp dụng",pts:["<b>a) Công thức:</b> °F = °C × 1,8 + 32.","<b>b) 32°C</b> = 32 × 1,8 + 32 = 57,6 + 32 = <b>89,6°F</b>.","<b>26°C</b> = 26 × 1,8 + 32 = 46,8 + 32 = <b>78,8°F</b>.","<b>18°C</b> = 18 × 1,8 + 32 = 32,4 + 32 = <b>64,4°F</b>.","Mẹo làm: nhân trước, cộng sau — đừng cộng 32 rồi mới nhân."]},
+ {b:"Hóa học",t:"Hóa 1 · Trình bày vai trò của các chất trong không khí đối với tự nhiên",pts:["<b>Oxygen:</b> cần thiết cho sự hô hấp của người, động vật, thực vật và duy trì sự cháy.","<b>Carbon dioxide:</b> cần cho quá trình quang hợp của cây xanh, giúp cây tạo chất hữu cơ và nhả oxygen.","<b>Nitrogen:</b> chiếm phần lớn thể tích không khí; là nguồn cung cấp đạm cho cây trồng (nhờ vi khuẩn cố định đạm và hiện tượng sấm sét).","<b>Hơi nước và các khí khác:</b> hơi nước tạo nên mây, mưa, điều hòa độ ẩm; lớp không khí còn bảo vệ Trái Đất khỏi các tia có hại và sự va chạm của thiên thạch."]},
+ {b:"Hóa học",t:"Hóa 2 · Ví dụ về chất ở thể rắn, thể lỏng, thể khí (ở điều kiện thường)",pts:["<b>Thể rắn:</b> sắt, gỗ, đá, muối ăn, đường, thủy tinh.","<b>Thể lỏng:</b> nước, dầu ăn, sữa, xăng, cồn.","<b>Thể khí:</b> oxygen, nitrogen, không khí, hơi nước, khí gas (khí đốt).","Khi kể ví dụ, nhớ thêm cụm “ở điều kiện thường” vì cùng một chất có thể đổi thể khi nhiệt độ thay đổi (nước ↔ đá ↔ hơi nước)."]},
+ {b:"Hóa học",t:"Hóa 3 · Hình dạng, khả năng chịu nén của chất ở thể rắn, thể lỏng, thể khí",pts:["<b>Thể rắn:</b> có hình dạng cố định, rất khó bị nén.","<b>Thể lỏng:</b> có hình dạng của vật chứa nó (phần vật chứa), khó bị nén.","<b>Thể khí:</b> không có hình dạng cố định, lan tỏa chiếm toàn bộ thể tích vật chứa, dễ bị nén.","Cách nhớ: rắn “giữ nguyên hình”, lỏng “mượn hình của bình”, khí “tràn khắp bình và nén được”."]},
+ {b:"Hóa học",t:"Hóa 4 · Máy bơm không khí cho bể cá cảnh có tác dụng gì? Vì sao phải dùng?",pts:["Máy bơm sục không khí vào nước, làm <b>tăng lượng oxygen hòa tan</b> trong nước bể cá.","Cá hô hấp bằng oxygen hòa tan trong nước; oxygen lại <b>ít tan trong nước</b> nên nước trong bể kín, tù đọng rất nhanh thiếu oxygen.","Nếu không bơm, cá sẽ thiếu oxygen để hô hấp, nổi lên mặt nước đớp khí và có thể chết.","Máy bơm còn tạo dòng nước lưu thông, giúp nước trong bể đều oxygen hơn."]},
+ {b:"Hóa học",t:"Hóa 5 · Đốt cây nến rồi úp cốc thủy tinh lên trên — nến có tắt không? Vì sao?",pts:["Sau một thời gian, ngọn nến <b>sẽ tắt</b>.","Vì sự cháy cần oxygen; cốc úp kín làm lượng oxygen trong cốc <b>giảm dần</b> theo thời gian cháy.","Khi oxygen trong cốc hết (không còn đủ duy trì sự cháy), ngọn lửa tắt.","Thí nghiệm này chứng tỏ: <b>oxygen là chất khí duy trì sự cháy</b> — giống hệt hiện tượng úp nắp lên đèn cồn."]},
+ {b:"Hóa học",t:"Hóa 6 · Đốt rác thải sinh hoạt ngoài trời có gây ô nhiễm không khí và ảnh hưởng sức khỏe không? Vì sao?",pts:["<b>Có.</b> Đốt rác ngoài trời sinh ra nhiều khói, bụi và khí độc (khí carbon monoxide, các chất độc từ nhựa cháy…).","Các chất này làm thành phần không khí thay đổi theo hướng có hại → gây <b>ô nhiễm không khí</b>.","Khói bụi và khí độc gây hại cho sức khỏe: cay mắt, ho, khó thở, làm nặng thêm bệnh hô hấp, đặc biệt nguy hiểm với trẻ em và người già.","Cách xử lí đúng: phân loại rác, để rác đúng nơi quy định để được thu gom, xử lí; tái chế những thứ còn dùng được."]},
+ {b:"Sinh học",t:"Sinh 1 · Khái niệm mô, cơ quan, hệ cơ quan, cơ thể và mối quan hệ các cấp tổ chức",pts:["<b>Mô:</b> tập hợp một nhóm tế bào giống nhau về hình dạng và cùng thực hiện một chức năng nhất định. Ví dụ: mô biểu bì lá, mô cơ, mô thần kinh.","<b>Cơ quan:</b> tập hợp của nhiều mô cùng thực hiện một chức năng trong cơ thể. Ví dụ: thực vật có rễ, thân, lá, hoa, quả, hạt; động vật có tim, phổi, dạ dày, mắt.","<b>Hệ cơ quan:</b> tập hợp một số cơ quan cùng hoạt động để thực hiện một chức năng nhất định. Ví dụ: thực vật có hệ chồi, hệ rễ; người có hệ tiêu hóa, hệ hô hấp, hệ tuần hoàn, hệ thần kinh.","<b>Cơ thể:</b> cấp độ tổ chức sống hoàn chỉnh, thực hiện đầy đủ các quá trình sống cơ bản (trao đổi chất và chuyển hóa năng lượng, sinh trưởng và phát triển, cảm ứng, sinh sản).","<b>Mối quan hệ:</b> Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể. Ví dụ cây xanh: tế bào biểu bì lá → mô biểu bì lá → lá → hệ chồi → cây cà chua. Ví dụ cơ thể người: tế bào biểu mô dạ dày → mô cơ → dạ dày → hệ tiêu hóa → cơ thể người."]},
+ {b:"Sinh học",t:"Sinh 2 · Khóa lưỡng phân: khái niệm, nguyên tắc, ý nghĩa",pts:["<b>Khái niệm:</b> khóa lưỡng phân là cách phân loại sinh vật dựa trên một đôi đặc điểm đối lập để phân chia chúng thành hai nhóm.","<b>Nguyên tắc:</b> từ một tập hợp các đối tượng ban đầu được tách thành hai nhóm có những đặc điểm đối lập nhau; sau mỗi lần tách, ta được hai nhóm nhỏ hơn và khác nhau.","<b>Ý nghĩa:</b> khóa phân loại giúp xác định vị trí phân loại của loài một cách thuận lợi; khóa lưỡng phân là khóa phân loại phổ biến nhất."]},
+ {b:"Sinh học",t:"Sinh 3 · Xây dựng khóa lưỡng phân mẫu",pts:["<b>a) Cây bàng, cây ngô, cây cà chua, lúa:</b> Bước 1 — Thân gỗ, cây cao to → cây bàng; thân thảo → đi tiếp. Bước 2 — Quả mọng, thường dùng làm rau ăn quả → cây cà chua; không có quả mọng → đi tiếp. Bước 3 — Hạt xếp thành bắp → cây ngô; hạt nhỏ mọc thành bông ở đầu ngọn → lúa.","<b>b) Cá vàng, thỏ, rùa, chim sẻ:</b> Bước 1 — Sống dưới nước, thở bằng mang → cá vàng; sống trên cạn → đi tiếp. Bước 2 — Có lông vũ, có cánh biết bay → chim sẻ; không có lông vũ → đi tiếp. Bước 3 — Có mai cứng trên lưng, bò chậm → rùa; có lông mao, tai dài, không có mai → thỏ.","Mẹo trình bày: mỗi bước chỉ dùng MỘT cặp đặc điểm đối lập (có/không có), tách nhóm cho đến khi mỗi nhánh chỉ còn một loài."]}
+];
+var MEM_KMCQ=[
+"Đơn vị CƠ BẢN của thời gian là giây — giờ, ngày, tuần chỉ là đơn vị thường dùng.",
+"Cân đo khối lượng, thước đo độ dài, lực kế đo lực — đo THỜI GIAN chỉ có đồng hồ.",
+"Hệ SI dùng Kelvin (K); Việt Nam thường dùng °C — đừng chọn nhầm hai câu này với nhau.",
+"Việt Nam dùng °C: nước đá tan 0°, nước sôi 100°.",
+"Bóng bị đẩy: vừa MÉO vừa BAY — chọn ý gộp cả hai kết quả.",
+"Tường bị bóng đập chỉ BIẾN DẠNG, không hề CHUYỂN ĐỘNG — ý nào nói tường chuyển động là ý SAI phải tìm.",
+"Nhiệt kế chạy nhờ chất lỏng DÃN NỞ vì nhiệt: nóng dâng lên, lạnh hạ xuống.",
+"Cùng 26°C, người thấy mát người thấy thường → cảm giác nóng lạnh chỉ TƯƠNG ĐỐI, phải đo bằng nhiệt kế.",
+"Cháy tạo chất MỚI (CO₂, nước) = hóa học; tan, màu, trạng thái = vật lí.",
+"Đông đá chỉ đổi THỂ, không sinh chất mới; lên men, thiu, cháy khét đều sinh chất mới.",
+"Vật cụ thể cầm được là VẬT THỂ (dây điện, vỏ); thành phần làm nên nó là CHẤT (đồng, cao su).",
+"Cốc nước cạn dần = nước BAY HƠI; sương đọng là ngưng tụ, bơ chảy là nóng chảy.",
+"Thể rắn: hình CỐ ĐỊNH + RẤT KHÓ nén. Dễ nén là thể khí đấy con.",
+"Sáp rắn chảy thành lỏng = NÓNG CHẢY.",
+"Đếm ý có “biến thành chất khác”: gỉ sắt và cháy than = 2 ý hóa học.",
+"Vật thể tự nhiên = có sẵn trong tự nhiên, không do người làm: núi đá, cây xanh, con sông.",
+"Cơ thể sống phải TRAO ĐỔI CHẤT – SINH TRƯỞNG – SINH SẢN; cây cà chua đủ cả ba.",
+"Xe máy không sinh trưởng, không sinh sản, không trao đổi chất → không phải cơ thể sống.",
+"Đơn bào chỉ có MỘT tế bào nên mọi hoạt động sống nằm gọn trong tế bào đó.",
+"Đơn = 1 tế bào; Đa = NHIỀU tế bào phối hợp — đó là khác biệt cơ bản nhất.",
+"Giống nhau về hình dạng + cùng một chức năng = MÔ.",
+"Nhiều MÔ cùng làm một việc = CƠ QUAN — lá là cơ quan vì có biểu bì, mô mềm, mô dẫn cùng quang hợp.",
+"Xếp tháp: Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể: (2) tế bào, (1) mô, (5) cơ quan, (4) hệ, (3) cơ thể.",
+"Tách nhóm đầu tiên phải RÕ và phủ hết nhóm: cây không di chuyển, ba con vật đều di chuyển.",
+"Rễ HÚT nước, lá QUANG HỢP, thân VẬN CHUYỂN và nâng đỡ — đừng gán nhầm việc.",
+"Vi khuẩn: ĐƠN bào + nhân SƠ (chưa có màng nhân) + kích thước hiển vi."
+];
+var MEM_KDS=[
+"Oxygen ở điều kiện thường là thể KHÍ; nhớ bộ ba: ít tan trong nước, nặng hơn không khí, không mùi.",
+"Không khí: nitrogen 78% – oxygen 21%. Ý nào đọc ngược hai số này là SAI.",
+"Oxygen chỉ chiếm 1/5 không khí; 4/5 là nitrogen. Úp nắp đèn cồn → hết oxygen → lửa tắt.",
+"Muối dưa nhờ vi khuẩn lactic CÓ LỢI; quá mặn hoặc quá lạnh thì lactic “ngủ đông”, dưa lâu chua.",
+"Vi khuẩn không phải toàn loài gây hại — chữ “tất cả” xuất hiện là phải nghi ngờ ngay."
+];
+var MEM_KSHORT=[
+"1 năm = 12 tháng — câu này là quà tặng điểm đấy con.",
+"Cộng thẳng: 20 + 3 = 23.",
+"Hai mốc vàng của nước sôi: 100°C ↔ 212°F.",
+"Nước đá tan = 0°C — mốc mở đầu của thang Celsius.",
+"Độ chia nhỏ nhất = khoảng chênh ÷ số khoảng: 10 ÷ 5 = 2°C.",
+"“Đơn” bào là MỘT tế bào duy nhất.",
+"Đếm tế bào chỉ đếm cơ thể ĐƠN BÀO: 3 + 2 + 4 = 9; rận nước là đa bào, loại ra.",
+"6 mẫu vật phủ đủ 5 cấp: tế bào – mô – cơ quan – hệ cơ quan – cơ thể.",
+"Ý (3) sai vì “tất cả đều có roi” — còn lại (1), (2), (4) đúng → 3 ý đúng.",
+"Cả bồ câu và cá vàng đều ĐẺ TRỨNG nên ý (3) không tách được nhóm; 3 ý còn lại dùng được."
+];
+var MEM_KFLASH=[
+"Đơn vị gốc của thời gian là GIÂY.",
+"60 × 60 = 3600: một giờ có 3600 giây.",
+"Nhiệt độ = độ nóng lạnh; dụng cụ đo là NHIỆT KẾ.",
+"Celsius: đá tan 0°, nước sôi 100°.",
+"Fahrenheit: đá tan 32°, nước sôi 212°.",
+"Đổi °C → °F: nhân 1,8, cộng 32.",
+"Lực = ĐẨY hoặc KÉO của vật này lên vật khác.",
+"Lực cho 3 kết quả: đổi TỐC ĐỘ, đổi HƯỚNG, BIẾN DẠNG.",
+"Tiếp xúc = có chạm nhau: đẩy xe, đá bóng.",
+"Không tiếp xúc = tác dụng từ xa: nam châm, Trái Đất hút táo.",
+"Hóa học = biến thành chất KHÁC; vật lí = chất vẫn nguyên.",
+"Thể rắn: hình cố định, rất khó nén.",
+"Nóng chảy ↔ đông đặc; bay hơi ↔ ngưng tụ — hai cặp ngược nhau.",
+"78 – 21 – 1: nitrogen – oxygen – khí khác.",
+"Đơn bào 1 tế bào làm hết; đa bào nhiều tế bào chia việc.",
+"Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể.",
+"Lưỡng phân: mỗi bước chia ĐÔI bằng một cặp đặc điểm đối lập.",
+"Vi khuẩn: đơn bào, hiển vi, nhân SƠ."
+];
+var MEM_KESSAY=[
+"Định nghĩa lực chỉ có hai động từ: ĐẨY và KÉO.",
+"Ba kết quả của lực: tốc độ – hướng – biến dạng; ví dụ đá bóng có cả ba.",
+"Chạm nhau = tiếp xúc; từ xa = không tiếp xúc. Nam châm là ví dụ vàng của không tiếp xúc.",
+"Chọn nhiệt kế theo GIỚI HẠN ĐO: cơ thể → y tế; nước sôi 100° → thủy ngân; phòng → rượu.",
+"Nhân 1,8 TRƯỚC, cộng 32 SAU: 32°→89,6; 26°→78,8; 18°→64,4.",
+"Oxygen – hô hấp và cháy; CO₂ – quang hợp; nitrogen – đạm cho cây; hơi nước – mây mưa.",
+"Rắn: đá, sắt. Lỏng: nước, dầu. Khí: oxygen, không khí — kèm câu “ở điều kiện thường”.",
+"Rắn giữ hình, lỏng mượn hình bình, khí tràn khắp và dễ nén.",
+"Bơm bể cá = bơm OXYGEN hòa tan, vì oxygen ít tan trong nước.",
+"Úp cốc → oxygen cạn dần → nến tắt. Oxygen DUY TRÌ sự cháy.",
+"Đốt rác = khói bụi + khí độc = ô nhiễm + hại hô hấp; hãy phân loại rác thay vì đốt.",
+"Chuỗi 5 cấp: Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể, kèm ví dụ cây xanh và người.",
+"Lưỡng phân = đôi đặc điểm ĐỐI LẬP; mỗi lần tách được hai nhóm nhỏ hơn.",
+"Mỗi bước của khóa chỉ dùng MỘT cặp đặc điểm có/không có, tách đến khi còn một loài."
+];
+
+/* ============ DỮ LIỆU CÔNG NGHỆ (theo Hướng dẫn ôn tập Công nghệ 6 CKI 2026–2027, THCS Nha Trang — đến tuần 14) ============ */
+var NLESSONS=[
+ {t:"Bài 1 · Khái quát về nhà ở",pts:["<b>Vai trò cơ bản nhất của nhà ở</b>: bảo vệ con người tránh khỏi những ảnh hưởng xấu của thiên nhiên và môi trường (mưa, nắng, gió bão, thú dữ…). Ngoài ra nhà ở còn là nơi sinh hoạt, nghỉ ngơi, học tập, làm việc và gắn kết tình cảm giữa các thành viên trong gia đình.","<b>Các kiểu nhà ở phổ biến</b>: nhà sàn (đặc trưng ở miền núi, dựng trên cột gỗ, cao hơn mặt đất), nhà nổi (vùng sông nước), nhà chung cư, nhà liên kế (nhà phố), biệt thự, nhà cấp 4 ở nông thôn.","Các khu vực chính trong nhà: khu sinh hoạt chung, khu nghỉ ngơi, khu vệ sinh, khu nấu ăn và ăn uống…"],mem:"💡 Nhắc đến vai trò của nhà ở, ý đầu tiên phải nhớ: BẢO VỆ con người trước thiên nhiên và môi trường."},
+ {t:"Bài 2 · Xây dựng nhà ở",pts:["Quy trình xây dựng nhà ở gồm <b>3 bước theo thứ tự: Chuẩn bị → Thi công → Hoàn thiện</b>.","<b>Bước Chuẩn bị</b>: chọn kiểu nhà, lập bản vẽ thiết kế, lựa chọn và tập kết vật liệu xây dựng, dự toán chi phí.","<b>Bước Thi công</b>: làm móng nhà, dựng khung, xây tường, lợp mái.","<b>Bước Hoàn thiện</b>: trát tường, sơn nhà, lắp đặt hệ thống điện và cấp thoát nước, lắp nội thất.","<b>Vật liệu có sẵn trong tự nhiên</b>: cát, đá, gỗ, tre, sỏi. <b>Vật liệu nhân tạo</b> (do con người chế tạo): gạch, ngói, xi măng, thép, kính, nhựa."],mem:"💡 Ba bước xây nhà như ba chặng: Chuẩn bị (vẽ, chọn vật liệu) → Thi công (móng, khung, tường) → Hoàn thiện (sơn, điện nước)."},
+ {t:"Bài 3 · Ngôi nhà thông minh",pts:["Ngôi nhà thông minh có 3 đặc điểm nổi bật: <b>tiện ích</b>, <b>an ninh – an toàn</b> và <b>tiết kiệm năng lượng</b>.","<b>Tiện ích</b>: điều khiển thiết bị từ xa hoặc tự động — chủ nhà ngồi ở phòng khách tắt được thiết bị ở phòng khác; đèn tự động bật tắt theo chuyển động; TV mở chương trình yêu thích.","<b>An ninh, an toàn</b>: khóa cửa vân tay, camera giám sát; khi có người lạ đột nhập, chuông báo động lập tức reo lên; cảm biến khói, gas cảnh báo sớm.","<b>Tiết kiệm năng lượng</b>: bình nước nóng năng lượng mặt trời, đèn LED, thiết bị tự ngắt khi không sử dụng.","Lưu ý an toàn: tuyệt đối không công khai mã số khóa cửa cho người ngoài — dù là hàng xóm thân quen."],mem:"💡 Nhà thông minh nhớ bộ ba: TIỆN ÍCH – AN NINH – TIẾT KIỆM NĂNG LƯỢNG. Báo động khi có đột nhập là ý của AN NINH."},
+ {t:"Bài 4 · Thực phẩm và dinh dưỡng",pts:["Thực phẩm được chia thành <b>4 nhóm chính</b>: nhóm giàu chất bột đường, nhóm giàu chất đạm, nhóm giàu chất béo, nhóm giàu vitamin và chất khoáng. Bữa ăn dinh dưỡng hợp lí cần phối hợp đủ cả 4 nhóm.","<b>Chất bột đường</b> (gạo, ngô, khoai lang, sắn): cung cấp năng lượng chủ yếu cho mọi hoạt động của cơ thể.","<b>Chất đạm – protein</b> (thịt lợn, cá, trứng, đậu phụ, sữa): tham gia cấu tạo cơ thể, giúp cơ thể phát triển.","<b>Chất béo</b> (dầu thực vật, mỡ lợn, bơ): cung cấp và dự trữ năng lượng.","<b>Vitamin và chất khoáng</b> (rau cải, cam, bưởi, cà rốt, hải sản): nhu cầu không lớn nhưng rất cần thiết — giúp tăng sức đề kháng, hỗ trợ các hoạt động sống và phòng chống bệnh tật, tốt cho xương và cơ bắp.","<b>Ăn uống khoa học</b>: ăn đủ bữa, đúng giờ, đa dạng thực phẩm, uống đủ nước (1,5–2 lít/ngày). Thiếu chất kéo dài → suy dinh dưỡng, gầy yếu, chậm phát triển; ăn nhiều đồ chiên rán, nước ngọt, ít vận động → thừa cân, béo phì."],mem:"💡 Bốn nhóm thực phẩm: Bột đường – Đạm – Béo – Vitamin & khoáng. Đạm xây cơ thể, bột đường cho năng lượng."},
+ {t:"Bài 5 · Phương pháp bảo quản và chế biến thực phẩm",pts:["<b>Bảo quản thực phẩm</b> là quá trình xử lí nhằm ngăn ngừa hoặc làm chậm sự hư hỏng của thực phẩm.","<b>Làm lạnh</b>: giữ ở 1°C đến 7°C (ngăn mát tủ lạnh), làm chậm sự phát triển của vi sinh vật. <b>Làm đông lạnh (cấp đông)</b>: dưới 0°C (ngăn đá), giữ thực phẩm được lâu hơn — thịt, cá dùng cuối tuần nên chia phần nhỏ, bọc kín để ngăn đông.","Các cách bảo quản khác: phơi khô/sấy khô, ướp muối, muối chua, đóng hộp, hút chân không. Rau củ quả tươi bảo quản lạnh cần rửa sạch, để ráo, bọc kín hoặc cho vào hộp đậy nắp để hạn chế mất nước và tránh nhiễm khuẩn chéo.","<b>Muối chua</b> (dưa cải, cà pháo): quá trình lên men tạo acid lactic ức chế vi sinh vật gây hư hỏng nên bảo quản được lâu — đây là chế biến <b>không sử dụng nhiệt</b>, giống như món trộn (nộm, gỏi).","<b>Chế biến có sử dụng nhiệt</b>: luộc (nhiều nước), nấu, kho (lượng nước vừa phải, vị mặn đậm đà), hấp (ít dầu mỡ, giữ dinh dưỡng), rán/chiên (ngập dầu, nhiều chất béo), nướng (sức nóng trực tiếp của than củi, lò nướng), xào.","Quy trình món trộn: <b>Sơ chế nguyên liệu → Chế biến món ăn → Trình bày món ăn</b>.","<b>An toàn vệ sinh</b>: tách riêng dao, thớt cho thực phẩm sống và thực phẩm chín để tránh nhiễm khuẩn chéo; không dùng lại dầu đã chiên nhiều lần, không đun dầu đến bốc khói đen."],mem:"💡 Làm lạnh 1–7°C, đông lạnh dưới 0°C. Kho = ít nước + mặn đậm; nướng = nhiệt trực tiếp; trộn và muối chua = không dùng nhiệt."}
+];
+var NFLASH=[
+ ["Vai trò cơ bản nhất của nhà ở đối với con người là gì?","Bảo vệ con người tránh khỏi những ảnh hưởng xấu của thiên nhiên và môi trường."],
+ ["Ba bước xây dựng nhà ở theo đúng thứ tự?","Chuẩn bị → Thi công → Hoàn thiện."],
+ ["Những công việc nào thuộc bước Chuẩn bị khi xây nhà?","Chọn kiểu nhà, lập bản vẽ thiết kế, lựa chọn và tập kết vật liệu xây dựng."],
+ ["Những công việc nào thuộc bước Thi công khi xây nhà?","Làm móng nhà, dựng khung, xây tường, lợp mái."],
+ ["Những công việc nào thuộc bước Hoàn thiện khi xây nhà?","Trát tường, sơn nhà, lắp đặt hệ thống điện và cấp thoát nước."],
+ ["Kể vật liệu tự nhiên và vật liệu nhân tạo dùng để xây nhà.","Tự nhiên: cát, đá, gỗ, tre. Nhân tạo: gạch, ngói, xi măng, thép, kính."],
+ ["Nhà sàn có đặc điểm gì, phổ biến ở đâu?","Dựng cao hơn mặt đất nhờ các cột gỗ; đặc trưng phổ biến ở vùng miền núi Việt Nam."],
+ ["Ngôi nhà thông minh có ba đặc điểm nổi bật nào?","Tiện ích · An ninh, an toàn · Tiết kiệm năng lượng."],
+ ["Bốn nhóm thực phẩm chính trong bữa ăn hợp lí?","Chất bột đường · Chất đạm · Chất béo · Vitamin và chất khoáng."],
+ ["Nhóm thực phẩm nào cung cấp năng lượng chủ yếu cho cơ thể?","Nhóm giàu chất bột đường (gạo, khoai, ngũ cốc…)."],
+ ["Làm lạnh và làm đông lạnh khác nhau ở nhiệt độ nào?","Làm lạnh: 1°C đến 7°C. Làm đông lạnh (cấp đông): dưới 0°C."],
+ ["Vì sao muối chua bảo quản thực phẩm được lâu?","Quá trình lên men tạo acid lactic ức chế vi sinh vật gây hư hỏng thực phẩm."],
+ ["Phân biệt luộc, kho và nướng.","Luộc: làm chín trong nhiều nước. Kho: nước vừa phải, vị mặn đậm đà. Nướng: sức nóng trực tiếp của than củi hoặc lò nướng."],
+ ["Nhiễm khuẩn chéo là gì? Làm sao để tránh?","Vi khuẩn từ thực phẩm sống lây sang thực phẩm chín qua tay/dụng cụ dùng chung. Tránh bằng cách tách riêng dao, thớt cho đồ sống và đồ chín, rửa tay và dụng cụ sạch sẽ."]
+];
+var NMCQ=[
+ {b:"Nhà ở",q:"Vai trò cơ bản nhất của nhà ở đối với con người?",o:["Nơi bảo vệ con người tránh khỏi những ảnh hưởng xấu của thiên nhiên và môi trường","Nơi trưng bày toàn bộ tài sản có giá trị lớn của gia đình","Nơi thay thế hoàn toàn các công trình công cộng ngoài xã hội","Nơi sản xuất công nghiệp quy mô lớn của địa phương"],c:0,e:"Vai trò cơ bản nhất của nhà ở là nơi bảo vệ con người tránh khỏi ảnh hưởng xấu của thiên nhiên và môi trường. Các ý còn lại đều phóng đại hoặc sai vai trò của nhà ở."},
+ {b:"Xây dựng nhà ở",q:"Quy trình chung để xây dựng một ngôi nhà gồm ba bước theo thứ tự nào sau đây?",o:["Thi công → Chuẩn bị → Hoàn thiện","Chuẩn bị → Hoàn thiện → Thi công","Chuẩn bị → Thi công → Hoàn thiện","Hoàn thiện → Chuẩn bị → Thi công"],c:2,e:"Thứ tự đúng: Chuẩn bị (thiết kế, chọn vật liệu) → Thi công (móng, khung, tường) → Hoàn thiện (sơn, điện nước). Không thể hoàn thiện trước khi thi công được."},
+ {b:"Xây dựng nhà ở",q:"Trong các vật liệu xây dựng sau, nhóm nào gồm toàn vật liệu có sẵn trong tự nhiên?",o:["Cát, đá, gỗ, tre","Gạch, ngói, xi măng, thép","Cát, sỏi, xi măng, kính","Gỗ, nhựa, đá, gạch nung"],c:0,e:"Cát, đá, gỗ, tre đều có sẵn trong tự nhiên. Gạch, ngói, xi măng, thép, kính, nhựa đều do con người chế tạo (vật liệu nhân tạo)."},
+ {b:"Nhà ở",q:"Kiểu kiến trúc nhà ở nào sau đây là đặc trưng phổ biến ở vùng miền núi Việt Nam, được dựng cao hơn mặt đất nhờ các cột gỗ?",o:["Nhà sàn","Nhà nổi","Nhà chung cư","Nhà liên kế"],c:0,e:"Nhà sàn dựng trên cột gỗ, sàn cao hơn mặt đất — đặc trưng ở vùng miền núi, giúp tránh ẩm ướt và thú dữ. Nhà nổi ở vùng sông nước, chung cư và nhà liên kế ở đô thị."},
+ {b:"Xây dựng nhà ở",q:"Trong quy trình xây dựng nhà ở, công việc nào sau đây thuộc bước hoàn thiện?",o:["Chọn kiểu nhà và lập bản vẽ thiết kế","Làm móng nhà, dựng khung và xây tường","Trát tường, sơn nhà, lắp đặt hệ thống điện và cấp thoát nước","Lựa chọn và tập kết vật liệu xây dựng"],c:2,e:"Trát tường, sơn nhà, lắp điện và cấp thoát nước là việc của bước Hoàn thiện. Chọn kiểu nhà, bản vẽ, tập kết vật liệu thuộc Chuẩn bị; làm móng, dựng khung, xây tường thuộc Thi công."},
+ {b:"Dinh dưỡng",q:"Nhóm thực phẩm nào sau đây giàu chất đạm (protein)?",o:["Gạo, ngô, khoai lang, sắn","Thịt lợn, cá, trứng, đậu phụ","Dầu thực vật, mỡ lợn, bơ","Rau cải, cam, bưởi, cà rốt"],c:1,e:"Thịt lợn, cá, trứng, đậu phụ giàu chất đạm (protein). Gạo, ngô, khoai, sắn giàu bột đường; dầu, mỡ, bơ giàu chất béo; rau quả giàu vitamin và chất khoáng."},
+ {b:"Dinh dưỡng",q:"Vì sao cơ thể con người cần bổ sung thường xuyên nhóm thực phẩm giàu vitamin và chất khoáng mặc dù nhu cầu về khối lượng không lớn như tinh bột?",o:["Vì chúng là nguồn cung cấp năng lượng dự trữ lớn nhất cho cơ thể","Vì chúng giúp tăng sức đề kháng, hỗ trợ các hoạt động sống và phòng chống bệnh tật","Vì chúng có thể thay thế hoàn toàn vai trò của nước và chất đạm","Vì chúng giúp cơ thể tích trữ lớp mỡ dày để giữ nhiệt vào mùa đông"],c:1,e:"Vitamin và chất khoáng tuy cần ít nhưng giúp tăng sức đề kháng, hỗ trợ các hoạt động sống và phòng chống bệnh tật. Năng lượng dự trữ là vai trò của chất béo, không phải của vitamin."},
+ {b:"Dinh dưỡng",q:"Một bữa ăn dinh dưỡng hợp lí cần có sự phối hợp của bao nhiêu nhóm thực phẩm chính?",o:["2 nhóm","3 nhóm","4 nhóm","5 nhóm"],c:2,e:"Bữa ăn hợp lí cần đủ 4 nhóm: chất bột đường, chất đạm, chất béo, vitamin và chất khoáng."},
+ {b:"Dinh dưỡng",q:"Để đảm bảo nhu cầu dinh dưỡng hàng ngày, chúng ta nên ăn uống như thế nào?",o:["Chỉ ăn các món mình yêu thích và bỏ qua các loại rau xanh","Ăn đủ bữa, đúng giờ, đa dạng các loại thực phẩm và uống đủ nước","Nhịn bữa sáng và ăn thật nhiều vào bữa tối muộn","Chỉ sử dụng thực phẩm chế biến sẵn để tiết kiệm thời gian"],c:1,e:"Ăn đủ bữa, đúng giờ, đa dạng thực phẩm và uống đủ nước là cách ăn uống khoa học. Bỏ rau xanh, nhịn bữa sáng hay chỉ ăn đồ chế biến sẵn đều gây hại cho sức khỏe."},
+ {b:"Dinh dưỡng",q:"Nếu một học sinh lớp 6 thường xuyên ăn nhiều thức ăn nhanh, đồ chiên rán, nước ngọt có ga và ít vận động thì dễ mắc phải tình trạng nào sau đây?",o:["Suy dinh dưỡng, thấp còi","Thừa cân, béo phì","Thiếu máu do thiếu sắt nặng","Còi xương do thiếu chất béo"],c:1,e:"Đồ chiên rán và nước ngọt chứa nhiều năng lượng, đường và chất béo; ăn nhiều lại ít vận động → năng lượng thừa tích thành mỡ → thừa cân, béo phì."},
+ {b:"Bảo quản thực phẩm",q:"Phương pháp bảo quản thực phẩm nào sau đây sử dụng nhiệt độ thấp (từ 1°C đến 7°C) để làm chậm sự phát triển của vi sinh vật?",o:["Làm lạnh","Phơi khô","Ướp muối","Đóng hộp"],c:0,e:"Làm lạnh là bảo quản ở 1°C đến 7°C (ngăn mát tủ lạnh) để làm chậm sự phát triển của vi sinh vật. Dưới 0°C gọi là làm đông lạnh."},
+ {b:"Chế biến thực phẩm",q:"Quy trình nào sau đây là để thực hiện món trộn?",o:["Sơ chế nguyên liệu → Chế biến món ăn → Trình bày món ăn","Sơ chế nguyên liệu → Trình bày món ăn → Chế biến món ăn","Chế biến món ăn → Sơ chế nguyên liệu → Trình bày món ăn","Chế biến món ăn → Trình bày món ăn → Sơ chế nguyên liệu"],c:0,e:"Mọi món ăn đều theo trình tự: sơ chế nguyên liệu trước, rồi chế biến, cuối cùng mới trình bày. Món trộn (nộm, gỏi) cũng vậy và thuộc nhóm chế biến không sử dụng nhiệt."},
+ {b:"Nhà thông minh",q:"Tính an toàn của ngôi nhà thông minh thể hiện ở chỗ:",o:["Chủ nhà ngồi ở phòng khách có thể tắt các thiết bị ở phòng khác","TV tự động mở chương trình mà chủ nhà yêu thích","Khi có người lạ đột nhập vào nhà, chuông báo động lập tức reo lên","Đèn tự động thay đổi độ sáng từ mờ đến sáng rõ theo nhu cầu sử dụng của chủ nhà"],c:2,e:"Chuông báo động khi có người lạ đột nhập thể hiện tính AN NINH – AN TOÀN. Các ý còn lại (tắt thiết bị từ xa, TV tự mở, đèn đổi độ sáng) thể hiện tính tiện ích."},
+ {b:"Bảo quản thực phẩm",q:"Tại sao khi bảo quản rau, củ, quả tươi trong tủ lạnh bằng phương pháp làm lạnh, ta nên rửa sạch, để ráo nước và bọc kín hoặc cho vào hộp đậy nắp trước khi cất?",o:["Để rau củ nhanh chóng bị đông đá hoàn toàn và giữ được nhiều năm","Để hạn chế mất nước, tránh nhiễm khuẩn chéo và giữ rau củ tươi lâu hơn","Để làm tăng hàm lượng tinh bột và chất béo có trong rau củ","Để rau củ chín dần trong tủ lạnh, khi lấy ra không cần chế biến nữa"],c:1,e:"Rửa sạch, để ráo, bọc kín giúp rau củ hạn chế mất nước, tránh nhiễm khuẩn chéo và giữ tươi lâu hơn. Rau củ để ngăn mát không đông đá và cũng không tự chín được."},
+ {b:"Chế biến thực phẩm",q:"So với phương pháp rán (chiên ngập dầu), ưu điểm nổi bật của phương pháp hấp đối với sức khỏe người sử dụng là gì?",o:["Món ăn giòn rụm, hàm lượng chất béo cao hơn","Không cần rửa sạch thực phẩm khi sơ chế","Giữ được nhiều chất dinh dưỡng, hương vị tự nhiên và hạn chế dầu mỡ dư thừa","Bảo quản ở nhiệt độ phòng nhiều tháng không hỏng"],c:2,e:"Hấp dùng hơi nước nóng, không ngập dầu nên giữ được nhiều chất dinh dưỡng, hương vị tự nhiên và hạn chế dầu mỡ dư thừa — rất hợp với người lớn tuổi và người cần ăn thanh đạm."},
+ {b:"Bảo quản thực phẩm",q:"Vì sao muối chua (dưa cải muối, cà pháo muối) bảo quản thực phẩm được lâu hơn?",o:["Muối làm đóng băng toàn bộ nước trong thực phẩm","Quá trình lên men tạo acid lactic ức chế vi sinh vật gây hư hỏng","Nhiệt độ cao khi muối chua tiêu diệt hết tế bào thực vật","Thực phẩm bị hút hết không khí"],c:1,e:"Khi muối chua, vi khuẩn lactic lên men tạo acid lactic; môi trường acid này ức chế vi sinh vật gây hư hỏng nên thực phẩm giữ được lâu. Muối chua không dùng nhiệt và không đóng băng thực phẩm."},
+ {b:"Chế biến thực phẩm",q:"Phương pháp làm chín thực phẩm bằng sức nóng trực tiếp của nguồn nhiệt (than củi, lò nướng) là phương pháp nào?",o:["Luộc","Hấp","Kho","Nướng"],c:3,e:"Nướng là làm chín bằng sức nóng trực tiếp của nguồn nhiệt như than củi, lò nướng. Luộc dùng nhiều nước, hấp dùng hơi nước, kho dùng ít nước với vị mặn đậm."},
+ {b:"Dinh dưỡng",q:"Nếu cơ thể thường xuyên ăn uống thiếu các chất dinh dưỡng cần thiết trong thời gian dài sẽ dẫn đến hậu quả nào sau đây?",o:["Cơ thể phát triển vượt trội, tăng sức đề kháng","Dễ mắc bệnh thừa cân, béo phì và mỡ máu cao","Suy dinh dưỡng, cơ thể gầy yếu, chậm phát triển và giảm sức đề kháng","Không ảnh hưởng gì đến sức khỏe và khả năng học tập"],c:2,e:"Thiếu chất kéo dài → suy dinh dưỡng, gầy yếu, chậm phát triển, giảm sức đề kháng. Thừa cân, béo phì là hậu quả của ăn THỪA năng lượng, không phải thiếu chất."},
+ {b:"Chế biến thực phẩm",q:"Làm chín thực phẩm trong lượng nước vừa phải với vị mặn đậm đà là phương pháp nào?",o:["Luộc","Nấu","Kho","Rán"],c:2,e:"Kho là làm chín thực phẩm trong lượng nước vừa phải với vị mặn đậm đà (cá kho, thịt kho). Luộc dùng nhiều nước và không nêm mặn đậm như kho."},
+ {b:"Chế biến thực phẩm",q:"Vì sao khi sơ chế và chế biến thực phẩm cần tách riêng dụng cụ (dao, thớt) dùng cho thực phẩm sống và thực phẩm chín?",o:["Để tiết kiệm thời gian rửa dụng cụ sau khi nấu ăn","Để tránh nhiễm khuẩn chéo từ thực phẩm sống sang thực phẩm chín, đảm bảo an toàn vệ sinh thực phẩm","Để thực phẩm chín có màu sắc đẹp mắt hơn","Để thực phẩm sống không bị mất nước"],c:1,e:"Thực phẩm sống mang nhiều vi khuẩn; dùng chung dao, thớt sẽ làm vi khuẩn lây sang thực phẩm chín (nhiễm khuẩn chéo) gây ngộ độc. Tách riêng dụng cụ là yêu cầu cơ bản của an toàn vệ sinh thực phẩm."}
+];
+var NDS=[
+ {b:"Nhà ở",t:"Câu Đ–S Công nghệ 1 · Ngôi nhà phố và nhà thông minh",txt:"Gia đình bạn Minh vừa hoàn thành việc xây dựng một ngôi nhà phố hai tầng. Trước khi dọn vào ở, bố mẹ Minh đã tìm hiểu rất kĩ từ khâu thiết kế, chọn vật liệu xây dựng bền vững cho đến việc lắp đặt thêm hệ thống đèn tự động bật tắt theo chuyển động, khóa cửa vân tay và bình nước nóng năng lượng mặt trời nhằm nâng cao chất lượng cuộc sống và đảm bảo an toàn cho cả gia đình.",items:[["Ngôi nhà mới không chỉ giúp gia đình bạn Minh tránh mưa, nắng mà còn đáp ứng nhu cầu sinh hoạt, nghỉ ngơi và gắn kết tình cảm giữa các thành viên.",1],["Các vật liệu như cát, xi măng, gạch, thép thường được sử dụng trong bước chuẩn bị để hoàn tất việc sơn tường và lắp đặt nội thất.",0],["Việc lắp đặt đèn tự động bật tắt theo chuyển động và bình nước nóng năng lượng mặt trời thể hiện đặc điểm tiện ích và tiết kiệm năng lượng của ngôi nhà thông minh.",1],["Để hệ thống an ninh của ngôi nhà thông minh hoạt động hiệu quả và an toàn nhất, gia đình bạn Minh nên công khai mã số khóa cửa cho hàng xóm biết để tiện sang chơi bất cứ lúc nào.",0]],e:"Ý b SAI: sơn tường và lắp đặt nội thất là công việc của bước HOÀN THIỆN, không phải bước chuẩn bị. Ý d SAI: công khai mã khóa cửa làm mất an toàn — an ninh là giữ bí mật mã số. Ý a, c ĐÚNG."},
+ {b:"Dinh dưỡng",t:"Câu Đ–S Công nghệ 2 · Bạn Lan chuẩn bị bữa cơm gia đình",txt:"Vào dịp cuối tuần, bạn Lan giúp mẹ đi chợ và chuẩn bị bữa cơm trưa cho cả gia đình gồm 5 người (ông bà nội đã lớn tuổi, bố mẹ và Lan). Mẹ Lan dặn cần chọn mua thực phẩm tươi sống đủ các nhóm chất dinh dưỡng, đồng thời sơ chế sạch sẽ, phân loại thịt cá riêng với rau xanh trước khi nấu để vừa đảm bảo bữa ăn cân đối, vừa giữ vệ sinh an toàn thực phẩm.",items:[["Để xây dựng bữa ăn dinh dưỡng hợp lí, gia đình bạn Lan cần phân chia số bữa ăn hợp lí trong ngày và cân đối tỉ lệ các nhóm thực phẩm.",1],["Việc rửa sạch thực phẩm và để riêng thực phẩm sống với thực phẩm chín là yêu cầu cơ bản nhằm đảm bảo an toàn vệ sinh thực phẩm.",1],["Vì ông bà nội đã lớn tuổi nên trong bữa ăn trưa, bạn Lan cần ưu tiên chế biến các món mềm, dễ tiêu hóa, giảm muối và giảm chất béo bão hòa.",1],["Để tiết kiệm thời gian rửa dụng cụ, sau khi dùng thớt và dao thái thịt gà sống, bạn Lan có thể lau sơ qua bằng khăn khô rồi dùng ngay để cắt dưa chuột ăn sống.",0]],e:"Ý d SAI và rất nguy hiểm: dao, thớt vừa thái thịt gà sống chứa nhiều vi khuẩn; lau sơ bằng khăn khô không diệt được khuẩn, dùng ngay để cắt dưa chuột ăn sống sẽ gây nhiễm khuẩn chéo. Ba ý còn lại ĐÚNG."},
+ {b:"Bảo quản thực phẩm",t:"Câu Đ–S Công nghệ 3 · Bảo quản thực phẩm dùng cả tuần",txt:"Do công việc bận rộn, cuối tuần nào mẹ bạn Nam cũng đi chợ mua thực phẩm dùng cho cả tuần gồm: thịt bò tươi, cá biển, rau cải xanh, hành khô và một ít măng tươi. Về đến nhà, mẹ nhờ Nam cùng phân loại và áp dụng các phương pháp bảo quản phù hợp để thực phẩm không bị ôi thiu và giữ được giá trị dinh dưỡng lâu nhất.",items:[["Bảo quản thực phẩm là quá trình xử lí thực phẩm nhằm ngăn ngừa hoặc làm chậm sự hư hỏng của thực phẩm.",1],["Làm đông lạnh (cấp đông) là phương pháp bảo quản thực phẩm ở nhiệt độ dưới 0°C.",1],["Thịt bò và cá biển nếu dự định dùng vào cuối tuần thì nên sơ chế sạch, chia thành từng phần nhỏ bọc kín và bảo quản ở ngăn đông tủ lạnh thay vì để ở ngăn mát.",1],["Đối với rau cải xanh tươi, cách bảo quản tốt nhất để rau giữ nguyên độ giòn ngọt suốt cả tuần là rửa sạch rồi cho trực tiếp vào ngăn đá tủ lạnh để cấp đông.",0]],e:"Ý d SAI: rau cải xanh cho vào ngăn đá sẽ bị đông đá làm hỏng cấu trúc lá, khi rã đông rau nhũn và mất độ giòn ngọt. Rau tươi nên rửa sạch, để ráo, bọc kín và để NGĂN MÁT. Ba ý còn lại ĐÚNG."},
+ {b:"Chế biến thực phẩm",t:"Câu Đ–S Công nghệ 4 · Thực hành nấu ăn của nhóm bạn Hoa",txt:"Trong buổi thực hành nấu ăn tại nhà, nhóm của bạn Hoa dự định chế biến mâm cơm gồm 3 món: canh bí đỏ nấu thịt bằm, cá thu rán vàng và nộm (gỏi) dưa chuột cà rốt trộn dầu giấm. Trước khi bắt tay vào làm, cả nhóm cùng thảo luận cách sơ chế và lựa chọn nhiệt độ nấu phù hợp cho từng món ăn.",items:[["Trong thực đơn trên, canh bí đỏ nấu thịt bằm và cá thu rán vàng là các món ăn được chế biến bằng phương pháp có sử dụng nhiệt.",1],["Món dưa chuột cà rốt trộn dầu giấm thuộc phương pháp chế biến thực phẩm không sử dụng nhiệt.",1],["Khi nấu canh bí đỏ thịt bằm, không nên đun rau củ quá lâu ở nhiệt độ cao để hạn chế sự hao hụt các loại vitamin dễ hòa tan trong nước và nhạy cảm với nhiệt.",1],["Khi làm món cá thu rán, để cá nhanh chín và tiết kiệm dầu ăn, nhóm bạn Hoa nên dùng lại dầu ăn đã chiên đi chiên lại nhiều lần từ tuần trước và đun lửa thật lớn cho đến khi dầu bốc khói đen mới thả cá vào.",0]],e:"Ý d SAI: dầu chiên đi chiên lại nhiều lần và đun đến bốc khói đen sinh ra chất có hại cho sức khỏe, tuyệt đối không nên dùng. Ba ý còn lại ĐÚNG — nhớ phân biệt món có dùng nhiệt (canh, rán) và món không dùng nhiệt (nộm trộn)."}
+];
+var NESSAYS=[
+ {b:"Dinh dưỡng",t:"CN 1 · Thói quen ăn uống khoa học gồm 4 yếu tố — giải thích cụ thể từng yếu tố",pts:["<b>Ăn đúng bữa:</b> mỗi ngày cần ăn 3 bữa chính, các bữa ăn cách nhau khoảng 4–5 giờ để đảm bảo tiêu hóa thức ăn, cung cấp năng lượng cho các hoạt động và giúp cơ thể có sức khỏe tốt.","<b>Ăn đúng cách:</b> khi ăn cần tập trung nhai kĩ, cảm nhận hương vị món ăn và tạo bầu không khí thân mật, vui vẻ.","<b>Đảm bảo an toàn vệ sinh thực phẩm:</b> thực phẩm sử dụng hằng ngày cần được lựa chọn cẩn thận, bảo quản đúng cách và chế biến cẩn thận, đúng cách.","<b>Uống đủ nước:</b> nước có vai trò rất quan trọng đối với đời sống con người; cần cung cấp tối thiểu 1,5–2 lít nước mỗi ngày thông qua nước uống, sữa, nước trong các món ăn…"]},
+ {b:"Bảo quản & chế biến",t:"CN 2 · Bảo quản và chế biến thực phẩm quê gửi (thịt gà ta, tôm tươi nhiều, cải bẹ xanh, khoai lang)",pts:["<b>a) Bảo quản tôm tươi số lượng nhiều:</b> hai phương pháp phù hợp là làm lạnh — bảo quản tôm trong ngăn đá tủ lạnh; và làm khô — phơi hoặc sấy khô tôm để bảo quản lâu hơn.","<b>b) Cải bẹ xanh:</b> ngoài cất ngăn mát, có thể muối chua để làm dưa cải muối — vừa bảo quản được lâu vừa tạo ra món ăn mới. Đây là phương pháp chế biến thực phẩm không sử dụng nhiệt.","<b>c) Thịt gà cho ông bà lớn tuổi:</b> nên chọn phương pháp hấp hoặc luộc vì giúp thịt mềm, dễ tiêu hóa, ít sử dụng dầu mỡ và phù hợp với người lớn tuổi.","<b>d) Khoai lang bị mốc hoặc mọc mầm:</b> không nên sử dụng. Nấm mốc có thể sinh ra độc tố gây hại cho sức khỏe; khoai mọc mầm, hư hỏng cũng cần kiểm tra và loại bỏ nếu không còn bảo đảm an toàn thực phẩm."]},
+ {b:"Dinh dưỡng",t:"CN 3 · Thực đơn cơm + thịt luộc + nước ngọt có gas đã hợp lí chưa?",pts:["Thực đơn <b>chưa hợp lí</b> vì còn thiếu rau xanh và trái cây, chưa bảo đảm cân đối các chất dinh dưỡng.","Bổ sung: canh rau cải nấu tôm.","Bổ sung: rau củ luộc.","Bổ sung: trái cây tráng miệng.","Nên thay nước ngọt có gas bằng nước lọc."]},
+ {b:"Dinh dưỡng",t:"CN 4 · Vai trò của các nhóm thực phẩm đối với cơ thể con người",pts:["<b>Nhóm giàu chất bột đường</b> (gạo, khoai, ngũ cốc…): cung cấp năng lượng chủ yếu cho mọi hoạt động của cơ thể.","<b>Nhóm giàu chất đạm</b> (thịt, cá, trứng, sữa…): tham gia cấu tạo cơ thể và giúp cơ thể phát triển tốt.","<b>Nhóm giàu vitamin và chất khoáng</b> (rau xanh, trái cây, các loại hải sản…): giúp cho sự phát triển của xương, hoạt động của cơ bắp, tăng cường hệ miễn dịch, tham gia vào quá trình chuyển hóa các chất giúp cơ thể khỏe mạnh."]}
+];
+var MEM_NMCQ=[
+"Nhà ở trước hết để BẢO VỆ con người trước thiên nhiên và môi trường.",
+"Ba bước xây nhà không đảo được: Chuẩn bị → Thi công → Hoàn thiện.",
+"Tự nhiên: cát, đá, gỗ, tre. Có xi măng, thép, kính, nhựa, gạch nung là lẫn nhân tạo.",
+"Nhà dựng trên CỘT GỖ, sàn cao khỏi mặt đất ở MIỀN NÚI = nhà sàn.",
+"Sơn tường, lắp điện nước là HOÀN THIỆN; bản vẽ là chuẩn bị; móng và tường là thi công.",
+"Đạm (protein) nằm ở thịt, cá, trứng, đậu — nhóm “xây dựng cơ thể”.",
+"Vitamin và khoáng: ít mà QUÝ — tăng đề kháng, phòng bệnh; không phải nguồn năng lượng dự trữ.",
+"Bữa ăn hợp lí có ĐỦ 4 nhóm thực phẩm — đếm: bột đường, đạm, béo, vitamin & khoáng.",
+"Ăn khoa học: đủ bữa, đúng giờ, ĐA DẠNG, đủ nước — bỏ rau hay nhịn sáng đều sai.",
+"Chiên rán + nước ngọt + lười vận động = năng lượng THỪA → thừa cân, béo phì.",
+"1°C đến 7°C = LÀM LẠNH ở ngăn mát; dưới 0°C mới là đông lạnh.",
+"Món nào cũng: Sơ chế → Chế biến → Trình bày. Đảo thứ tự là sai.",
+"Báo động khi có ĐỘT NHẬP = an ninh, an toàn; điều khiển từ xa và TV tự mở = tiện ích.",
+"Bọc kín rau củ để GIỮ NƯỚC và tránh NHIỄM KHUẨN CHÉO, không phải để đông đá.",
+"Hấp thắng rán ở chỗ: giữ dinh dưỡng, vị tự nhiên, ÍT DẦU MỠ.",
+"Muối chua giữ lâu nhờ ACID LACTIC từ lên men ức chế vi sinh vật gây hỏng.",
+"Chạm trực tiếp nguồn nhiệt (than, lò) = NƯỚNG.",
+"Thiếu chất lâu ngày → SUY DINH DƯỠNG; béo phì là do ăn thừa, đừng nhầm hai hướng.",
+"Kho = nước VỪA PHẢI + vị MẶN ĐẬM; luộc thì nhiều nước.",
+"Dụng cụ sống – chín phải TÁCH RIÊNG để tránh nhiễm khuẩn chéo."
+];
+var MEM_NDS=[
+"Sơn tường và nội thất là HOÀN THIỆN; mã khóa cửa phải GIỮ BÍ MẬT mới gọi là an ninh.",
+"Dao thớt thái thịt sống mà lau sơ rồi cắt đồ ăn sống = nhiễm khuẩn chéo — ý d sai rõ nhất.",
+"Thịt cá để lâu thì NGĂN ĐÔNG; rau xanh cho ngăn đá là hỏng rau — rau thuộc về ngăn mát, bọc kín.",
+"Dầu chiên lại nhiều lần + bốc khói đen = sinh chất độc. Canh và rán dùng nhiệt; nộm trộn thì không."
+];
+var MEM_NFLASH=[
+"Vai trò số 1 của nhà ở: BẢO VỆ con người.",
+"Chuẩn bị → Thi công → Hoàn thiện, không đảo thứ tự.",
+"Chuẩn bị = vẽ thiết kế + chọn và tập kết vật liệu.",
+"Thi công = móng, khung, tường, mái.",
+"Hoàn thiện = trát, sơn, điện, nước.",
+"Tự nhiên: cát đá gỗ tre — Nhân tạo: gạch xi măng thép kính.",
+"Nhà sàn: cột gỗ, sàn cao, miền núi.",
+"Nhà thông minh: tiện ích – an ninh – tiết kiệm năng lượng.",
+"4 nhóm: bột đường – đạm – béo – vitamin & khoáng.",
+"Bột đường = năng lượng chủ yếu.",
+"Lạnh 1–7°C; đông dưới 0°C.",
+"Acid lactic từ lên men = “vệ sĩ” của món muối chua.",
+"Luộc nhiều nước; kho ít nước mặn đậm; nướng nhiệt trực tiếp.",
+"Tách dao thớt sống – chín để chặn nhiễm khuẩn chéo."
+];
+var MEM_NESSAY=[
+"4 yếu tố: đúng bữa (3 bữa, cách 4–5 giờ) – đúng cách (nhai kĩ, vui vẻ) – an toàn vệ sinh – đủ nước 1,5–2 lít.",
+"Tôm: ngăn đá hoặc phơi khô. Cải bẹ: muối chua (không dùng nhiệt). Gà cho ông bà: hấp/luộc. Khoai mốc, mọc mầm: bỏ.",
+"Thiếu rau xanh và trái cây là chưa hợp lí; bỏ nước ngọt có gas, thay bằng nước lọc.",
+"Bột đường cho năng lượng; đạm xây cơ thể; vitamin & khoáng giúp xương, cơ, miễn dịch và chuyển hóa."
+];
+
+/* ============ BỘ MÁY DÙNG CHUNG CHO KHTN & CÔNG NGHỆ (cùng mẫu với Tin học) ============ */
+function createSubject(cfg){
+  var P=cfg.P, D=cfg.data, MEM=cfg.mem, NM=cfg.names;
+  var S={known:{},mcqAns:{},mcqOrder:[],dsPick:{},dsDone:{},shortDone:{},essayKnown:{},errMap:{},
+         flashOrder:[],flashPos:0,flipped:false,examTimer:null,examQs:[],examAns:{},examLeft:0,examDone:false};
+  window[NM.known]=S.known; window[NM.mcqAns]=S.mcqAns; window[NM.dsPick]=S.dsPick; window[NM.dsDone]=S.dsDone;
+  if(NM.shortDone)window[NM.shortDone]=S.shortDone;
+  window[NM.essayKnown]=S.essayKnown;
+  window[NM.examQs]=S.examQs; window[NM.examAns]=S.examAns; window[NM.examLeft]=0; window[NM.examDone]=false;
+  function save(){ try{ localStorage.setItem(cfg.saveKey, JSON.stringify({known:S.known,mcqAns:S.mcqAns,dsPick:S.dsPick,dsDone:S.dsDone,shortDone:S.shortDone,essayKnown:S.essayKnown,errMap:S.errMap})); }catch(e){} }
+  function load(){ try{ var raw=localStorage.getItem(cfg.saveKey); if(!raw)return; var d=JSON.parse(raw);
+    if(d.known)S.known=d.known; if(d.mcqAns)S.mcqAns=d.mcqAns; if(d.dsPick)S.dsPick=d.dsPick;
+    if(d.dsDone)S.dsDone=d.dsDone; if(d.shortDone)S.shortDone=d.shortDone; if(d.essayKnown)S.essayKnown=d.essayKnown; if(d.errMap)S.errMap=d.errMap;
+    window[NM.known]=S.known; window[NM.mcqAns]=S.mcqAns; window[NM.dsPick]=S.dsPick; window[NM.dsDone]=S.dsDone;
+    if(NM.shortDone)window[NM.shortDone]=S.shortDone; window[NM.essayKnown]=S.essayKnown;
+  }catch(e){} }
+  load();
+  function upd(){
+    var kc=Object.keys(S.known).filter(function(k){return S.known[k]}).length;
+    var mc=Object.keys(S.mcqAns).filter(function(k){return S.mcqAns[k]===true}).length;
+    var dsOk=0; Object.keys(S.dsDone).forEach(function(g){ if(D.ds[g]) D.ds[g].items.forEach(function(it,ii){ if(S.dsPick[g+"_"+ii]===it[1]) dsOk++; }); });
+    var shOk=0; if(D.short) shOk=Object.keys(S.shortDone).filter(function(k){return S.shortDone[k]===true}).length;
+    var es=Object.keys(S.essayKnown).filter(function(k){return S.essayKnown[k]}).length;
+    var dsTotal=0; D.ds.forEach(function(G){ dsTotal+=G.items.length; });
+    var total=D.flash.length+D.mcq.length+dsTotal+(D.short?D.short.length:0)+D.essays.length;
+    var done=kc+mc+dsOk+shOk+es, pct=total?Math.round(done/total*100):0;
+    var pp=$(P+"ProgPct"); if(pp){ pp.textContent=pct+"%"; $(P+"ProgBar").style.width=pct+"%"; }
+    var lp=$("land"+cfg.land+"Pct"); if(lp){ lp.textContent=pct+"%"; $("land"+cfg.land+"Bar").style.width=pct+"%"; }
+    if($(P+"StCard")){ $(P+"StCard").textContent=kc+"/"+D.flash.length; $(P+"StMcq").textContent=mc+"/"+D.mcq.length;
+      $(P+"StErr").textContent=Object.keys(S.errMap).filter(function(k){return !S.errMap[k].fixed}).length; }
+    if($(P+"FlashKnown")) $(P+"FlashKnown").textContent=kc;
+    var msg = pct===0 ? "Bắt đầu bằng “Học bài” để nắm ý chính, rồi lật thẻ nhớ nhé!" :
+      pct<40 ? "Tốt lắm! Cứ học tiếp theo lộ trình: Học bài → Thẻ nhớ → Luyện câu hỏi." :
+      pct<75 ? "Đã đi được hơn nửa đường rồi. Nhớ ghé “Sổ lỗi sai” để vá lỗ hổng nhé!" :
+      pct<100 ? "Sắp về đích! Làm một bài Thi thử bấm giờ để kiểm tra nào." :
+      "Xuất sắc! Con đã ôn hết toàn bộ đề cương. Trước ngày thi chỉ cần xem lại Sổ lỗi sai thôi!";
+    if($(P+"ProgMsg")) $(P+"ProgMsg").textContent=msg;
+    var sc=$(P+"McqScore"); if(sc) sc.textContent = Object.keys(S.mcqAns).length? ("Đúng "+mc+"/"+D.mcq.length+" câu đã làm") : "";
+    save();
+  }
+  window[NM.upd]=upd;
+  function addErr(key,label,correct){ S.errMap[key]={label:label,correct:correct,fixed:false}; renderErrs(); upd(); }
+  function markFixed(key){ if(S.errMap[key]) S.errMap[key].fixed=true; save(); renderErrs(); upd(); }
+  function fixErr(key){ if(S.errMap[key]) S.errMap[key].fixed=true; renderErrs(); upd(); }
+  /* ---- Học bài ---- */
+  (function(){
+    var h="";
+    D.lessons.forEach(function(L){
+      h+='<div class="card lesson"><span class="tag '+cfg.tagCls+'">'+cfg.lessonTag+'</span><h3>'+L.t+'</h3><ul>';
+      L.pts.forEach(function(p){h+="<li>"+p+"</li>"});
+      h+='</ul><div class="mem">'+L.mem+'</div></div>';
+    });
+    $(P+"Lessons").innerHTML=h;
+  })();
+  /* ---- Thẻ nhớ ---- */
+  S.flashOrder=D.flash.map(function(_,i){return i});
+  function showCard(){
+    var idx=S.flashOrder[S.flashPos]; S.flipped=false; $(P+"FlashInner").classList.remove("flip");
+    $(P+"FlashQ").textContent=D.flash[idx][0]; $(P+"FlashA").textContent=D.flash[idx][1];
+    $(P+"FlashIdx").textContent=S.flashPos+1;
+  }
+  $(P+"FlashInner").addEventListener("click",function(){ S.flipped=!S.flipped; this.classList.toggle("flip",S.flipped); });
+  $(P+"FlashInner").addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault(); this.click();} });
+  function nextCard(){ S.flashPos=(S.flashPos+1)%S.flashOrder.length; showCard(); }
+  $(P+"BtnKnow").addEventListener("click",function(){ S.known[S.flashOrder[S.flashPos]]=true; nextCard(); upd(); });
+  $(P+"BtnNotKnow").addEventListener("click",function(){ S.known[S.flashOrder[S.flashPos]]=false; nextCard(); upd(); });
+  $(P+"BtnNextCard").addEventListener("click",nextCard);
+  $(P+"BtnPrevCard").addEventListener("click",function(){ S.flashPos=(S.flashPos-1+S.flashOrder.length)%S.flashOrder.length; showCard(); });
+  $(P+"BtnShuffleCard").addEventListener("click",function(){ shuffle(S.flashOrder); S.flashPos=0; showCard(); });
+  showCard();
+  /* ---- Trắc nghiệm ---- */
+  S.mcqOrder=D.mcq.map(function(_,i){return i});
+  function renderMcq(){
+    var h="";
+    S.mcqOrder.forEach(function(qi,pos){
+      var Q=D.mcq[qi], answered=S.mcqAns.hasOwnProperty(qi);
+      h+='<div class="card"><span class="tag '+cfg.tagCls+'">'+cfg.icon+' '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+      Q.o.forEach(function(op,oi){
+        var cls="opt", dis="";
+        if(answered){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(S.mcqAns["pick_"+qi]===oi)cls+=" wrong"; }
+        h+='<button class="'+cls+'" data-'+P+'q="'+qi+'" data-'+P+'o="'+oi+'"'+dis+'>'+String.fromCharCode(65+oi)+'. '+op+'</button>';
+      });
+      h+='</div><div class="explain'+(answered?" show":"")+'" id="'+P+'ex-'+qi+'">💡 '+Q.e+(answered&&MEM.mcq[qi]?memlineHTML(MEM.mcq[qi]):"")+'</div></div>';
+    });
+    $(P+"McqList").innerHTML=h;
+  }
+  $(P+"McqList").addEventListener("click",function(e){
+    var b=e.target.closest(".opt"); if(!b||b.disabled)return;
+    var qi=+b.getAttribute("data-"+P+"q"), oi=+b.getAttribute("data-"+P+"o"), Q=D.mcq[qi];
+    S.mcqAns["pick_"+qi]=oi; S.mcqAns[qi]=(oi===Q.c);
+    if(oi===Q.c) fixErr(P+"mcq"+qi); else addErr(P+"mcq"+qi, Q.q, Q.o[Q.c]);
+    renderMcq(); upd();
+  });
+  $(P+"BtnShuffleMcq").addEventListener("click",function(){ shuffle(S.mcqOrder); renderMcq(); });
+  $(P+"BtnResetMcq").addEventListener("click",function(){ Object.keys(S.mcqAns).forEach(function(k){delete S.mcqAns[k]}); D.mcq.forEach(function(_,i){fixErr(P+"mcq"+i)}); renderMcq(); upd(); });
+  renderMcq();
+  /* ---- Đúng – Sai ---- */
+  (function(){
+    var h="";
+    D.ds.forEach(function(G,gi){
+      h+='<div class="card"><span class="tag '+cfg.tagCls+'">'+cfg.icon+' '+G.b+'</span><p class="qtext">'+G.t+'</p><p style="font-size:15px;background:var(--bg);border-radius:10px;padding:10px">'+G.txt+'</p>';
+      G.items.forEach(function(it,ii){
+        h+='<div class="dsitem"><p><b>'+String.fromCharCode(97+ii)+')</b> '+it[0]+' <span class="res" id="'+P+'dsr-'+gi+'-'+ii+'"></span></p><div class="dsbtns"><button class="dsbtn" data-'+P+'g="'+gi+'" data-'+P+'i="'+ii+'" data-'+P+'v2="1">Đúng</button><button class="dsbtn" data-'+P+'g="'+gi+'" data-'+P+'i="'+ii+'" data-'+P+'v2="0">Sai</button></div></div>';
+      });
+      h+='<div class="btnrow"><button class="btn small" style="background:'+cfg.colorVar+'" data-'+P+'check="'+gi+'">Kiểm tra câu này</button></div><div class="explain" id="'+P+'dsex-'+gi+'">💡 '+G.e+(MEM.ds[gi]?memlineHTML(MEM.ds[gi]):"")+'</div></div>';
+    });
+    $(P+"DsList").innerHTML=h;
+  })();
+  $(P+"DsList").addEventListener("click",function(e){
+    var b=e.target.closest(".dsbtn");
+    if(b){ var g=b.getAttribute("data-"+P+"g"),i=b.getAttribute("data-"+P+"i"),v=+b.getAttribute("data-"+P+"v2"); S.dsPick[g+"_"+i]=v;
+      var sibs=b.parentElement.querySelectorAll(".dsbtn"); sibs.forEach(function(x){x.classList.remove("selT","selF")});
+      b.classList.add(v===1?"selT":"selF"); save(); return; }
+    var c=e.target.closest("[data-"+P+"check]");
+    if(c){ var gi=+c.getAttribute("data-"+P+"check"); S.dsDone[gi]=true;
+      D.ds[gi].items.forEach(function(it,ii){
+        var r=$(P+"dsr-"+gi+"-"+ii), pick=S.dsPick[gi+"_"+ii];
+        if(pick===undefined){ r.textContent="· chưa chọn"; r.className="res no"; }
+        else if(pick===it[1]){ r.textContent="✓ Đúng rồi!"; r.className="res ok"; fixErr(P+"ds"+gi+"_"+ii); }
+        else { r.textContent="✗ Sai — đáp án: "+(it[1]===1?"Đúng":"Sai"); r.className="res no"; addErr(P+"ds"+gi+"_"+ii, D.ds[gi].t+" — ý "+String.fromCharCode(97+ii)+": "+it[0], it[1]===1?"Đúng":"Sai"); }
+      });
+      $(P+"dsex-"+gi).classList.add("show"); upd();
+    }
+  });
+  /* ---- Trả lời ngắn (chỉ KHTN) ---- */
+  if(D.short){
+    (function(){
+      var h="";
+      D.short.forEach(function(SQ,si){
+        h+='<div class="card"><span class="tag '+cfg.tagCls+'">'+cfg.icon+' '+SQ.b+'</span><p class="qtext">Câu '+(si+1)+'. '+SQ.q+'</p><div class="numrow"><input type="text" inputmode="decimal" id="'+P+'sh-in-'+si+'" placeholder="Nhập số…" aria-label="Đáp án câu '+(si+1)+'"><button class="btn" style="background:'+cfg.colorVar+'" data-'+P+'sh="'+si+'">Kiểm tra</button></div><div class="res" id="'+P+'sh-r-'+si+'"></div><div class="explain" id="'+P+'sh-e-'+si+'">💡 '+SQ.h+(MEM.short&&MEM.short[si]?memlineHTML(MEM.short[si]):"")+'</div></div>';
+      });
+      $(P+"ShortList").innerHTML=h;
+    })();
+    $(P+"ShortList").addEventListener("click",function(e){
+      var b=e.target.closest("[data-"+P+"sh]"); if(!b)return;
+      var si=+b.getAttribute("data-"+P+"sh"), SQ=D.short[si];
+      var raw=$(P+"sh-in-"+si).value.trim().replace(",",".").replace("%","").replace("°C","").trim();
+      var val=parseFloat(raw), r=$(P+"sh-r-"+si);
+      if(isNaN(val)){ r.textContent="Con chưa nhập số hợp lệ — chỉ nhập số thôi nhé!"; r.className="res no"; return; }
+      if(Math.abs(val-SQ.a)<=Math.max(SQ.tol,0.001)){ r.textContent="🎉 Chính xác! Đáp án: "+String(SQ.a).replace(".",","); r.className="res ok"; S.shortDone[si]=true; fixErr(P+"sh"+si); }
+      else { r.textContent="Chưa đúng rồi. Xem gợi ý bên dưới và tính lại nhé!"; r.className="res no"; S.shortDone[si]=false; addErr(P+"sh"+si, SQ.q, String(SQ.a).replace(".",",")); }
+      $(P+"sh-e-"+si).classList.add("show"); upd();
+    });
+  }
+  /* ---- Tự luận ---- */
+  (function(){
+    var h="";
+    D.essays.forEach(function(E,ei){
+      h+='<details class="essay"><summary><span class="tag '+cfg.tagCls+'">'+cfg.icon+' '+E.b+'</span> '+E.t+' <span style="color:'+cfg.colorVar+'">▾</span></summary><ul>';
+      E.pts.forEach(function(p){h+="<li>"+p+"</li>"});
+      h+='</ul>'+(MEM.essay[ei]?memlineHTML(MEM.essay[ei]):"");
+      h+='<button class="btn small sec2" data-'+P+'essay="'+ei+'">Đánh dấu đã thuộc</button></details>';
+    });
+    $(P+"EssayList").innerHTML=h;
+  })();
+  $(P+"EssayList").addEventListener("click",function(e){
+    var b=e.target.closest("[data-"+P+"essay]"); if(!b)return;
+    var ei=+b.getAttribute("data-"+P+"essay");
+    S.essayKnown[ei]=!S.essayKnown[ei];
+    b.textContent=S.essayKnown[ei]?"✅ Đã thuộc câu này":"Đánh dấu đã thuộc";
+    b.classList.toggle("knownBtn",!!S.essayKnown[ei]); b.classList.toggle("on",!!S.essayKnown[ei]);
+    if(S.essayKnown[ei]){b.style.background="var(--ok)";b.style.color="#fff";b.style.borderColor="var(--ok)"}else{b.style.background="";b.style.color="";b.style.borderColor=""}
+    upd();
+  });
+  /* ---- Thi thử ---- */
+  function startExam(){
+    S.examQs=shuffle(D.mcq.map(function(_,i){return i}).slice()).slice(0,cfg.examCount);
+    S.examAns={}; S.examDone=false; S.examLeft=cfg.examMinutes*60;
+    window[NM.examQs]=S.examQs; window[NM.examAns]=S.examAns; window[NM.examLeft]=S.examLeft; window[NM.examDone]=false;
+    $(P+"ExamIntro").style.display="none"; $(P+"ExamResult").innerHTML=""; $(P+"ExamBody").style.display="block";
+    var h="";
+    S.examQs.forEach(function(qi,pos){
+      var Q=D.mcq[qi];
+      h+='<div class="card"><span class="tag '+cfg.tagCls+'">'+cfg.icon+' '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+      Q.o.forEach(function(op,oi){ h+='<button class="opt" data-'+P+'eq="'+qi+'" data-'+P+'eo="'+oi+'">'+String.fromCharCode(65+oi)+'. '+op+'</button>'; });
+      h+="</div></div>";
+    });
+    $(P+"ExamList").innerHTML=h;
+    $(P+"ExamTimer").textContent=fmtT(S.examLeft); $(P+"ExamTimer").classList.remove("low");
+    clearInterval(S.examTimer);
+    S.examTimer=setInterval(function(){ S.examLeft--; window[NM.examLeft]=S.examLeft; $(P+"ExamTimer").textContent=fmtT(Math.max(S.examLeft,0)); if(S.examLeft<=60)$(P+"ExamTimer").classList.add("low"); if(S.examLeft<=0){ window[NM.submit](true); } },1000);
+    forgetScroll(P+"exam");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  window[NM.start]=startExam;
+  $(P+"ExamList").addEventListener("click",function(e){
+    if(S.examDone)return;
+    var b=e.target.closest(".opt"); if(!b)return;
+    var qi=b.getAttribute("data-"+P+"eq"); S.examAns[qi]=+b.getAttribute("data-"+P+"eo");
+    var sibs=b.parentElement.querySelectorAll(".opt"); sibs.forEach(function(x){x.style.borderColor="";x.style.background=""});
+    b.style.borderColor=cfg.colorVar; b.style.background=cfg.colorBg;
+  });
+  function submitExam(auto){
+    if(S.examDone)return; S.examDone=true; window[NM.examDone]=true; clearInterval(S.examTimer);
+    var score=0, wrong=[];
+    S.examQs.forEach(function(qi){ var Q=D.mcq[qi]; if(S.examAns[qi]===Q.c){score++; fixErr(P+"mcq"+qi);} else { wrong.push(qi); addErr(P+"mcq"+qi, Q.q, Q.o[Q.c]); } });
+    var total=S.examQs.length||cfg.examCount;
+    var point=(score/total*10).toFixed(1).replace(".",",");
+    var ratio=total?score/total:0;
+    var h='<div class="card"><p style="text-align:center;margin:0 0 4px;font-weight:900;font-size:19px">'+cfg.examTitle+'</p><div class="scoreBig">'+score+'/'+total+' câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+(ratio>=0.9?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":ratio>=0.7?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":ratio>=0.5?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
+    if(wrong.length){ h+="<h3>Các câu cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=D.mcq[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
+    else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
+    h+='<div class="btnrow"><button class="btn" style="background:'+cfg.colorVar+'" onclick="'+NM.start+'()">Thi thử lại (đề mới)</button><button class="btn sec2" onclick="go'+cfg.UP+'(\''+P+'errors\')">Xem sổ lỗi sai</button></div></div>';
+    $(P+"ExamResult").innerHTML=h; $(P+"ExamBody").style.display="none"; $(P+"ExamIntro").style.display="block";
+    upd();
+    $(P+"ExamResult").scrollIntoView({behavior:"smooth"});
+  }
+  window[NM.submit]=submitExam;
+  $(P+"BtnStartExam").addEventListener("click",startExam);
+  $(P+"BtnSubmitExam").addEventListener("click",function(){ window[NM.submit](false); });
+  /* ---- Sổ lỗi sai ---- */
+  function renderErrsBase(){
+    var keys=Object.keys(S.errMap);
+    if(!keys.length){ $(P+"ErrList").innerHTML='<div class="card empty">🎉 Sổ đang trống — chưa có câu sai nào. Làm bài mà sai thì câu đó sẽ tự xuất hiện ở đây.</div>'; return; }
+    var h="";
+    keys.forEach(function(k){ var E=S.errMap[k]; h+='<div class="card"><p style="margin:0 0 6px;font-weight:600">✗ '+E.label+'</p><p style="margin:0;font-size:15px">Đáp án đúng: <b style="color:var(--ok)">'+E.correct+'</b></p></div>'; });
+    $(P+"ErrList").innerHTML=h;
+  }
+  function renderErrs(){ renderErrsBase(); augmentErrList(); }
+  $(P+"BtnClearErr").addEventListener("click",function(){ S.errMap={}; renderErrs(); upd(); });
+  /* ---- Khôi phục giao diện theo tiến độ đã lưu ---- */
+  (function(){
+    D.ds.forEach(function(G,gi){
+      G.items.forEach(function(it,ii){
+        var pick=S.dsPick[gi+"_"+ii];
+        if(pick!==undefined){
+          var btns=document.querySelectorAll('.dsbtn[data-'+P+'g="'+gi+'"][data-'+P+'i="'+ii+'"]');
+          btns.forEach(function(x){ if(+x.getAttribute("data-"+P+"v2")===pick) x.classList.add(pick===1?"selT":"selF"); });
+        }
+        if(S.dsDone[gi]){
+          var r=$(P+"dsr-"+gi+"-"+ii);
+          if(pick===undefined){ r.textContent="· chưa chọn"; r.className="res no"; }
+          else if(pick===it[1]){ r.textContent="✓ Đúng rồi!"; r.className="res ok"; }
+          else { r.textContent="✗ Sai — đáp án: "+(it[1]===1?"Đúng":"Sai"); r.className="res no"; }
+        }
+      });
+      if(S.dsDone[gi]) $(P+"dsex-"+gi).classList.add("show");
+    });
+    if(D.short) D.short.forEach(function(SQ,si){
+      if(S.shortDone[si]){
+        var r=$(P+"sh-r-"+si);
+        r.textContent="🎉 Chính xác! Đáp án: "+String(SQ.a).replace(".",",");
+        r.className="res ok";
+        $(P+"sh-e-"+si).classList.add("show");
+      }
+    });
+    D.essays.forEach(function(E,ei){
+      if(S.essayKnown[ei]){
+        var b=document.querySelector('[data-'+P+'essay="'+ei+'"]');
+        if(b){ b.textContent="✅ Đã thuộc câu này"; b.classList.add("knownBtn","on"); b.style.background="var(--ok)"; b.style.color="#fff"; b.style.borderColor="var(--ok)"; }
+      }
+    });
+  })();
+  /* ============ CÔ DẠY LẠI: mẹo nhớ + trả lời lại ============ */
+  function memForErr(k){
+    var m;
+    if((m=k.match(new RegExp("^"+P+"mcq(\\d+)$")))) return MEM.mcq[+m[1]]||"";
+    if((m=k.match(new RegExp("^"+P+"ds(\\d+)_")))) return MEM.ds[+m[1]]||"";
+    if(D.short&&(m=k.match(new RegExp("^"+P+"sh(\\d+)$")))) return (MEM.short||[])[+m[1]]||"";
+    return "";
+  }
+  function buildMcqRetry(area,qi,onSuccess){
+    var Q=D.mcq[qi];
+    var order=shuffle(Q.o.map(function(_,i){return i}));
+    area.innerHTML='<p style="font-weight:800;margin:4px 0 8px">Nghe cô giảng xong rồi, con chọn lại đáp án đúng nhé:</p><div class="opts"></div><div class="praise" style="display:none"></div>';
+    var opts=area.querySelector(".opts"), pr=area.querySelector(".praise");
+    order.forEach(function(oi){
+      var b=document.createElement("button"); b.className="opt"; b.type="button";
+      b.textContent=String.fromCharCode(65+oi)+". "+Q.o[oi];
+      b.addEventListener("click",function(){
+        if(oi===Q.c){
+          opts.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+          b.classList.add("right"); pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+          if(onSuccess)onSuccess();
+        }else{
+          b.classList.add("wrong"); b.disabled=true;
+          pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Nhớ lại mẹo nhớ của cô rồi chọn lại nhé!";
+        }
+      });
+      opts.appendChild(b);
+    });
+  }
+  function buildDsItemRetry(area,gi,ii,onSuccess){
+    var G=D.ds[gi]; var it=G.items[ii]; var ans=it[1];
+    area.innerHTML='<p style="font-weight:700;margin:6px 0 6px">Ý '+String.fromCharCode(97+ii)+'): '+it[0]+'</p><div class="dsbtns"><button class="dsbtn" type="button" data-v="1">Đúng</button><button class="dsbtn" type="button" data-v="0">Sai</button></div><div class="praise" style="display:none"></div>';
+    var pr=area.querySelector(".praise");
+    area.querySelectorAll(".dsbtn").forEach(function(b){
+      b.addEventListener("click",function(){
+        var v=+b.getAttribute("data-v");
+        if(v===ans){
+          area.querySelectorAll(".dsbtn").forEach(function(x){x.disabled=true});
+          b.classList.add(ans===1?"selT":"selF");
+          pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+          S.dsPick[gi+"_"+ii]=ans; var r=$(P+"dsr-"+gi+"-"+ii); if(r){r.textContent="✓ Đúng rồi!"; r.className="res ok";} save();
+          if(onSuccess)onSuccess();
+        }else{
+          b.classList.add("wrong"); b.disabled=true;
+          pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Nghe lại lời cô giảng rồi chọn lại nhé!";
+        }
+      });
+    });
+  }
+  function buildShortRetry(area,si,onSuccess){
+    var SQ=D.short[si];
+    area.innerHTML='<p style="font-weight:800;margin:4px 0 8px">Con tính lại rồi gõ đáp án đúng vào đây nhé:</p><div class="numrow"><input type="text" inputmode="decimal" placeholder="Nhập số…"><button class="btn" type="button" style="background:'+cfg.colorVar+'">Kiểm tra</button></div><div class="praise" style="display:none"></div>';
+    var inp=area.querySelector("input"), btn=area.querySelector("button"), pr=area.querySelector(".praise");
+    btn.addEventListener("click",function(){
+      var raw=inp.value.trim().replace(",",".").replace("%","").replace("°C","").trim();
+      var val=parseFloat(raw);
+      if(!isNaN(val)&&Math.abs(val-SQ.a)<=Math.max(SQ.tol,0.001)){
+        inp.disabled=true; btn.disabled=true;
+        pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+        S.shortDone[si]=true; save();
+        var r=$(P+"sh-r-"+si); if(r){ r.textContent="🎉 Chính xác! Đáp án: "+String(SQ.a).replace(".",","); r.className="res ok"; }
+        var ex=$(P+"sh-e-"+si); if(ex)ex.classList.add("show");
+        if(onSuccess)onSuccess();
+      }else{
+        pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Xem lại gợi ý của cô rồi tính lại nhé!";
+      }
+    });
+  }
+  function teachBoxMcq(qi){
+    var Q=D.mcq[qi];
+    var pick=S.mcqAns["pick_"+qi];
+    var chosen=(pick!==undefined&&Q.o[pick])?Q.o[pick]:null;
+    var box=document.createElement("div"); box.className="teach";
+    box.innerHTML='<h4>👩‍🏫 Cô dạy lại nhé</h4>'
+      +'<p><b>Con sai ở chỗ này:</b> '+(chosen?('Con đã chọn “'+chosen+'”. Đáp án này nghe quen quen nên rất dễ nhầm, nhưng chưa đúng với ý của câu hỏi này đâu con.'):'Con chưa chọn được đáp án đúng cho câu này.')+'</p>'
+      +'<p><b>Đáp án đúng là: '+Q.o[Q.c]+'.</b> '+Q.e+'</p>'
+      +memlineHTML(MEM.mcq[qi])
+      +'<div class="retryArea"></div>'
+      +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con trả lời lại</button></div>';
+    var btn=box.querySelector("button");
+    btn.addEventListener("click",function(){
+      btn.parentElement.style.display="none";
+      buildMcqRetry(box.querySelector(".retryArea"),qi,function(){
+        S.mcqAns[qi]=true; S.mcqAns["pick_"+qi]=D.mcq[qi].c; markFixed(P+"mcq"+qi); renderMcq(); upd();
+        setTimeout(function(){
+          var nb=document.querySelector('#'+P+'McqList .opt[data-'+P+'q="'+qi+'"]'); if(!nb)return;
+          var card=nb.closest(".card"); var d=document.createElement("div"); d.className="teach";
+          d.innerHTML='<p class="praise" style="margin:0">✅ '+praise()+' Câu này con đã sửa đúng rồi!</p>'+memlineHTML(MEM.mcq[qi]);
+          card.appendChild(d);
+        },0);
+      });
+    });
+    return box;
+  }
+  $(P+"McqList").addEventListener("click",function(e){
+    var b=e.target.closest(".opt"); if(!b||!b.hasAttribute("data-"+P+"q"))return;
+    var qi=+b.getAttribute("data-"+P+"q"), oi=+b.getAttribute("data-"+P+"o");
+    setTimeout(function(){
+      var nb=document.querySelector('#'+P+'McqList .opt[data-'+P+'q="'+qi+'"]'); if(!nb)return;
+      var card=nb.closest(".card"); var ex=card.querySelector(".explain");
+      if(oi===D.mcq[qi].c){
+        if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
+      }else{
+        if(!card.querySelector(".teach")){ var tb=teachBoxMcq(qi); card.appendChild(tb); scrollTeach(tb); }
+      }
+    },0);
+  });
+  /* Đúng – Sai: ý nào sai cô dạy lại ý đó */
+  $(P+"DsList").addEventListener("click",function(e){
+    var c=e.target.closest("[data-"+P+"check]"); if(!c)return;
+    var gi=+c.getAttribute("data-"+P+"check"), G=D.ds[gi];
+    var card=c.closest(".card"); if(!card)return;
+    var old=card.querySelector(".teach"); if(old)old.remove();
+    var wrong=[], unchosen=[];
+    G.items.forEach(function(it,ii){
+      var p=S.dsPick[gi+"_"+ii];
+      if(p===undefined)unchosen.push(ii); else if(p!==it[1])wrong.push(ii);
+    });
+    if(!wrong.length&&!unchosen.length){
+      var ex=card.querySelector(".explain");
+      if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise()+" Cả 4 ý đều đúng hết!"; ex.appendChild(pr); }
+      return;
+    }
+    var box=document.createElement("div"); box.className="teach";
+    var h='<h4>👩‍🏫 Cô dạy lại nhé</h4>';
+    wrong.forEach(function(ii){
+      h+='<p><b>Con sai ở chỗ này:</b> Ý '+String.fromCharCode(97+ii)+') con chọn <b>'+(S.dsPick[gi+"_"+ii]===1?"Đúng":"Sai")+'</b> nhưng đáp án đúng là <b>'+(G.items[ii][1]===1?"Đúng":"Sai")+'</b>.</p>';
+    });
+    unchosen.forEach(function(ii){
+      h+='<p><b>Ý '+String.fromCharCode(97+ii)+') con chưa chọn</b> — làm lại cùng cô ở dưới nhé.</p>';
+    });
+    h+='<p><b>Cô giảng lại:</b> '+G.e+'</p>'+memlineHTML(MEM.ds[gi]);
+    box.innerHTML=h;
+    var todo=wrong.concat(unchosen), remain=todo.length;
+    todo.forEach(function(ii){
+      var area=document.createElement("div"); area.className="retryArea"; box.appendChild(area);
+      buildDsItemRetry(area,gi,ii,function(){
+        markFixed(P+"ds"+gi+"_"+ii);
+        remain--;
+        if(remain===0){ var pr2=document.createElement("p"); pr2.className="praise"; pr2.textContent="✅ "+praise()+" Con đã sửa đúng hết các ý sai của câu này rồi!"; box.appendChild(pr2); }
+      });
+    });
+    card.appendChild(box);
+    scrollTeach(box);
+  });
+  /* Trả lời ngắn: sai → cô dạy lại + gõ lại */
+  if(D.short){
+    $(P+"ShortList").addEventListener("click",function(e){
+      var b=e.target.closest("[data-"+P+"sh]"); if(!b)return;
+      var si=+b.getAttribute("data-"+P+"sh");
+      setTimeout(function(){
+        var r=$(P+"sh-r-"+si); if(!r)return;
+        var ex=$(P+"sh-e-"+si);
+        if(S.shortDone[si]===true){
+          if(ex&&!ex.querySelector(".praise")){ var pr=document.createElement("div"); pr.className="praise"; pr.textContent=praise(); ex.appendChild(pr); }
+          return;
+        }
+        if(S.shortDone[si]!==false)return;
+        var card=b.closest(".card"); if(!card||card.querySelector(".teach"))return;
+        var SQ=D.short[si];
+        var box=document.createElement("div"); box.className="teach";
+        box.innerHTML='<h4>👩‍🏫 Cô dạy lại nhé</h4>'
+          +'<p><b>Cô giảng lại cách làm:</b> '+SQ.h+'</p>'
+          +memlineHTML((MEM.short||[])[si])
+          +'<div class="retryArea"></div>'
+          +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con làm lại</button></div>';
+        var btn=box.querySelector("button");
+        btn.addEventListener("click",function(){
+          btn.parentElement.style.display="none";
+          buildShortRetry(box.querySelector(".retryArea"),si,function(){
+            markFixed(P+"sh"+si); upd();
+            var pr2=document.createElement("p"); pr2.className="praise"; pr2.textContent="✅ Câu này con đã sửa đúng rồi!"; box.appendChild(pr2);
+          });
+        });
+        card.appendChild(box);
+        scrollTeach(box);
+      },0);
+    });
+  }
+  /* Thi thử: câu sai có cô dạy lại + trả lời lại */
+  var _seOrig=window[NM.submit];
+  window[NM.submit]=function(auto){
+    _seOrig(auto);
+    var resEl=$(P+"ExamResult"); if(!resEl)return;
+    var card=resEl.querySelector(".card"); if(!card)return;
+    S.examQs.forEach(function(qi){
+      if(S.examAns[qi]===D.mcq[qi].c)return;
+      var Q=D.mcq[qi];
+      var chosen=(S.examAns[qi]!==undefined&&Q.o[S.examAns[qi]])?Q.o[S.examAns[qi]]:null;
+      var box=document.createElement("div"); box.className="teach";
+      box.innerHTML='<h4>👩‍🏫 Cô dạy lại câu này nhé</h4>'
+        +'<p><b>Câu hỏi:</b> '+Q.q+'</p>'
+        +'<p><b>Con sai ở chỗ này:</b> '+(chosen?('Con đã chọn “'+chosen+'” — đáp án này dễ nhầm nhưng chưa đúng đâu con.'):'Con chưa chọn đáp án cho câu này.')+'</p>'
+        +'<p><b>Đáp án đúng là: '+Q.o[Q.c]+'.</b> '+Q.e+'</p>'
+        +memlineHTML(MEM.mcq[qi])
+        +'<div class="retryArea"></div>'
+        +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con trả lời lại</button></div>';
+      var btn=box.querySelector("button");
+      btn.addEventListener("click",function(){
+        btn.parentElement.style.display="none";
+        buildMcqRetry(box.querySelector(".retryArea"),qi,function(){
+          markFixed(P+"mcq"+qi);
+          var n=document.createElement("p"); n.className="praise"; n.textContent="✅ Câu này đã được sửa trong Sổ lỗi sai rồi đấy con!"; box.appendChild(n);
+        });
+      });
+      card.appendChild(box);
+    });
+  };
+  /* Sổ lỗi sai: mẹo nhớ + trạng thái + Học lại */
+  function afterErrFixed(){
+    renderErrs();
+    var l=$(P+"ErrList"); var d=document.createElement("div"); d.className="praise"; d.style.marginBottom="10px"; d.textContent="🎉 "+praise(); if(l)l.insertBefore(d,l.firstChild);
+  }
+  function augmentErrList(){
+    var listEl=$(P+"ErrList"); if(!listEl)return;
+    var keys=Object.keys(S.errMap); if(!keys.length)return;
+    var cards=listEl.querySelectorAll(".card");
+    var unfixed=keys.filter(function(k){return !S.errMap[k].fixed});
+    var banner=document.createElement("div"); banner.className="teach"; banner.style.margin="0 0 12px";
+    if(unfixed.length===0){
+      banner.innerHTML='<p class="praise" style="margin:0">🎉 Con đã sửa hết mọi lỗi sai rồi! Cô tự hào về con — cứ giữ phong độ này đi thi nhé!</p>';
+    }else{
+      banner.innerHTML='<p style="margin:0"><b>⏳ Còn '+unfixed.length+' câu chưa sửa.</b> Bấm “Học lại câu này” để nghe cô dạy lại và trả lời lại cho nhớ nhé con.</p>';
+    }
+    var kinds={};
+    keys.forEach(function(k){ var km=k.match(/^[a-z]+/)[0]; kinds[km]=kinds[km]||{all:true,any:false}; kinds[km].any=true; if(!S.errMap[k].fixed)kinds[km].all=false; });
+    Object.keys(kinds).forEach(function(km){ if(kinds[km].any&&kinds[km].all){ var p=document.createElement("p"); p.className="praise"; p.textContent="✅ Dạng "+(cfg.errKinds[km]||km)+": con đã sửa hết các câu sai — giỏi lắm!"; banner.appendChild(p); } });
+    listEl.insertBefore(banner,listEl.firstChild);
+    cards.forEach(function(card,idx){
+      var k=keys[idx]; if(!k)return; var E=S.errMap[k];
+      var st=document.createElement("p"); st.className="statusFix";
+      st.innerHTML=E.fixed?'<span style="color:var(--ok)">✅ Đã sửa</span>':'<span style="color:var(--bad)">⏳ Chưa sửa</span>';
+      card.appendChild(st);
+      var mem=memForErr(k);
+      if(mem){ var w=document.createElement("div"); w.innerHTML=memlineHTML(mem); card.appendChild(w.firstChild); }
+      var btn=document.createElement("button"); btn.className="btn warn small"; btn.type="button"; btn.textContent="📖 Học lại câu này"; btn.style.marginTop="10px";
+      var area=document.createElement("div"); area.className="retryArea";
+      card.appendChild(btn); card.appendChild(area);
+      btn.addEventListener("click",function(){
+        btn.style.display="none";
+        var m;
+        if((m=k.match(new RegExp("^"+P+"mcq(\\d+)$")))){
+          var qi=+m[1];
+          buildMcqRetry(area,qi,function(){ S.mcqAns[qi]=true; S.mcqAns["pick_"+qi]=D.mcq[qi].c; save(); markFixed(k); afterErrFixed(); });
+        }else if((m=k.match(new RegExp("^"+P+"ds(\\d+)_(\\d+)$")))){
+          buildDsItemRetry(area,+m[1],+m[2],function(){ markFixed(k); afterErrFixed(); });
+        }else if(D.short&&(m=k.match(new RegExp("^"+P+"sh(\\d+)$")))){
+          buildShortRetry(area,+m[1],function(){ markFixed(k); afterErrFixed(); });
+        }
+      });
+    });
+  }
+  /* Thẻ nhớ: bấm “Chưa thuộc” → cô nhắc lại thẻ đó + mẹo nhớ */
+  document.addEventListener("click",function(e){
+    if(!e.target.closest("#"+P+"BtnNotKnow"))return;
+    var idx=S.flashOrder[S.flashPos]; if(idx===undefined)return;
+    var F=D.flash[idx];
+    var panel=document.getElementById("teachFlash"+cfg.UP);
+    if(!panel){
+      panel=document.createElement("div");
+      panel.id="teachFlash"+cfg.UP; panel.className="teach";
+      var flashEl=document.querySelector("#v-"+P+"flash .flash");
+      if(flashEl&&flashEl.parentNode)flashEl.parentNode.insertBefore(panel,flashEl.nextSibling);
+    }
+    panel.style.display="block";
+    panel.innerHTML='<h4>👩‍🏫 Cô nhắc lại thẻ vừa rồi nhé</h4>'
+      +'<p><b>Câu hỏi:</b> '+F[0]+'</p>'
+      +'<p><b>Đáp án:</b> '+F[1]+'</p>'
+      +memlineHTML(MEM.flash[idx])
+      +'<div class="btnrow"><button class="btn sec2 small" type="button">Đã hiểu, cảm ơn cô!</button></div>';
+    panel.querySelector("button").addEventListener("click",function(){ panel.style.display="none"; });
+    scrollTeach(panel);
+  },true);
+  /* Điều hướng riêng của môn */
+  window["go"+cfg.UP]=function(v){
+    go(v);
+    var nb=document.querySelectorAll("#"+P+"Nav .navbtn");
+    for(var j=0;j<nb.length;j++) nb[j].classList.toggle("on", nb[j].getAttribute("data-"+P+"v")===v);
+    upd();
+  };
+  document.getElementById(P+"Nav").addEventListener("click",function(e){var b=e.target.closest(".navbtn");if(b)window["go"+cfg.UP](b.getAttribute("data-"+P+"v"))});
+  renderErrs(); upd();
+  return S;
+}
+createSubject({
+  P:"k", UP:"K", land:"K", icon:"🔬", tagCls:"khtn", lessonTag:"🔬 KHTN",
+  colorVar:"var(--khtn)", colorBg:"var(--khtn-bg)",
+  data:{lessons:KLESSONS, flash:KFLASH, mcq:KMCQ, ds:KDS, short:KSHORT, essays:KESSAYS},
+  mem:{mcq:MEM_KMCQ, ds:MEM_KDS, short:MEM_KSHORT, flash:MEM_KFLASH, essay:MEM_KESSAY},
+  names:{known:"kKnown", mcqAns:"kMcqAns", dsPick:"kDsPick", dsDone:"kDsDone", shortDone:"kShortDone", essayKnown:"kEssayKnown",
+         upd:"kUpdateProgress", submit:"kSubmitExam", start:"kStartExam",
+         examQs:"kExamQs", examAns:"kExamAns", examLeft:"kExamLeft", examDone:"kExamDone"},
+  saveKey:"onthi_khtn6_cki_v1", examCount:20, examMinutes:20,
+  examTitle:"🔬 Kết quả đề thi thử KHOA HỌC TỰ NHIÊN",
+  errKinds:{kmcq:"Trắc nghiệm",kds:"Đúng – Sai",ksh:"Trả lời ngắn"}
+});
+createSubject({
+  P:"n", UP:"N", land:"N", icon:"🏠", tagCls:"cn", lessonTag:"🏠 CÔNG NGHỆ",
+  colorVar:"var(--cn)", colorBg:"var(--cn-bg)",
+  data:{lessons:NLESSONS, flash:NFLASH, mcq:NMCQ, ds:NDS, short:null, essays:NESSAYS},
+  mem:{mcq:MEM_NMCQ, ds:MEM_NDS, short:null, flash:MEM_NFLASH, essay:MEM_NESSAY},
+  names:{known:"nKnown", mcqAns:"nMcqAns", dsPick:"nDsPick", dsDone:"nDsDone", shortDone:null, essayKnown:"nEssayKnown",
+         upd:"nUpdateProgress", submit:"nSubmitExam", start:"nStartExam",
+         examQs:"nExamQs", examAns:"nExamAns", examLeft:"nExamLeft", examDone:"nExamDone"},
+  saveKey:"onthi_cn6_cki_v1", examCount:15, examMinutes:15,
+  examTitle:"🏠 Kết quả đề thi thử CÔNG NGHỆ",
+  errKinds:{nmcq:"Trắc nghiệm",nds:"Đúng – Sai"}
+});
+
+</script>
 <style>
 #tkOverlay{position:fixed;inset:0;background:rgba(10,25,20,.55);z-index:300;display:flex;align-items:center;justify-content:center;padding:14px}
 .tkCard{background:var(--card);color:var(--ink);border-radius:20px;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;padding:20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);overscroll-behavior:contain}
@@ -4359,8 +5471,8 @@ function tkWordStats(){
   return {kind:"graded", total:total, done:done, correct:correct, wrong:wrong};
 }
 
-var TK_SUBJ={ ls:"Lịch sử & Địa lí", g:"Giáo dục công dân", t:"Tin học", e:"Tiếng Anh", m:"Toán" };
-var TK_ERR={ ls:{view:"errors", goFn:"go"}, g:{view:"gerrors", goFn:"goG"}, t:{view:"terrors", goFn:"goT"}, e:{view:"eerrors", goFn:"goE"}, m:{view:"merrors", goFn:"goM"} };
+var TK_SUBJ={ ls:"Lịch sử & Địa lí", g:"Giáo dục công dân", t:"Tin học", e:"Tiếng Anh", m:"Toán", k:"Khoa học tự nhiên", n:"Công nghệ" };
+var TK_ERR={ ls:{view:"errors", goFn:"go"}, g:{view:"gerrors", goFn:"goG"}, t:{view:"terrors", goFn:"goT"}, e:{view:"eerrors", goFn:"goE"}, m:{view:"merrors", goFn:"goM"}, k:{view:"kerrors", goFn:"goK"}, n:{view:"nerrors", goFn:"goN"} };
 var TK_SECTIONS=[
  {subj:"ls", sec:"flash", label:"Thẻ nhớ", view:"v-flash", stats:tkFlashStats("FLASH","knownCards")},
  {subj:"ls", sec:"mcq", label:"Trắc nghiệm", view:"v-mcq", stats:tkMcqStats("MCQ","mcqAns")},
@@ -4386,7 +5498,16 @@ var TK_SECTIONS=[
  {subj:"m", sec:"mcq", label:"Trắc nghiệm", view:"v-mmcq", stats:tkMcqStats("MMCQ","mMcqAns")},
  {subj:"m", sec:"ds", label:"Đúng – Sai", view:"v-mds", stats:tkDsStats("MDS","mDsPick","mDsDone")},
  {subj:"m", sec:"short", label:"Trả lời ngắn", view:"v-mshort", stats:tkShortStats("MSHORT","mShortDone")},
- {subj:"m", sec:"essay", label:"Tự luận", view:"v-messay", stats:tkKnownStats("MESSAYS","mEssayKnown","câu")}
+ {subj:"m", sec:"essay", label:"Tự luận", view:"v-messay", stats:tkKnownStats("MESSAYS","mEssayKnown","câu")},
+ {subj:"k", sec:"flash", label:"Thẻ nhớ", view:"v-kflash", stats:tkFlashStats("KFLASH","kKnown")},
+ {subj:"k", sec:"mcq", label:"Trắc nghiệm", view:"v-kmcq", stats:tkMcqStats("KMCQ","kMcqAns")},
+ {subj:"k", sec:"ds", label:"Đúng – Sai", view:"v-kds", stats:tkDsStats("KDS","kDsPick","kDsDone")},
+ {subj:"k", sec:"short", label:"Trả lời ngắn", view:"v-kshort", stats:tkShortStats("KSHORT","kShortDone")},
+ {subj:"k", sec:"essay", label:"Tự luận", view:"v-kessay", stats:tkKnownStats("KESSAYS","kEssayKnown","câu")},
+ {subj:"n", sec:"flash", label:"Thẻ nhớ", view:"v-nflash", stats:tkFlashStats("NFLASH","nKnown")},
+ {subj:"n", sec:"mcq", label:"Trắc nghiệm", view:"v-nmcq", stats:tkMcqStats("NMCQ","nMcqAns")},
+ {subj:"n", sec:"ds", label:"Đúng – Sai", view:"v-nds", stats:tkDsStats("NDS","nDsPick","nDsDone")},
+ {subj:"n", sec:"essay", label:"Tự luận", view:"v-nessay", stats:tkKnownStats("NESSAYS","nEssayKnown","câu")}
 ];
 function tkIsComplete(st){ return st.total>0 && st.done>=st.total; }
 function tkKey(sec){ return sec.subj+"|"+sec.sec; }
@@ -4408,7 +5529,7 @@ function tkRenderHomeLines(){
   });
 }
 (function(){
-  var map={ ls:"progMsg", g:"gProgMsg", t:"tProgMsg", e:"eProgMsg", m:"mProgMsg" };
+  var map={ ls:"progMsg", g:"gProgMsg", t:"tProgMsg", e:"eProgMsg", m:"mProgMsg", k:"kProgMsg", n:"nProgMsg" };
   Object.keys(map).forEach(function(subj){
     var msg=document.getElementById(map[subj]); if(!msg||!msg.parentNode)return;
     var p=document.createElement("p"); p.className="tkHome"; p.id="tkHome-"+subj; p.style.display="none";
@@ -4500,7 +5621,7 @@ tkRenderHomeLines();
 /* Bọc các hàm cập nhật tiến độ: mọi thao tác làm bài đều đi qua đây */
 (function(){
   function wrap(name, subj){ var orig=window[name]; if(typeof orig!=="function")return; window[name]=function(){ var r=orig.apply(this,arguments); tkCheckSubject(subj); return r; }; }
-  wrap("updateProgress","ls"); wrap("gUpdateProgress","g"); wrap("tUpdateProgress","t"); wrap("eUpdateProgress","e"); wrap("mUpdateProgress","m");
+  wrap("updateProgress","ls"); wrap("gUpdateProgress","g"); wrap("tUpdateProgress","t"); wrap("eUpdateProgress","e"); wrap("mUpdateProgress","m"); wrap("kUpdateProgress","k"); wrap("nUpdateProgress","n");
 })();
 
 /* Đo thời gian: ghi lại lần tương tác đầu tiên trong mỗi phần ở phiên này */
@@ -4552,7 +5673,13 @@ var TK_EXAMS=[
    left:function(){ return eExamLeft; }, doneFlag:function(){ return eExamDone; } },
  { subj:"m", view:"v-mexam", wrapName:"mSubmitExam", limit:1200, label:function(){ return "Thi thử"; }, secKey:function(){ return "exam"; }, recKeys:["m|exam"],
    qs:function(){ return mExamQs; }, ans:function(){ return mExamAns; }, data:function(){ return MMCQ; },
-   left:function(){ return mExamLeft; }, doneFlag:function(){ return mExamDone; } }
+   left:function(){ return mExamLeft; }, doneFlag:function(){ return mExamDone; } },
+ { subj:"k", view:"v-kexam", wrapName:"kSubmitExam", limit:1200, label:function(){ return "Thi thử"; }, secKey:function(){ return "exam"; }, recKeys:["k|exam"],
+   qs:function(){ return window.kExamQs; }, ans:function(){ return window.kExamAns; }, data:function(){ return KMCQ; },
+   left:function(){ return window.kExamLeft; }, doneFlag:function(){ return window.kExamDone; } },
+ { subj:"n", view:"v-nexam", wrapName:"nSubmitExam", limit:900, label:function(){ return "Thi thử"; }, secKey:function(){ return "exam"; }, recKeys:["n|exam"],
+   qs:function(){ return window.nExamQs; }, ans:function(){ return window.nExamAns; }, data:function(){ return NMCQ; },
+   left:function(){ return window.nExamLeft; }, doneFlag:function(){ return window.nExamDone; } }
 ];
 function tkExamStats(cfg){
   var qs=cfg.qs(), ans=cfg.ans(), data=cfg.data(), total=qs.length, done=0, correct=0, wrong=[], wrongPick=0;
