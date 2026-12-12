@@ -431,15 +431,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="btnrow">
       <button class="btn sec2 small" id="btnPrevCard">← Thẻ trước</button>
       <button class="btn sec2 small" id="btnNextCard">Thẻ sau →</button>
-      <button class="btn sec2 small" id="btnShuffleCard">🔀 Xáo thẻ</button>
     </div>
   </section>
 
   <!-- MCQ -->
   <section class="view" id="v-mcq">
     <h2 class="sec">✅ Trắc nghiệm — 36 câu (Địa lí 18 · Lịch sử 18)</h2>
-    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
-    <div class="btnrow"><button class="btn small" id="btnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="btnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="mcqScore"></span></div>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Câu hỏi luôn theo đúng thứ tự trong đề cương.</p>
+    <div class="btnrow"><button class="btn sec2 small" id="btnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="mcqScore"></span></div>
     <div id="mcqList"></div>
   </section>
 
@@ -467,18 +466,18 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
   <!-- EXAM -->
   <section class="view" id="v-exam">
     <h2 class="sec">⏱ Thi thử Lịch sử / Thi thử Địa lí — mỗi đề 15 câu, 15 phút</h2>
-    <p class="sub">Tuy ghi chung là môn Lịch sử &amp; Địa lí nhưng ở trường thi riêng từng phân môn, nên ở đây con cũng thi riêng nhé! Chọn một đề bên dưới: mỗi đề lấy ngẫu nhiên 15 câu từ 18 câu của đúng phân môn đó, bấm giờ 15 phút, chấm điểm /10. Mỗi lần bấm thi là một bộ câu khác nhau. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <p class="sub">Tuy ghi chung là môn Lịch sử &amp; Địa lí nhưng ở trường thi riêng từng phân môn, nên ở đây con cũng thi riêng nhé! Chọn một đề bên dưới: mỗi đề gồm 15 câu đầu theo đúng thứ tự trong ngân hàng 18 câu của đúng phân môn đó, bấm giờ 15 phút, chấm điểm /10. Mỗi lần thi đều cùng một đề, cùng thứ tự câu. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
     <div id="examIntro">
       <div class="card" style="border-color:var(--terra)">
         <span class="tag his">🏺 LỊCH SỬ</span>
         <p class="qtext" style="margin-bottom:4px">Thi thử LỊCH SỬ — 15 câu · 15 phút</p>
-        <p style="margin:0 0 10px;font-size:15px;color:var(--muted)">Chỉ gồm câu hỏi Lịch sử (Bài 6–10), lấy ngẫu nhiên 15 trong 18 câu của ngân hàng Lịch sử.</p>
+        <p style="margin:0 0 10px;font-size:15px;color:var(--muted)">Chỉ gồm câu hỏi Lịch sử (Bài 6–10), gồm 15 câu đầu theo thứ tự của ngân hàng Lịch sử (18 câu).</p>
         <button class="btn" id="btnStartExamHis" style="width:100%;background:var(--terra)" onclick="startExam('his')">▶ Bắt đầu thi thử Lịch sử</button>
       </div>
       <div class="card" style="border-color:var(--teal)">
         <span class="tag geo">🌏 ĐỊA LÍ</span>
         <p class="qtext" style="margin-bottom:4px">Thi thử ĐỊA LÍ — 15 câu · 15 phút</p>
-        <p style="margin:0 0 10px;font-size:15px;color:var(--muted)">Chỉ gồm câu hỏi Địa lí (Bài 7, 10, 11, 12, 15), lấy ngẫu nhiên 15 trong 18 câu của ngân hàng Địa lí.</p>
+        <p style="margin:0 0 10px;font-size:15px;color:var(--muted)">Chỉ gồm câu hỏi Địa lí (Bài 7, 10, 11, 12, 15), gồm 15 câu đầu theo thứ tự của ngân hàng Địa lí (18 câu).</p>
         <button class="btn" id="btnStartExamGeo" style="width:100%" onclick="startExam('geo')">▶ Bắt đầu thi thử Địa lí</button>
       </div>
     </div>
@@ -537,15 +536,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="btnrow">
       <button class="btn sec2 small" id="gBtnPrevCard">← Thẻ trước</button>
       <button class="btn sec2 small" id="gBtnNextCard">Thẻ sau →</button>
-      <button class="btn sec2 small" id="gBtnShuffleCard">🔀 Xáo thẻ</button>
     </div>
   </section>
 
   <!-- GDCD MCQ -->
   <section class="view" id="v-gmcq">
     <h2 class="sec">✅ GDCD — Trắc nghiệm: 36 câu (Bài 2–6)</h2>
-    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
-    <div class="btnrow"><button class="btn small" style="background:var(--violet)" id="gBtnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="gBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="gMcqScore"></span></div>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Câu hỏi luôn theo đúng thứ tự trong đề cương.</p>
+    <div class="btnrow"><button class="btn sec2 small" id="gBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="gMcqScore"></span></div>
     <div id="gMcqList"></div>
   </section>
 
@@ -566,7 +564,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
   <!-- GDCD EXAM -->
   <section class="view" id="v-gexam">
     <h2 class="sec">⏱ GDCD — Thi thử: 20 câu · 15 phút</h2>
-    <p class="sub">20 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 36 câu GDCD. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <p class="sub">Đề gồm 20 câu đầu theo đúng thứ tự trong ngân hàng 36 câu GDCD. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
     <div id="gExamIntro"><button class="btn" id="gBtnStartExam" style="width:100%;background:var(--violet)">▶ Bắt đầu thi thử</button></div>
     <div id="gExamBody" style="display:none">
       <div class="timer" id="gExamTimer">15:00</div>
@@ -622,15 +620,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="btnrow">
       <button class="btn sec2 small" id="tBtnPrevCard">← Thẻ trước</button>
       <button class="btn sec2 small" id="tBtnNextCard">Thẻ sau →</button>
-      <button class="btn sec2 small" id="tBtnShuffleCard">🔀 Xáo thẻ</button>
     </div>
   </section>
 
   <!-- TIN HỌC MCQ -->
   <section class="view" id="v-tmcq">
     <h2 class="sec">✅ Tin học — Trắc nghiệm: 16 câu (nguyên văn đề cương)</h2>
-    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
-    <div class="btnrow"><button class="btn small" style="background:var(--tin)" id="tBtnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="tBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="tMcqScore"></span></div>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Câu hỏi luôn theo đúng thứ tự trong đề cương.</p>
+    <div class="btnrow"><button class="btn sec2 small" id="tBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="tMcqScore"></span></div>
     <div id="tMcqList"></div>
   </section>
 
@@ -651,7 +648,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
   <!-- TIN HỌC EXAM -->
   <section class="view" id="v-texam">
     <h2 class="sec">⏱ Tin học — Thi thử: 15 câu · 15 phút</h2>
-    <p class="sub">15 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 16 câu Tin học. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <p class="sub">Đề gồm 15 câu đầu theo đúng thứ tự trong ngân hàng 16 câu Tin học. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
     <div id="tExamIntro"><button class="btn" id="tBtnStartExam" style="width:100%;background:var(--tin)">▶ Bắt đầu thi thử</button></div>
     <div id="tExamBody" style="display:none">
       <div class="timer" id="tExamTimer">15:00</div>
@@ -708,15 +705,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="btnrow">
       <button class="btn sec2 small" id="eBtnPrevCard">← Thẻ trước</button>
       <button class="btn sec2 small" id="eBtnNextCard">Thẻ sau →</button>
-      <button class="btn sec2 small" id="eBtnShuffleCard">🔀 Xáo thẻ</button>
     </div>
   </section>
 
   <!-- TIẾNG ANH MCQ -->
   <section class="view" id="v-emcq">
     <h2 class="sec">✏️ Tiếng Anh — Trắc nghiệm: 30 câu Language Focus (nguyên văn đề cương)</h2>
-    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích bằng tiếng Việt. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
-    <div class="btnrow"><button class="btn small" style="background:var(--eng)" id="eBtnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="eBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="eMcqScore"></span></div>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích bằng tiếng Việt. Câu hỏi luôn theo đúng thứ tự trong đề cương.</p>
+    <div class="btnrow"><button class="btn sec2 small" id="eBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="eMcqScore"></span></div>
     <div id="eMcqList"></div>
   </section>
 
@@ -751,7 +747,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
   <!-- TIẾNG ANH EXAM -->
   <section class="view" id="v-eexam">
     <h2 class="sec">⏱ Tiếng Anh — Thi thử: 20 câu · 20 phút</h2>
-    <p class="sub">20 câu lấy ngẫu nhiên từ ngân hàng 42 câu trắc nghiệm (30 Language Focus + 8 Đọc hiểu + 4 Sắp xếp đoạn văn). Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <p class="sub">Đề gồm 20 câu đầu theo đúng thứ tự của phần Language Focus (ngân hàng trắc nghiệm có 42 câu: 30 Language Focus + 8 Đọc hiểu + 4 Sắp xếp đoạn văn). Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
     <div id="eExamIntro"><button class="btn" id="eBtnStartExam" style="width:100%;background:var(--eng)">▶ Bắt đầu thi thử</button></div>
     <div id="eExamBody" style="display:none">
       <div class="timer" id="eExamTimer">20:00</div>
@@ -808,15 +804,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="btnrow">
       <button class="btn sec2 small" id="mBtnPrevCard">← Thẻ trước</button>
       <button class="btn sec2 small" id="mBtnNextCard">Thẻ sau →</button>
-      <button class="btn sec2 small" id="mBtnShuffleCard">🔀 Xáo thẻ</button>
     </div>
   </section>
 
   <!-- TOÁN MCQ -->
   <section class="view" id="v-mmcq">
     <h2 class="sec">✏️ Toán — Trắc nghiệm: 27 câu (đề cương + đề tham khảo)</h2>
-    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích từng bước. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
-    <div class="btnrow"><button class="btn small" style="background:var(--math)" id="mBtnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="mBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="mMcqScore"></span></div>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích từng bước. Câu hỏi luôn theo đúng thứ tự trong đề cương.</p>
+    <div class="btnrow"><button class="btn sec2 small" id="mBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="mMcqScore"></span></div>
     <div id="mMcqList"></div>
   </section>
 
@@ -844,7 +839,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
   <!-- TOÁN EXAM -->
   <section class="view" id="v-mexam">
     <h2 class="sec">⏱ Toán — Thi thử: 20 câu · 20 phút</h2>
-    <p class="sub">20 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 27 câu Toán. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <p class="sub">Đề gồm 20 câu đầu theo đúng thứ tự trong ngân hàng 27 câu Toán. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
     <div id="mExamIntro"><button class="btn" id="mBtnStartExam" style="width:100%;background:var(--math)">▶ Bắt đầu thi thử</button></div>
     <div id="mExamBody" style="display:none">
       <div class="timer" id="mExamTimer">20:00</div>
@@ -902,15 +897,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="btnrow">
       <button class="btn sec2 small" id="kBtnPrevCard">← Thẻ trước</button>
       <button class="btn sec2 small" id="kBtnNextCard">Thẻ sau →</button>
-      <button class="btn sec2 small" id="kBtnShuffleCard">🔀 Xáo thẻ</button>
     </div>
   </section>
 
   <!-- KHTN MCQ -->
   <section class="view" id="v-kmcq">
     <h2 class="sec">✅ KHTN — Trắc nghiệm: 26 câu (Vật lí 8 · Hóa học 8 · Sinh học 10)</h2>
-    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
-    <div class="btnrow"><button class="btn small" style="background:var(--khtn)" id="kBtnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="kBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="kMcqScore"></span></div>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Câu hỏi luôn theo đúng thứ tự trong đề cương.</p>
+    <div class="btnrow"><button class="btn sec2 small" id="kBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="kMcqScore"></span></div>
     <div id="kMcqList"></div>
   </section>
 
@@ -938,7 +932,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
   <!-- KHTN EXAM -->
   <section class="view" id="v-kexam">
     <h2 class="sec">⏱ KHTN — Thi thử: 20 câu · 20 phút</h2>
-    <p class="sub">20 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 26 câu KHTN (cả Vật lí, Hóa học và Sinh học). Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <p class="sub">Đề gồm 20 câu đầu theo đúng thứ tự trong ngân hàng 26 câu KHTN (cả Vật lí, Hóa học và Sinh học). Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
     <div id="kExamIntro"><button class="btn" id="kBtnStartExam" style="width:100%;background:var(--khtn)">▶ Bắt đầu thi thử</button></div>
     <div id="kExamBody" style="display:none">
       <div class="timer" id="kExamTimer">20:00</div>
@@ -994,15 +988,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="btnrow">
       <button class="btn sec2 small" id="nBtnPrevCard">← Thẻ trước</button>
       <button class="btn sec2 small" id="nBtnNextCard">Thẻ sau →</button>
-      <button class="btn sec2 small" id="nBtnShuffleCard">🔀 Xáo thẻ</button>
     </div>
   </section>
 
   <!-- CÔNG NGHỆ MCQ -->
   <section class="view" id="v-nmcq">
     <h2 class="sec">✅ Công nghệ — Trắc nghiệm: 20 câu (nguyên văn đề cương)</h2>
-    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Bấm “Xáo trộn” để đổi thứ tự luyện lại.</p>
-    <div class="btnrow"><button class="btn small" style="background:var(--cn)" id="nBtnShuffleMcq">🔀 Xáo trộn câu hỏi</button><button class="btn sec2 small" id="nBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="nMcqScore"></span></div>
+    <p class="sub">Chọn đáp án là biết đúng/sai ngay kèm giải thích. Câu hỏi luôn theo đúng thứ tự trong đề cương.</p>
+    <div class="btnrow"><button class="btn sec2 small" id="nBtnResetMcq">Làm lại từ đầu</button><span style="align-self:center;font-weight:800" id="nMcqScore"></span></div>
     <div id="nMcqList"></div>
   </section>
 
@@ -1023,7 +1016,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
   <!-- CÔNG NGHỆ EXAM -->
   <section class="view" id="v-nexam">
     <h2 class="sec">⏱ Công nghệ — Thi thử: 15 câu · 15 phút</h2>
-    <p class="sub">15 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 20 câu Công nghệ. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <p class="sub">Đề gồm 15 câu đầu theo đúng thứ tự trong ngân hàng 20 câu Công nghệ. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
     <div id="nExamIntro"><button class="btn" id="nBtnStartExam" style="width:100%;background:var(--cn)">▶ Bắt đầu thi thử</button></div>
     <div id="nExamBody" style="display:none">
       <div class="timer" id="nExamTimer">15:00</div>
@@ -1178,7 +1171,6 @@ loadProgress();
 var flashOrder=[], flashPos=0, flipped=false;
 var examTimer=null, examQs=[], examAns={}, examLeft=0, examDone=false, examSubject="his";
 function $(id){return document.getElementById(id)}
-function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 /* ============ NHỚ VỊ TRÍ CUỘN THEO TỪNG MÀN HÌNH (chỉ trong phiên đang mở app) ============
    Mỗi màn hình (khoá = tên view, ví dụ "mcq", "gmcq", "tflash", "subjects") có một
    vị trí cuộn riêng. Rời màn hình thì lưu lại, quay lại thì khôi phục đúng chỗ cũ —
@@ -1331,7 +1323,6 @@ $("btnNotKnow").addEventListener("click",function(){ knownCards[flashOrder[flash
 function nextCard(){ flashPos=(flashPos+1)%flashOrder.length; showCard(); }
 $("btnNextCard").addEventListener("click",nextCard);
 $("btnPrevCard").addEventListener("click",function(){ flashPos=(flashPos-1+flashOrder.length)%flashOrder.length; showCard(); });
-$("btnShuffleCard").addEventListener("click",function(){ shuffle(flashOrder); flashPos=0; showCard(); });
 showCard();
 /* ============ TRẮC NGHIỆM ============ */
 mcqOrder=MCQ.map(function(_,i){return i});
@@ -1339,7 +1330,7 @@ function renderMcq(){
   var h="";
   mcqOrder.forEach(function(qi,pos){
     var Q=MCQ[qi];
-    h+='<div class="card"><span class="tag '+(Q.s==="geo"?"geo":"his")+'">'+(Q.s==="geo"?"🌏 ĐỊA LÍ":"🏺 LỊCH SỬ")+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    h+='<div class="card"><span class="tag '+(Q.s==="geo"?"geo":"his")+'">'+(Q.s==="geo"?"🌏 ĐỊA LÍ":"🏺 LỊCH SỬ")+'</span><p class="qtext">Câu '+(qi+1)+'. '+Q.q+'</p><div class="opts">';
     Q.o.forEach(function(op,oi){
       var cls="opt", dis="";
       if(mcqAns.hasOwnProperty(qi)){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(mcqAns["pick_"+qi]===oi)cls+=" wrong"; }
@@ -1356,7 +1347,6 @@ $("mcqList").addEventListener("click",function(e){
   if(oi===Q.c) removeErr("mcq"+qi); else addErr("mcq"+qi, Q.q, Q.o[Q.c]);
   renderMcq(); updateProgress();
 });
-$("btnShuffleMcq").addEventListener("click",function(){ shuffle(mcqOrder); renderMcq(); });
 $("btnResetMcq").addEventListener("click",function(){ mcqAns={}; MCQ.forEach(function(_,i){removeErr("mcq"+i)}); renderMcq(); updateProgress(); });
 renderMcq();
 /* ============ ĐÚNG – SAI ============ */
@@ -1432,7 +1422,7 @@ function examSubjectIcon(){ return examSubject==="geo" ? "🌏" : "🏺"; }
 function startExam(subj){
   if(subj==="his"||subj==="geo") examSubject=subj;
   var pool=MCQ.map(function(_,i){return i}).filter(function(i){return MCQ[i].s===examSubject});
-  examQs=shuffle(pool.slice()).slice(0,15);
+  examQs=pool.slice(0,15);
   examAns={}; examDone=false; examLeft=15*60;
   $("examIntro").style.display="none"; $("examResult").innerHTML=""; $("examBody").style.display="block";
   var et=$("examTitle"); if(et) et.textContent=examSubjectIcon()+" Đề thi thử "+examSubjectLabel()+" — 15 câu · 15 phút";
@@ -1468,7 +1458,7 @@ function submitExam(auto){
   var h='<div class="card"><p style="text-align:center;margin:0 0 4px;font-weight:900;font-size:19px">'+icon+' Kết quả đề thi thử '+label+'</p><div class="scoreBig">'+score+'/'+total+' câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+ (ratio>=0.9?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":ratio>=0.7?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":ratio>=0.5?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
   if(wrong.length){ h+="<h3>Các câu "+label.toLowerCase().replace("địa lí","Địa lí")+" cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=MCQ[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
   else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
-  h+='<div class="btnrow"><button class="btn" onclick="startExam(\''+examSubject+'\')">Thi thử lại '+label+' (đề mới)</button><button class="btn sec2" onclick="startExam(\''+other+'\')">'+otherIcon+' Thi thử '+otherLabel+'</button><button class="btn sec2" onclick="go(\'errors\')">Xem sổ lỗi sai</button></div></div>';
+  h+='<div class="btnrow"><button class="btn" onclick="startExam(\''+examSubject+'\')">Thi thử lại '+label+' (cùng đề)</button><button class="btn sec2" onclick="startExam(\''+other+'\')">'+otherIcon+' Thi thử '+otherLabel+'</button><button class="btn sec2" onclick="go(\'errors\')">Xem sổ lỗi sai</button></div></div>';
   $("examResult").innerHTML=h; $("examBody").style.display="none"; $("examIntro").style.display="block";
   updateProgress();
   $("examResult").scrollIntoView({behavior:"smooth"});
@@ -1726,7 +1716,6 @@ $("gBtnKnow").addEventListener("click",function(){ gKnown[gFlashOrder[gFlashPos]
 $("gBtnNotKnow").addEventListener("click",function(){ gKnown[gFlashOrder[gFlashPos]]=false; gNextCard(); gUpdateProgress(); });
 $("gBtnNextCard").addEventListener("click",gNextCard);
 $("gBtnPrevCard").addEventListener("click",function(){ gFlashPos=(gFlashPos-1+gFlashOrder.length)%gFlashOrder.length; gShowCard(); });
-$("gBtnShuffleCard").addEventListener("click",function(){ shuffle(gFlashOrder); gFlashPos=0; gShowCard(); });
 gShowCard();
 /* ============ GDCD: TRẮC NGHIỆM ============ */
 gMcqOrder=GMCQ.map(function(_,i){return i});
@@ -1734,7 +1723,7 @@ function gRenderMcq(){
   var h="";
   gMcqOrder.forEach(function(qi,pos){
     var Q=GMCQ[qi];
-    h+='<div class="card"><span class="tag gdc">⚖️ '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    h+='<div class="card"><span class="tag gdc">⚖️ '+Q.b+'</span><p class="qtext">Câu '+(qi+1)+'. '+Q.q+'</p><div class="opts">';
     Q.o.forEach(function(op,oi){
       var cls="opt", dis="";
       if(gMcqAns.hasOwnProperty(qi)){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(gMcqAns["pick_"+qi]===oi)cls+=" wrong"; }
@@ -1751,7 +1740,6 @@ $("gMcqList").addEventListener("click",function(e){
   if(oi===Q.c) gRemoveErr("gmcq"+qi); else gAddErr("gmcq"+qi, Q.q, Q.o[Q.c]);
   gRenderMcq(); gUpdateProgress();
 });
-$("gBtnShuffleMcq").addEventListener("click",function(){ shuffle(gMcqOrder); gRenderMcq(); });
 $("gBtnResetMcq").addEventListener("click",function(){ gMcqAns={}; GMCQ.forEach(function(_,i){gRemoveErr("gmcq"+i)}); gRenderMcq(); gUpdateProgress(); });
 gRenderMcq();
 /* ============ GDCD: ĐÚNG – SAI ============ */
@@ -1803,7 +1791,7 @@ $("gEssayList").addEventListener("click",function(e){
 });
 /* ============ GDCD: THI THỬ ============ */
 function gStartExam(){
-  gExamQs=shuffle(GMCQ.map(function(_,i){return i}).slice()).slice(0,20);
+  gExamQs=GMCQ.map(function(_,i){return i}).slice(0,20);
   gExamAns={}; gExamDone=false; gExamLeft=15*60;
   $("gExamIntro").style.display="none"; $("gExamResult").innerHTML=""; $("gExamBody").style.display="block";
   var h="";
@@ -1835,7 +1823,7 @@ function gSubmitExam(auto){
   var h='<div class="card"><div class="scoreBig">'+score+'/20 câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+(score>=18?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":score>=14?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":score>=10?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai GDCD và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
   if(wrong.length){ h+="<h3>Các câu cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=GMCQ[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
   else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
-  h+='<div class="btnrow"><button class="btn" style="background:var(--violet)" onclick="gStartExam()">Thi thử lại (đề mới)</button><button class="btn sec2" onclick="goG(\'gerrors\')">Xem sổ lỗi sai GDCD</button></div></div>';
+  h+='<div class="btnrow"><button class="btn" style="background:var(--violet)" onclick="gStartExam()">Thi thử lại (cùng đề)</button><button class="btn sec2" onclick="goG(\'gerrors\')">Xem sổ lỗi sai GDCD</button></div></div>';
   $("gExamResult").innerHTML=h; $("gExamBody").style.display="none"; $("gExamIntro").style.display="block";
   $("gExamIntro").innerHTML='<button class="btn" style="width:100%;background:var(--violet)" onclick="gStartExam()">▶ Thi thử lần nữa</button>';
   gUpdateProgress();
@@ -2109,7 +2097,7 @@ renderMcq(); gRenderMcq();
 /* ---- Khối trả lời lại dùng chung ---- */
 function buildMcqRetry(area,subj,qi,onSuccess){
   var Q=subj==="ls"?MCQ[qi]:GMCQ[qi];
-  var order=shuffle(Q.o.map(function(_,i){return i}));
+  var order=Q.o.map(function(_,i){return i});
   area.innerHTML='<p style="font-weight:800;margin:4px 0 8px">Nghe cô giảng xong rồi, con chọn lại đáp án đúng nhé:</p><div class="opts"></div><div class="praise" style="display:none"></div>';
   var opts=area.querySelector(".opts"), pr=area.querySelector(".praise");
   order.forEach(function(oi){
@@ -2554,7 +2542,6 @@ $("tBtnKnow").addEventListener("click",function(){ tKnown[tFlashOrder[tFlashPos]
 $("tBtnNotKnow").addEventListener("click",function(){ tKnown[tFlashOrder[tFlashPos]]=false; tNextCard(); tUpdateProgress(); });
 $("tBtnNextCard").addEventListener("click",tNextCard);
 $("tBtnPrevCard").addEventListener("click",function(){ tFlashPos=(tFlashPos-1+tFlashOrder.length)%tFlashOrder.length; tShowCard(); });
-$("tBtnShuffleCard").addEventListener("click",function(){ shuffle(tFlashOrder); tFlashPos=0; tShowCard(); });
 tShowCard();
 /* ============ TIN HỌC: TRẮC NGHIỆM ============ */
 tMcqOrder=TMCQ.map(function(_,i){return i});
@@ -2562,7 +2549,7 @@ function tRenderMcq(){
   var h="";
   tMcqOrder.forEach(function(qi,pos){
     var Q=TMCQ[qi];
-    h+='<div class="card"><span class="tag tin">💻 '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    h+='<div class="card"><span class="tag tin">💻 '+Q.b+'</span><p class="qtext">Câu '+(qi+1)+'. '+Q.q+'</p><div class="opts">';
     Q.o.forEach(function(op,oi){
       var cls="opt", dis="";
       if(tMcqAns.hasOwnProperty(qi)){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(tMcqAns["pick_"+qi]===oi)cls+=" wrong"; }
@@ -2579,7 +2566,6 @@ $("tMcqList").addEventListener("click",function(e){
   if(oi===Q.c) tRemoveErr("tmcq"+qi); else tAddErr("tmcq"+qi, Q.q, Q.o[Q.c]);
   tRenderMcq(); tUpdateProgress();
 });
-$("tBtnShuffleMcq").addEventListener("click",function(){ shuffle(tMcqOrder); tRenderMcq(); });
 $("tBtnResetMcq").addEventListener("click",function(){ tMcqAns={}; TMCQ.forEach(function(_,i){tRemoveErr("tmcq"+i)}); tRenderMcq(); tUpdateProgress(); });
 tRenderMcq();
 /* ============ TIN HỌC: ĐÚNG – SAI ============ */
@@ -2631,7 +2617,7 @@ $("tEssayList").addEventListener("click",function(e){
 });
 /* ============ TIN HỌC: THI THỬ ============ */
 function tStartExam(){
-  tExamQs=shuffle(TMCQ.map(function(_,i){return i}).slice()).slice(0,15);
+  tExamQs=TMCQ.map(function(_,i){return i}).slice(0,15);
   tExamAns={}; tExamDone=false; tExamLeft=15*60;
   $("tExamIntro").style.display="none"; $("tExamResult").innerHTML=""; $("tExamBody").style.display="block";
   var h="";
@@ -2665,7 +2651,7 @@ function tSubmitExam(auto){
   var h='<div class="card"><p style="text-align:center;margin:0 0 4px;font-weight:900;font-size:19px">💻 Kết quả đề thi thử TIN HỌC</p><div class="scoreBig">'+score+'/'+total+' câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+(ratio>=0.9?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":ratio>=0.7?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":ratio>=0.5?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai Tin học và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
   if(wrong.length){ h+="<h3>Các câu cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=TMCQ[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
   else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
-  h+='<div class="btnrow"><button class="btn" style="background:var(--tin)" onclick="tStartExam()">Thi thử lại (đề mới)</button><button class="btn sec2" onclick="goT(\'terrors\')">Xem sổ lỗi sai Tin học</button></div></div>';
+  h+='<div class="btnrow"><button class="btn" style="background:var(--tin)" onclick="tStartExam()">Thi thử lại (cùng đề)</button><button class="btn sec2" onclick="goT(\'terrors\')">Xem sổ lỗi sai Tin học</button></div></div>';
   $("tExamResult").innerHTML=h; $("tExamBody").style.display="none"; $("tExamIntro").style.display="block";
   $("tExamIntro").innerHTML='<button class="btn" style="width:100%;background:var(--tin)" onclick="tStartExam()">▶ Thi thử lần nữa</button>';
   tUpdateProgress();
@@ -2784,7 +2770,7 @@ tRenderMcq();
 /* ---- Khối trả lời lại cho Tin học ---- */
 function buildTMcqRetry(area,qi,onSuccess){
   var Q=TMCQ[qi];
-  var order=shuffle(Q.o.map(function(_,i){return i}));
+  var order=Q.o.map(function(_,i){return i});
   area.innerHTML='<p style="font-weight:800;margin:4px 0 8px">Nghe cô giảng xong rồi, con chọn lại đáp án đúng nhé:</p><div class="opts"></div><div class="praise" style="display:none"></div>';
   var opts=area.querySelector(".opts"), pr=area.querySelector(".praise");
   order.forEach(function(oi){
@@ -3279,7 +3265,6 @@ $("eBtnKnow").addEventListener("click",function(){ eKnown[eFlashOrder[eFlashPos]
 $("eBtnNotKnow").addEventListener("click",function(){ eKnown[eFlashOrder[eFlashPos]]=false; eNextCard(); eUpdateProgress(); });
 $("eBtnNextCard").addEventListener("click",eNextCard);
 $("eBtnPrevCard").addEventListener("click",function(){ eFlashPos=(eFlashPos-1+eFlashOrder.length)%eFlashOrder.length; eShowCard(); });
-$("eBtnShuffleCard").addEventListener("click",function(){ shuffle(eFlashOrder); eFlashPos=0; eShowCard(); });
 eShowCard();
 /* ============ TIẾNG ANH: TRẮC NGHIỆM ============ */
 eMcqOrder=EMCQ.map(function(_,i){return i});
@@ -3287,7 +3272,7 @@ function eRenderMcq(){
   var h="";
   eMcqOrder.forEach(function(qi,pos){
     var Q=EMCQ[qi];
-    h+='<div class="card"><span class="tag eng">🇬🇧 '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    h+='<div class="card"><span class="tag eng">🇬🇧 '+Q.b+'</span><p class="qtext">Câu '+(qi+1)+'. '+Q.q+'</p><div class="opts">';
     Q.o.forEach(function(op,oi){
       var cls="opt", dis="";
       if(eMcqAns.hasOwnProperty(qi)){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(eMcqAns["pick_"+qi]===oi)cls+=" wrong"; }
@@ -3304,7 +3289,6 @@ $("eMcqList").addEventListener("click",function(e){
   if(oi===Q.c) eRemoveErr("emcq"+qi); else eAddErr("emcq"+qi, Q.q, Q.o[Q.c]);
   eRenderMcq(); eUpdateProgress();
 });
-$("eBtnShuffleMcq").addEventListener("click",function(){ shuffle(eMcqOrder); eRenderMcq(); });
 $("eBtnResetMcq").addEventListener("click",function(){ eMcqAns={}; EMCQ.forEach(function(_,i){eRemoveErr("emcq"+i)}); eRenderMcq(); eUpdateProgress(); });
 eRenderMcq();
 /* ============ TIẾNG ANH: ĐỌC HIỂU ============ */
@@ -3414,7 +3398,7 @@ $("eSpeakList").addEventListener("click",function(e){
 });
 /* ============ TIẾNG ANH: THI THỬ ============ */
 function eStartExam(){
-  eExamQs=shuffle(EALL.map(function(_,i){return i}).slice()).slice(0,20);
+  eExamQs=EALL.map(function(_,i){return i}).slice(0,20);
   eExamAns={}; eExamDone=false; eExamLeft=20*60;
   $("eExamIntro").style.display="none"; $("eExamResult").innerHTML=""; $("eExamBody").style.display="block";
   var h="";
@@ -3448,7 +3432,7 @@ function eSubmitExam(auto){
   var h='<div class="card"><p style="text-align:center;margin:0 0 4px;font-weight:900;font-size:19px">🇬🇧 Kết quả đề thi thử TIẾNG ANH</p><div class="scoreBig">'+score+'/'+total+' câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+(ratio>=0.9?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":ratio>=0.7?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":ratio>=0.5?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai Tiếng Anh và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
   if(wrong.length){ h+="<h3>Các câu cần ôn lại:</h3>"; wrong.forEach(function(ai){ var Q=EALL[ai]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
   else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
-  h+='<div class="btnrow"><button class="btn" style="background:var(--eng)" onclick="eStartExam()">Thi thử lại (đề mới)</button><button class="btn sec2" onclick="goE(\'eerrors\')">Xem sổ lỗi sai Tiếng Anh</button></div></div>';
+  h+='<div class="btnrow"><button class="btn" style="background:var(--eng)" onclick="eStartExam()">Thi thử lại (cùng đề)</button><button class="btn sec2" onclick="goE(\'eerrors\')">Xem sổ lỗi sai Tiếng Anh</button></div></div>';
   $("eExamResult").innerHTML=h; $("eExamBody").style.display="none"; $("eExamIntro").style.display="block";
   $("eExamIntro").innerHTML='<button class="btn" style="width:100%;background:var(--eng)" onclick="eStartExam()">▶ Thi thử lần nữa</button>';
   eUpdateProgress();
@@ -3501,7 +3485,7 @@ function memForEErr(k){
 }
 /* ---- Khối trả lời lại dạng trắc nghiệm (dùng chung cho Trắc nghiệm / Đọc hiểu / Sắp xếp / Thi thử / Sổ lỗi) ---- */
 function buildEMcqRetry(area,Q,onSuccess){
-  var order=shuffle(Q.o.map(function(_,i){return i}));
+  var order=Q.o.map(function(_,i){return i});
   area.innerHTML='<p style="font-weight:800;margin:4px 0 8px">Nghe cô giảng xong rồi, con chọn lại đáp án đúng nhé:</p><div class="opts"></div><div class="praise" style="display:none"></div>';
   var opts=area.querySelector(".opts"), pr=area.querySelector(".praise");
   order.forEach(function(oi){
@@ -3897,7 +3881,6 @@ $("mBtnKnow").addEventListener("click",function(){ mKnown[mFlashOrder[mFlashPos]
 $("mBtnNotKnow").addEventListener("click",function(){ mKnown[mFlashOrder[mFlashPos]]=false; mNextCard(); mUpdateProgress(); });
 $("mBtnNextCard").addEventListener("click",mNextCard);
 $("mBtnPrevCard").addEventListener("click",function(){ mFlashPos=(mFlashPos-1+mFlashOrder.length)%mFlashOrder.length; mShowCard(); });
-$("mBtnShuffleCard").addEventListener("click",function(){ shuffle(mFlashOrder); mFlashPos=0; mShowCard(); });
 mShowCard();
 /* ============ TOÁN: TRẮC NGHIỆM ============ */
 mMcqOrder=MMCQ.map(function(_,i){return i});
@@ -3905,7 +3888,7 @@ function mRenderMcq(){
   var h="";
   mMcqOrder.forEach(function(qi,pos){
     var Q=MMCQ[qi];
-    h+='<div class="card"><span class="tag math">➗ '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+    h+='<div class="card"><span class="tag math">➗ '+Q.b+'</span><p class="qtext">Câu '+(qi+1)+'. '+Q.q+'</p><div class="opts">';
     Q.o.forEach(function(op,oi){
       var cls="opt", dis="";
       if(mMcqAns.hasOwnProperty(qi)){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(mMcqAns["pick_"+qi]===oi)cls+=" wrong"; }
@@ -3922,7 +3905,6 @@ $("mMcqList").addEventListener("click",function(e){
   if(oi===Q.c) mRemoveErr("mmcq"+qi); else mAddErr("mmcq"+qi, Q.q, Q.o[Q.c]);
   mRenderMcq(); mUpdateProgress();
 });
-$("mBtnShuffleMcq").addEventListener("click",function(){ shuffle(mMcqOrder); mRenderMcq(); });
 $("mBtnResetMcq").addEventListener("click",function(){ mMcqAns={}; MMCQ.forEach(function(_,i){mRemoveErr("mmcq"+i)}); mRenderMcq(); mUpdateProgress(); });
 mRenderMcq();
 /* ============ TOÁN: ĐÚNG – SAI ============ */
@@ -3992,7 +3974,7 @@ $("mEssayList").addEventListener("click",function(e){
 });
 /* ============ TOÁN: THI THỬ ============ */
 function mStartExam(){
-  mExamQs=shuffle(MMCQ.map(function(_,i){return i}).slice()).slice(0,20);
+  mExamQs=MMCQ.map(function(_,i){return i}).slice(0,20);
   mExamAns={}; mExamDone=false; mExamLeft=20*60;
   $("mExamIntro").style.display="none"; $("mExamResult").innerHTML=""; $("mExamBody").style.display="block";
   var h="";
@@ -4026,7 +4008,7 @@ function mSubmitExam(auto){
   var h='<div class="card"><p style="text-align:center;margin:0 0 4px;font-weight:900;font-size:19px">➗ Kết quả đề thi thử TOÁN</p><div class="scoreBig">'+score+'/'+total+' câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+(ratio>=0.9?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":ratio>=0.7?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":ratio>=0.5?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai Toán và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
   if(wrong.length){ h+="<h3>Các câu cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=MMCQ[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
   else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
-  h+='<div class="btnrow"><button class="btn" style="background:var(--math)" onclick="mStartExam()">Thi thử lại (đề mới)</button><button class="btn sec2" onclick="goM(\'merrors\')">Xem sổ lỗi sai Toán</button></div></div>';
+  h+='<div class="btnrow"><button class="btn" style="background:var(--math)" onclick="mStartExam()">Thi thử lại (cùng đề)</button><button class="btn sec2" onclick="goM(\'merrors\')">Xem sổ lỗi sai Toán</button></div></div>';
   $("mExamResult").innerHTML=h; $("mExamBody").style.display="none"; $("mExamIntro").style.display="block";
   $("mExamIntro").innerHTML='<button class="btn" style="width:100%;background:var(--math)" onclick="mStartExam()">▶ Thi thử lần nữa</button>';
   mUpdateProgress();
@@ -4182,7 +4164,7 @@ mRenderMcq();
 /* ---- Khối trả lời lại cho Toán ---- */
 function buildMMcqRetry(area,qi,onSuccess){
   var Q=MMCQ[qi];
-  var order=shuffle(Q.o.map(function(_,i){return i}));
+  var order=Q.o.map(function(_,i){return i});
   area.innerHTML='<p style="font-weight:800;margin:4px 0 8px">Nghe cô giảng xong rồi, con chọn lại đáp án đúng nhé:</p><div class="opts"></div><div class="praise" style="display:none"></div>';
   var opts=area.querySelector(".opts"), pr=area.querySelector(".praise");
   order.forEach(function(oi){
@@ -4848,7 +4830,6 @@ function createSubject(cfg){
   $(P+"BtnNotKnow").addEventListener("click",function(){ S.known[S.flashOrder[S.flashPos]]=false; nextCard(); upd(); });
   $(P+"BtnNextCard").addEventListener("click",nextCard);
   $(P+"BtnPrevCard").addEventListener("click",function(){ S.flashPos=(S.flashPos-1+S.flashOrder.length)%S.flashOrder.length; showCard(); });
-  $(P+"BtnShuffleCard").addEventListener("click",function(){ shuffle(S.flashOrder); S.flashPos=0; showCard(); });
   showCard();
   /* ---- Trắc nghiệm ---- */
   S.mcqOrder=D.mcq.map(function(_,i){return i});
@@ -4856,7 +4837,7 @@ function createSubject(cfg){
     var h="";
     S.mcqOrder.forEach(function(qi,pos){
       var Q=D.mcq[qi], answered=S.mcqAns.hasOwnProperty(qi);
-      h+='<div class="card"><span class="tag '+cfg.tagCls+'">'+cfg.icon+' '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
+      h+='<div class="card"><span class="tag '+cfg.tagCls+'">'+cfg.icon+' '+Q.b+'</span><p class="qtext">Câu '+(qi+1)+'. '+Q.q+'</p><div class="opts">';
       Q.o.forEach(function(op,oi){
         var cls="opt", dis="";
         if(answered){ dis=" disabled"; if(oi===Q.c)cls+=" right"; else if(S.mcqAns["pick_"+qi]===oi)cls+=" wrong"; }
@@ -4873,7 +4854,6 @@ function createSubject(cfg){
     if(oi===Q.c) fixErr(P+"mcq"+qi); else addErr(P+"mcq"+qi, Q.q, Q.o[Q.c]);
     renderMcq(); upd();
   });
-  $(P+"BtnShuffleMcq").addEventListener("click",function(){ shuffle(S.mcqOrder); renderMcq(); });
   $(P+"BtnResetMcq").addEventListener("click",function(){ Object.keys(S.mcqAns).forEach(function(k){delete S.mcqAns[k]}); D.mcq.forEach(function(_,i){fixErr(P+"mcq"+i)}); renderMcq(); upd(); });
   renderMcq();
   /* ---- Đúng – Sai ---- */
@@ -4946,7 +4926,7 @@ function createSubject(cfg){
   });
   /* ---- Thi thử ---- */
   function startExam(){
-    S.examQs=shuffle(D.mcq.map(function(_,i){return i}).slice()).slice(0,cfg.examCount);
+    S.examQs=D.mcq.map(function(_,i){return i}).slice(0,cfg.examCount);
     S.examAns={}; S.examDone=false; S.examLeft=cfg.examMinutes*60;
     window[NM.examQs]=S.examQs; window[NM.examAns]=S.examAns; window[NM.examLeft]=S.examLeft; window[NM.examDone]=false;
     $(P+"ExamIntro").style.display="none"; $(P+"ExamResult").innerHTML=""; $(P+"ExamBody").style.display="block";
@@ -4982,7 +4962,7 @@ function createSubject(cfg){
     var h='<div class="card"><p style="text-align:center;margin:0 0 4px;font-weight:900;font-size:19px">'+cfg.examTitle+'</p><div class="scoreBig">'+score+'/'+total+' câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+(ratio>=0.9?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":ratio>=0.7?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":ratio>=0.5?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
     if(wrong.length){ h+="<h3>Các câu cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=D.mcq[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
     else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
-    h+='<div class="btnrow"><button class="btn" style="background:'+cfg.colorVar+'" onclick="'+NM.start+'()">Thi thử lại (đề mới)</button><button class="btn sec2" onclick="go'+cfg.UP+'(\''+P+'errors\')">Xem sổ lỗi sai</button></div></div>';
+    h+='<div class="btnrow"><button class="btn" style="background:'+cfg.colorVar+'" onclick="'+NM.start+'()">Thi thử lại (cùng đề)</button><button class="btn sec2" onclick="go'+cfg.UP+'(\''+P+'errors\')">Xem sổ lỗi sai</button></div></div>';
     $(P+"ExamResult").innerHTML=h; $(P+"ExamBody").style.display="none"; $(P+"ExamIntro").style.display="block";
     upd();
     $(P+"ExamResult").scrollIntoView({behavior:"smooth"});
@@ -5043,7 +5023,7 @@ function createSubject(cfg){
   }
   function buildMcqRetry(area,qi,onSuccess){
     var Q=D.mcq[qi];
-    var order=shuffle(Q.o.map(function(_,i){return i}));
+    var order=Q.o.map(function(_,i){return i});
     area.innerHTML='<p style="font-weight:800;margin:4px 0 8px">Nghe cô giảng xong rồi, con chọn lại đáp án đúng nhé:</p><div class="opts"></div><div class="praise" style="display:none"></div>';
     var opts=area.querySelector(".opts"), pr=area.querySelector(".praise");
     order.forEach(function(oi){
@@ -5356,6 +5336,9 @@ createSubject({
 .tkItem{font-size:15px;margin:0 0 6px;background:var(--bg);border-radius:10px;padding:8px 10px}
 .tkItem b{color:var(--ok)}
 .tkBtn{margin:0 0 12px}
+.tkDoneBar{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--ok-bg);border:2px solid var(--ok);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-weight:800}
+.tkDoneBar span{flex:1;min-width:200px}
+.tkDoneBar button{flex-shrink:0}
 .tkHome{margin:10px 0 0;font-size:14px;color:var(--muted);font-weight:600}
 .tkHome b{color:var(--ink)}
 </style>
@@ -5385,7 +5368,7 @@ createSubject({
 var TK_KEY="onthi_tongket_v1";
 var tkStore={};
 try{ var tkRaw=localStorage.getItem(TK_KEY); if(tkRaw){ var tkParsed=JSON.parse(tkRaw); if(tkParsed&&typeof tkParsed==="object") tkStore=tkParsed; } }catch(e){}
-var tkStart={}, tkFired={}, tkOpen=false, tkErrTarget=null;
+var tkStart={}, tkFired={}, tkOpen=false, tkErrTarget=null, tkPending=[];
 
 function tkText(s){ return String(s==null?"":s).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
 function tkTrunc(s,n){ s=tkText(s); return s.length>n? s.slice(0,n-1)+"…" : s; }
@@ -5412,9 +5395,10 @@ function tkDsStats(dataName, pickName, doneName){
       var checked=!!doneMap[gi];
       G.items.forEach(function(it,ii){
         total++;
-        if(checked){ done++; var p=pick[gi+"_"+ii];
+        var p=pick[gi+"_"+ii];
+        if(checked&&p!==undefined){ done++;
           if(p===it[1])correct++;
-          else wrong.push({n:"Câu "+(gi+1)+" ý "+String.fromCharCode(97+ii)+(p===undefined?" (chưa chọn)":""), c:(it[1]===1?"Đúng":"Sai")});
+          else wrong.push({n:"Câu "+(gi+1)+" ý "+String.fromCharCode(97+ii), c:(it[1]===1?"Đúng":"Sai")});
         }
       });
     });
@@ -5542,7 +5526,7 @@ function tkShowModel(m){
   /* m: {subjLabel,label,complete,ts,dur,big,line1,pct,wrong,missing,kind,unit,hasErr,subj} */
   tkOpen=true;
   document.getElementById("tkTitle").textContent="📋 Tổng kết — "+m.subjLabel+" · "+m.label;
-  document.getElementById("tkWhen").textContent=(m.complete?"Hoàn thành lúc ":"Đang làm dở — cập nhật lúc ")+tkFmtDT(m.ts);
+  document.getElementById("tkWhen").textContent=m.whenText||((m.complete?"Hoàn thành lúc ":"Đang làm dở — cập nhật lúc ")+tkFmtDT(m.ts));
   document.getElementById("tkBig").textContent=m.big;
   document.getElementById("tkLine").textContent=m.line1;
   var durEl=document.getElementById("tkDur");
@@ -5571,7 +5555,7 @@ function tkModelFromStats(sec, st, o){
   if(st.kind==="flash") line1="Thuộc "+st.correct+"/"+st.total+" thẻ · Chưa thuộc "+st.wrong.length+" · Chưa xem "+(st.total-st.done);
   else if(st.kind==="known"){ line1="Đã "+(sec.sec==="speak"?"luyện":"thuộc")+" "+st.done+"/"+st.total+" "+st.unit+" · Chưa thuộc "+(st.total-st.done)+" "+st.unit; missing=st.missing; }
   else line1="Đúng "+st.correct+"/"+st.total+" câu · Sai "+(st.wrongPick!=null?st.wrongPick:st.wrong.length)+" · Chưa làm "+(st.total-st.done);
-  return { subj:sec.subj, subjLabel:TK_SUBJ[sec.subj], label:sec.label, complete:!!o.complete, ts:o.ts||Date.now(), dur:(o.dur!=null?o.dur:null),
+  return { subj:sec.subj, subjLabel:TK_SUBJ[sec.subj], label:sec.label, complete:!!o.complete, ts:o.ts||Date.now(), whenText:o.whenText||null, dur:(o.dur!=null?o.dur:null),
     big:pct+"%", pct:pct, line1:line1, wrong:st.wrong, missing:missing, kind:st.kind, hasErr:(st.kind==="graded") };
 }
 function tkModelFromRec(sec, rec){
@@ -5583,7 +5567,11 @@ function tkModelFromRec(sec, rec){
   return { subj:rec.subj, subjLabel:TK_SUBJ[rec.subj], label:rec.label, complete:true, ts:rec.ts, dur:(rec.dur!=null?rec.dur:null),
     big:(rec.point!=null? rec.point+" điểm" : rec.pct+"%"), pct:rec.pct, line1:line1, wrong:rec.wrong||[], missing:rec.missing||null, kind:rec.kind, hasErr:(rec.kind==="graded"||rec.point!=null) };
 }
-function tkClose(){ tkOpen=false; document.getElementById("tkOverlay").style.display="none"; }
+function tkQueueModel(m){ if(tkOpen){ tkPending.push(m); return; } tkShowModel(m); }
+function tkClose(){
+  tkOpen=false; document.getElementById("tkOverlay").style.display="none";
+  if(tkPending.length){ var next=tkPending.shift(); setTimeout(function(){ if(!tkOpen)tkShowModel(next); else tkPending.unshift(next); },60); }
+}
 document.getElementById("tkCloseBtn").addEventListener("click",tkClose);
 document.getElementById("tkOverlay").addEventListener("click",function(e){ if(e.target===this)tkClose(); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&tkOpen)tkClose(); });
@@ -5598,20 +5586,51 @@ function tkCompleteSection(sec, st, dur){
   var rec={ subj:sec.subj, sec:sec.sec, label:sec.label, kind:st.kind, correct:st.correct, total:st.total, done:st.done, pct:pct,
     dur:(dur!=null?dur:null), ts:Date.now(), wrong:st.wrong||[], missing:st.missing||[] };
   tkStore[tkKey(sec)]=rec; tkSaveStore(); tkRenderHomeLines();
-  if(!tkOpen) tkShowModel(tkModelFromRec(sec, rec));
+  tkQueueModel(tkModelFromRec(sec, rec));
+}
+function tkCheckSection(sec){
+  var key=tkKey(sec), st;
+  try{ st=sec.stats(); }catch(e){ return; }
+  if(tkIsComplete(st)){
+    if(!tkFired[key]){
+      tkFired[key]=true;
+      var dur=tkStart[key]? Math.round((Date.now()-tkStart[key])/1000) : null;
+      tkCompleteSection(sec, st, dur);
+    }
+  } else if(st.done===0){ delete tkFired[key]; delete tkStart[key]; }
 }
 function tkCheckSubject(subj){
+  TK_SECTIONS.forEach(function(sec){ if(sec.subj===subj)tkCheckSection(sec); });
+  tkRefreshBanners();
+}
+function tkCheckAll(){
+  TK_SECTIONS.forEach(tkCheckSection);
+  tkRefreshBanners();
+}
+/* Thanh "Xem tổng kết" nổi bật ở đầu phần đã hoàn thành (kể cả xong từ phiên trước) */
+function tkBannerText(sec, st){
+  var pct=st.total? Math.round(st.correct/st.total*100):0;
+  if(st.kind==="flash") return "✅ Phần này đã hoàn thành — thuộc "+st.correct+"/"+st.total+" thẻ ("+pct+"%)";
+  if(st.kind==="known") return "✅ Phần này đã hoàn thành — đã "+(sec.sec==="speak"?"luyện":"thuộc")+" "+st.done+"/"+st.total+" "+st.unit+" ("+pct+"%)";
+  return "✅ Phần này đã hoàn thành — đúng "+st.correct+"/"+st.total+" câu ("+pct+"%)";
+}
+function tkRefreshBanners(){
   TK_SECTIONS.forEach(function(sec){
-    if(sec.subj!==subj)return;
-    var key=tkKey(sec), st;
-    try{ st=sec.stats(); }catch(e){ return; }
-    if(tkIsComplete(st)){
-      if(!tkFired[key]){
-        tkFired[key]=true;
-        var dur=tkStart[key]? Math.round((Date.now()-tkStart[key])/1000) : null;
-        tkCompleteSection(sec, st, dur);
-      }
-    } else if(st.done===0){ delete tkFired[key]; }
+    if(!sec._banner)return;
+    var st; try{ st=sec.stats(); }catch(e){ sec._banner.style.display="none"; return; }
+    if(tkIsComplete(st)){ sec._bannerText.textContent=tkBannerText(sec, st); sec._banner.style.display="flex"; }
+    else sec._banner.style.display="none";
+  });
+  if(typeof TK_EXAMS!=="undefined"&&TK_EXAMS) TK_EXAMS.forEach(function(cfg){
+    if(!cfg._banner)return;
+    var qs=null; try{ qs=cfg.qs(); }catch(e){}
+    var taking=!!(qs&&qs.length&&!cfg.doneFlag());
+    var best=null;
+    cfg.recKeys.forEach(function(k){ var r=tkStore[k]; if(r&&(!best||r.ts>best.ts))best=r; });
+    if(best&&!taking){
+      cfg._bannerText.textContent="✅ "+best.label+" gần nhất: "+best.point+" điểm (đúng "+best.correct+"/"+best.total+" câu)";
+      cfg._banner.style.display="flex";
+    } else cfg._banner.style.display="none";
   });
 }
 /* Mốc ban đầu: phần nào đã hoàn thành từ các phiên trước thì không bật popup lại */
@@ -5623,6 +5642,11 @@ tkRenderHomeLines();
   function wrap(name, subj){ var orig=window[name]; if(typeof orig!=="function")return; window[name]=function(){ var r=orig.apply(this,arguments); tkCheckSubject(subj); return r; }; }
   wrap("updateProgress","ls"); wrap("gUpdateProgress","g"); wrap("tUpdateProgress","t"); wrap("eUpdateProgress","e"); wrap("mUpdateProgress","m"); wrap("kUpdateProgress","k"); wrap("nUpdateProgress","n");
 })();
+
+/* Kiểm tra hoàn thành sau MỌI cú bấm: một số môn (KHTN, Công nghệ) cập nhật tiến độ
+   bằng hàm nội bộ nên bọc hàm updateProgress ở trên không chạm tới được; kiểm tra
+   sau cú bấm bảo đảm trả lời câu cuối cùng ở bất kỳ phần/môn nào cũng bật popup. */
+document.addEventListener("click",function(){ setTimeout(tkCheckAll,0); });
 
 /* Đo thời gian: ghi lại lần tương tác đầu tiên trong mỗi phần ở phiên này */
 document.addEventListener("click",function(e){
@@ -5639,19 +5663,31 @@ document.addEventListener("click",function(e){
 function tkShowProgress(sec){
   var key=tkKey(sec), rec=tkStore[key], st;
   try{ st=sec.stats(); }catch(e){ return; }
-  if(tkIsComplete(st)&&rec){ tkShowModel(tkModelFromRec(sec, rec)); return; }
-  var dur=tkStart[key]? Math.round((Date.now()-tkStart[key])/1000) : (rec&&rec.dur!=null?rec.dur:null);
-  tkShowModel(tkModelFromStats(sec, st, {complete:tkIsComplete(st), dur:dur, ts:Date.now()}));
+  var complete=tkIsComplete(st);
+  var dur=(complete&&rec&&rec.dur!=null)? rec.dur : (tkStart[key]? Math.round((Date.now()-tkStart[key])/1000) : null);
+  tkShowModel(tkModelFromStats(sec, st, {complete:complete, dur:dur,
+    ts:(complete&&rec?rec.ts:Date.now()),
+    whenText:(complete&&!rec?"Phần này đã hoàn thành":null)}));
 }
 TK_SECTIONS.forEach(function(sec){
   var btn=document.createElement("button");
   btn.type="button"; btn.className="btn sec2 small tkBtn"; btn.textContent="📋 Tổng kết";
   btn.addEventListener("click",function(){ tkShowProgress(sec); });
+  var banner=document.createElement("div"); banner.className="tkDoneBar"; banner.style.display="none";
+  var btxt=document.createElement("span"); banner.appendChild(btxt);
+  var bbtn=document.createElement("button");
+  bbtn.type="button"; bbtn.className="btn small"; bbtn.textContent="📋 Xem tổng kết";
+  bbtn.addEventListener("click",function(){ tkShowProgress(sec); });
+  banner.appendChild(bbtn);
+  sec._banner=banner; sec._bannerText=btxt;
   var anchor=sec.anchor? document.getElementById(sec.anchor) : null;
-  if(anchor&&anchor.parentNode){ anchor.parentNode.insertBefore(btn, anchor); return; }
-  var view=document.getElementById(sec.view); if(!view)return;
-  var h2=view.querySelector("h2");
-  if(h2&&h2.nextSibling)view.insertBefore(btn, h2.nextSibling); else view.insertBefore(btn, view.firstChild);
+  if(anchor&&anchor.parentNode){ anchor.parentNode.insertBefore(btn, anchor); }
+  else{
+    var view=document.getElementById(sec.view); if(!view)return;
+    var h2=view.querySelector("h2");
+    if(h2&&h2.nextSibling)view.insertBefore(btn, h2.nextSibling); else view.insertBefore(btn, view.firstChild);
+  }
+  if(btn.parentNode)btn.parentNode.insertBefore(banner, btn.nextSibling);
 });
 
 /* ---- Thi thử: popup tổng kết ngay sau khi nộp bài ---- */
@@ -5696,9 +5732,9 @@ function tkExamFinish(cfg){
   var dur=Math.max(0, cfg.limit-Math.max(cfg.left(),0));
   var rec={ subj:cfg.subj, sec:cfg.secKey(), label:cfg.label(), kind:"graded", correct:st.correct, total:st.total, done:st.done, wrongPick:st.wrongPick,
     pct:Math.round(st.correct/st.total*100), point:point, dur:dur, ts:Date.now(), wrong:st.wrong, missing:[] };
-  tkStore[cfg.subj+"|"+cfg.secKey()]=rec; tkSaveStore(); tkRenderHomeLines();
+  tkStore[cfg.subj+"|"+cfg.secKey()]=rec; tkSaveStore(); tkRenderHomeLines(); tkRefreshBanners();
   /* Chờ màn hình kết quả cuộn tới nơi rồi mới hiện popup, đóng popup là thấy kết quả */
-  setTimeout(function(){ if(!tkOpen) tkShowModel(tkModelFromRec({subj:cfg.subj}, rec)); },550);
+  setTimeout(function(){ tkQueueModel(tkModelFromRec({subj:cfg.subj}, rec)); },550);
 }
 var tkExamSeen={};
 TK_EXAMS.forEach(function(cfg){
@@ -5732,7 +5768,16 @@ TK_EXAMS.forEach(function(cfg){
   });
   var h2=view.querySelector("h2");
   if(h2&&h2.nextSibling)view.insertBefore(btn, h2.nextSibling); else view.insertBefore(btn, view.firstChild);
+  var banner=document.createElement("div"); banner.className="tkDoneBar"; banner.style.display="none";
+  var btxt=document.createElement("span"); banner.appendChild(btxt);
+  var bbtn=document.createElement("button");
+  bbtn.type="button"; bbtn.className="btn small"; bbtn.textContent="📋 Xem tổng kết";
+  bbtn.addEventListener("click",function(){ btn.click(); });
+  banner.appendChild(bbtn);
+  cfg._banner=banner; cfg._bannerText=btxt;
+  if(btn.parentNode)btn.parentNode.insertBefore(banner, btn.nextSibling);
 });
+tkRefreshBanners();
 </script>
 </body>
 </html>
