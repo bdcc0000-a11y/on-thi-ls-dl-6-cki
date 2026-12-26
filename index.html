@@ -146,7 +146,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
 .tPart{margin:16px 0 6px;font-size:17.5px;font-weight:900;color:var(--math)}
 details.mteachLesson ul{margin:4px 0;padding-left:20px}
 details.mteachLesson li{margin-bottom:5px;font-size:15.5px}
-details.mteachLesson .memline{margin-top:4px}
+details.mteachLesson .memline{margin-top:8px}
+.tLine{margin:10px 0 2px;font-size:16px}
+.tSteps p{margin:3px 0 3px 14px;font-size:16px}
+.tAns{margin:10px 0 0;font-size:17px;font-weight:800;color:var(--ok)}
 @media (max-width:560px){.subjGrid{grid-template-columns:1fr}}
 @media (max-width:380px){.stats{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -850,7 +853,7 @@ details.mteachLesson .memline{margin-top:4px}
   <!-- TOÁN DẠY TOÁN GIẢI -->
   <section class="view" id="v-mteach">
     <h2 class="sec">👩‍🏫 Dạy toán giải — cô giảng từng dạng bài</h2>
-    <p class="sub">Mỗi bài giảng có đủ 8 phần: đọc đề → đề cho/hỏi gì → nhận dạng dạng bài → giải từng bước → kiểm tra lại → mẹo nhớ → lỗi hay mắc → bài luyện tương tự. Bài đầu tiên là <b>Bài 3 trường THCS Giáp Bát</b> (xếp hàng vừa đủ — BCNN), giảng chi tiết nhất. Con học chậm rãi từng bài, làm bài luyện ở cuối mỗi bài nhé!</p>
+    <p class="sub">Mỗi bài chỉ có 5 phần ngắn: <b>đề bài → dạng bài → cách giải → đáp số → mẹo nhớ</b>. Đọc lướt 30 giây là nắm, xong làm 2 bài luyện ở cuối mỗi bài nhé!</p>
     <p class="sub" id="mTeachProg" style="font-weight:700"></p>
     <div id="mTeachList"></div>
   </section>
@@ -5519,199 +5522,118 @@ createSubject({
 
 </script>
 <script>
-/* ============ DẠY TOÁN GIẢI — cô giảng từng dạng bài, 8 phần mỗi bài ============
+/* ============ DẠY TOÁN GIẢI — mỗi bài 5 khối ngắn: đề → dạng → cách giải → đáp số → mẹo ============
    Bài đầu tiên: Bài 3 trường THCS Giáp Bát (đề người dùng gửi).
    Các bài còn lại lấy từ 8 thẻ tự luận + ngân hàng 14 bài thi thử hiện có.
    Tiến độ lưu khoá RIÊNG onthi_daytoan6_v1 — không đụng các khoá cũ. */
 var MTEACH=[
 {t:"Bài 1 · Xếp hàng vừa đủ — tìm số học sinh (BCNN) · Bài 3 trường THCS Giáp Bát",
  de:"<b>Bài 3.</b> Số học sinh của trường THCS Giáp Bát có khoảng từ 1 000 đến 1 200 học sinh. Khi xếp thành 12 hàng, 15 hàng hoặc 18 hàng đều vừa đủ. Hỏi trường THCS Giáp Bát có bao nhiêu học sinh? (2 điểm)",
- read:["Cô đọc chậm cùng con nhé. Câu đầu tiên cho biết số học sinh <b>không biết chính xác</b>, chỉ biết nó nằm trong khoảng <b>từ 1 000 đến 1 200</b>.",
- "Câu thứ hai là chìa khoá: xếp thành <b>12 hàng</b> thì vừa đủ, xếp thành <b>15 hàng</b> cũng vừa đủ, xếp thành <b>18 hàng</b> cũng vừa đủ — không thừa bạn nào, không thiếu bạn nào.",
- "“Vừa đủ” nghĩa là số học sinh <b>chia hết</b> cho 12, chia hết cho 15 và chia hết cho 18. Con gạch chân ba số 12 – 15 – 18 và khoảng 1 000 – 1 200 nhé, đó là toàn bộ dữ kiện của bài."],
- given:["Số học sinh nằm trong khoảng từ <b>1 000 đến 1 200</b> học sinh.",
- "Xếp thành 12 hàng, 15 hàng hoặc 18 hàng đều <b>vừa đủ</b> (không thừa, không thiếu)."],
- ask:"Trường THCS Giáp Bát có <b>bao nhiêu học sinh</b>? (Tìm một số cụ thể, kèm đơn vị “học sinh”.)",
- recog:["Dấu hiệu nhận dạng: đề nói “xếp hàng <b>vừa đủ</b>”, “chia hết cho…”, “không thừa” — tức là số cần tìm <b>chia hết cho nhiều số</b> cùng một lúc. Một số chia hết cho 12, 15 và 18 thì số đó là <b>bội chung</b> của 12, 15 và 18. Đây là dạng <b>bội chung – BCNN</b>.",
- "Vì sao không phải ƯCLN? ƯCLN dùng khi đề nói “<b>chia thành các phần bằng nhau</b>, chia được <b>nhiều nhất</b> bao nhiêu phần” — lúc đó số cần tìm là ước của các số đã cho (nhỏ hơn các số đã cho). Còn bài này số học sinh tới hơn 1 000, <b>lớn hơn hẳn</b> 12, 15, 18 nên nó phải là bội, không thể là ước. Con nhớ: <b>số cần tìm lớn hơn → bội chung; số cần tìm nhỏ hơn → ước chung</b>.",
- "Đề cho thêm khoảng 1 000 – 1 200 vì bội chung thì có vô số (180, 360, 540, …), phải có khoảng để chọn ra đúng một số. Thấy đề cho khoảng là con biết ngay: tìm BCNN xong còn phải liệt kê bội rồi chọn số trong khoảng."],
- steps:["<b>Bước 1 — Gọi ẩn.</b> Cô gọi số học sinh của trường là <b>a</b> (a là số tự nhiên). Vì xếp 12 hàng, 15 hàng hay 18 hàng đều vừa đủ nên a chia hết cho 12, a chia hết cho 15 và a chia hết cho 18. Nói cách khác, <b>a là bội chung của 12, 15 và 18</b>, đồng thời 1 000 ≤ a ≤ 1 200.",
- "<b>Bước 2 — Phân tích mỗi số ra thừa số nguyên tố.</b> Con làm thật chậm: 12 = 2 · 6 = 2 · 2 · 3 = <b>2<sup>2</sup> · 3</b>. &nbsp;15 = <b>3 · 5</b>. &nbsp;18 = 2 · 9 = 2 · 3 · 3 = <b>2 · 3<sup>2</sup></b>.",
- "<b>Bước 3 — Tìm BCNN(12, 15, 18).</b> Quy tắc BCNN: lấy <b>mọi</b> thừa số nguyên tố xuất hiện (cả chung lẫn riêng), mỗi thừa số lấy số mũ <b>lớn nhất</b>. Thừa số 2: số mũ lớn nhất là 2 (trong 12) → lấy 2<sup>2</sup>. Thừa số 3: số mũ lớn nhất là 2 (trong 18) → lấy 3<sup>2</sup>. Thừa số 5: chỉ có trong 15 → lấy 5. Vậy BCNN(12, 15, 18) = 2<sup>2</sup> · 3<sup>2</sup> · 5 = 4 · 9 · 5 = <b>180</b>.",
- "<b>Bước 4 — Liệt kê các bội chung.</b> Bội chung của 12, 15, 18 chính là các bội của BCNN = 180: &nbsp;0; 180; 360; 540; 720; 900; <b>1 080</b>; 1 260; … (cứ cộng thêm 180 mỗi lần).",
- "<b>Bước 5 — Chọn số trong khoảng đề cho.</b> Trong dãy trên, số nằm trong khoảng từ 1 000 đến 1 200 chỉ có <b>1 080</b> (900 thì nhỏ hơn 1 000, 1 260 thì lớn hơn 1 200). Vậy a = 1 080.",
- "<b>Bước 6 — Viết câu kết luận có đơn vị.</b> Vậy trường THCS Giáp Bát có <b>1 080 học sinh</b>. Khi đi thi, con trình bày đúng 6 bước này: gọi ẩn → phân tích → BCNN → liệt kê bội → chọn trong khoảng → kết luận."],
- check:["Cô kiểm tra ngược bằng phép chia, con tính cùng cô: 1 080 : 12 = <b>90</b> (mỗi hàng 90 bạn) ✓ &nbsp;·&nbsp; 1 080 : 15 = <b>72</b> ✓ &nbsp;·&nbsp; 1 080 : 18 = <b>60</b> ✓. Cả ba phép chia đều hết, không dư bạn nào.",
- "1 080 cũng nằm đúng trong khoảng 1 000 – 1 200 ✓. Đủ cả hai điều kiện của đề — đáp số chắc chắn đúng."],
+ dang:"Xếp hàng <b>vừa đủ</b> → số học sinh chia hết cho 12, 15, 18 → <b>bội chung (BCNN)</b>, rồi chọn bội trong khoảng.",
+ steps:["Gọi số học sinh là a → a chia hết cho 12, 15, 18.",
+ "12 = 2<sup>2</sup>·3; 15 = 3·5; 18 = 2·3<sup>2</sup> → BCNN(12, 15, 18) = 2<sup>2</sup>·3<sup>2</sup>·5 = <b>180</b>.",
+ "Bội của 180: 900, <b>1 080</b>, 1 260… → trong khoảng 1 000–1 200 chỉ có 1 080.",
+ "Kiểm tra: 1080 : 12 = 90; 1080 : 15 = 72; 1080 : 18 = 60 ✓"],
+ dap:"Trường THCS Giáp Bát có <b>1 080 học sinh</b>.",
  mem:"Xếp hàng vừa đủ, không thừa → bội chung (BCNN), rồi chọn bội nằm trong khoảng đề cho.",
- traps:["<b>Lấy luôn BCNN = 180 làm đáp số.</b> Đây là lỗi nhiều bạn mắc nhất! 180 đúng là bội chung nhỏ nhất, nhưng đề nói trường có từ 1 000 đến 1 200 học sinh — 180 bạn thì ít quá, không đúng khoảng. BCNN chỉ là “bước đệm”, chưa phải đáp số.",
- "<b>Quên điều kiện khoảng 1 000 – 1 200</b>, liệt kê bội xong không biết chọn số nào, hoặc chọn nhầm 900 / 1 260.",
- "<b>Nhầm sang ƯCLN</b> vì thấy ba số 12, 15, 18 là tính ƯCLN ngay. Nhớ dấu hiệu: “xếp hàng vừa đủ” → bội chung; “chia phần bằng nhau, nhiều nhất” → ước chung.",
- "<b>Phân tích thừa số nguyên tố sai</b>, ví dụ 18 = 2 · 3 (thiếu một số 3) thì BCNN ra 60 và mọi bước sau đều sai. Phân tích xong con nhân ngược lại kiểm tra: 2 · 3<sup>2</sup> = 18 ✓."],
  practice:[
   {q:"Số học sinh của một trường có khoảng từ 320 đến 400 học sinh. Khi xếp thành 10 hàng, 12 hàng hoặc 15 hàng đều vừa đủ. Hỏi trường đó có bao nhiêu học sinh? Gõ đáp số (số học sinh) vào ô nhập.",a:360,unit:"học sinh",
-   sol:["Số học sinh chia hết cho 10, 12 và 15 nên là bội chung của 10, 12, 15.","10 = 2·5; 12 = 2<sup>2</sup>·3; 15 = 3·5 nên BCNN(10, 12, 15) = 2<sup>2</sup>·3·5 = 60.","Các bội của 60 là: 60, 120, 180, 240, 300, 360, 420, … Số nằm trong khoảng 320 đến 400 là 360.","Kiểm tra: 360 : 10 = 36; 360 : 12 = 30; 360 : 15 = 24 — đều vừa đủ. Vậy trường có <b>360 học sinh</b>."]},
+   sol:["Số học sinh chia hết cho 10, 12, 15 → bội chung của 10, 12, 15.","BCNN(10, 12, 15) = 60. Bội của 60: 300, <b>360</b>, 420… → trong khoảng 320–400 là 360.","Kiểm tra: 360 : 10 = 36; : 12 = 30; : 15 = 24 ✓"]},
   {q:"Một đội thiếu nhi có khoảng từ 200 đến 260 bạn. Khi xếp thành 8 hàng, 10 hàng hoặc 12 hàng đều vừa đủ. Hỏi đội thiếu nhi có bao nhiêu bạn? Gõ đáp số (số bạn) vào ô nhập.",a:240,unit:"bạn",
-   sol:["Số bạn chia hết cho 8, 10 và 12 nên là bội chung của 8, 10, 12.","8 = 2<sup>3</sup>; 10 = 2·5; 12 = 2<sup>2</sup>·3 nên BCNN(8, 10, 12) = 2<sup>3</sup>·3·5 = 120.","Các bội của 120 là: 120, 240, 360, … Số nằm trong khoảng 200 đến 260 là 240.","Kiểm tra: 240 : 8 = 30; 240 : 10 = 24; 240 : 12 = 20 — đều vừa đủ. Vậy đội có <b>240 bạn</b>."]}]},
+   sol:["Số bạn chia hết cho 8, 10, 12 → bội chung của 8, 10, 12.","BCNN(8, 10, 12) = 120. Bội của 120: 120, <b>240</b>, 360… → trong khoảng 200–260 là 240.","Kiểm tra: 240 : 8 = 30; : 10 = 24; : 12 = 20 ✓"]}]},
 {t:"Bài 2 · Tính hợp lí biểu thức số nguyên (ghép cặp số đối nhau)",
  de:"Tính bằng cách hợp lí: (−23) + (123 − 27) + 27. <i>(Đề tham khảo câu 19a)</i>",
- read:["Đề có ba số: −23, rồi một ngoặc (123 − 27), rồi + 27 ở cuối.",
- "Cô thấy ngay một cặp “bạn thân”: <b>−27</b> trong ngoặc và <b>+27</b> ở cuối — hai số đối nhau, cộng lại bằng 0. Bài “tính hợp lí” nào cũng giấu sẵn một cặp như vậy, việc của con là tìm ra nó."],
- given:["Biểu thức gồm các số nguyên có cả số âm, số dương và một dấu ngoặc.",
- "Yêu cầu: tính <b>bằng cách hợp lí</b> — tức là ghép cặp khéo để tính nhanh, không tính lần lượt từ trái sang phải."],
- ask:"Giá trị của biểu thức bằng bao nhiêu?",
- recog:["Dấu hiệu: đề ghi “tính hợp lí / tính nhanh” và trong biểu thức có <b>cặp số đối nhau</b> (như −27 và 27) hoặc các số cộng lại tròn chục, tròn trăm (như −23 và 123).",
- "Đây không phải bài tìm x (không có ẩn), cũng không phải BCNN/ƯCLN (không có chia hết) — chỉ là cộng trừ số nguyên, nhưng phải dùng tính chất giao hoán, kết hợp để ghép cặp trước."],
- steps:["<b>Bước 1 — Bỏ dấu ngoặc.</b> Trước ngoặc là dấu cộng nên giữ nguyên dấu bên trong: (−23) + (123 − 27) + 27 = (−23) + 123 − 27 + 27.",
- "<b>Bước 2 — Ghép cặp.</b> Cô ghép (−23) với 123 vì 123 − 23 = 100 tròn trăm; ghép (−27) với 27 vì chúng là hai số đối nhau: [(−23) + 123] + [(−27) + 27].",
- "<b>Bước 3 — Tính từng cặp.</b> (−23) + 123 = 100; (−27) + 27 = 0. Cộng lại: 100 + 0 = <b>100</b>.",
- "<b>Bước 4 — Kết luận.</b> Vậy giá trị của biểu thức bằng <b>100</b>."],
- check:["Tính thử cách thường để đối chiếu: 123 − 27 = 96; (−23) + 96 = 73; 73 + 27 = 100 ✓. Hai cách ra cùng một kết quả, cách ghép cặp nhanh và ít sai hơn."],
+ dang:"“Tính hợp lí” + có cặp số đối nhau (−27 và 27) → <b>ghép cặp trước</b>, đừng tính lần lượt.",
+ steps:["Bỏ ngoặc (trước ngoặc là dấu +): (−23) + 123 − 27 + 27.",
+ "Ghép cặp: [(−23) + 123] + [(−27) + 27].",
+ "= 100 + 0 = <b>100</b>."],
+ dap:"Biểu thức bằng <b>100</b>.",
  mem:"Thấy cặp số đối nhau thì ghép ngay thành 0; thấy cặp ra tròn trăm thì ghép trước.",
- traps:["<b>Bỏ ngoặc sai dấu:</b> trước ngoặc là dấu trừ thì phải đổi dấu mọi số trong ngoặc, ví dụ −(53 + 26) = −53 − 26. Bài này trước ngoặc là dấu cộng nên không đổi — con phải nhìn kĩ dấu trước ngoặc mỗi lần.",
- "<b>Cộng hai số khác dấu sai:</b> (−23) + 123 = 100 chứ không phải −100. Khác dấu: lấy số lớn trừ số nhỏ, kết quả mang dấu của số lớn hơn (123 dương nên kết quả dương).",
- "<b>Tính lần lượt vội vàng</b> rồi sai một phép tính ở giữa mà không biết. Ghép cặp vừa nhanh vừa dễ kiểm tra."],
  practice:[
   {q:"Tính: (−461) + (−78) + 40 − (−461). Gõ đáp số cuối vào ô nhập.",a:-38,unit:"",
-   sol:["Chú ý: −(−461) = +461 (trừ một số âm là cộng số dương đối của nó).","Ghép cặp số đối nhau: [(−461) + 461] + [(−78) + 40] = 0 + (−38).","Vậy kết quả bằng <b>−38</b>."]},
+   sol:["−(−461) = +461.","Ghép cặp đối nhau: [(−461) + 461] + [(−78) + 40] = 0 + (−38) = <b>−38</b>."]},
   {q:"Tính nhanh: 35 · 43 + 35 · 56 + 35. Gõ đáp số cuối vào ô nhập.",a:3500,unit:"",
-   sol:["Số 35 đứng một mình ở cuối chính là 35 · 1.","Đặt thừa số chung 35 ra ngoài: 35 · (43 + 56 + 1) = 35 · 100.","Vậy kết quả bằng <b>3500</b>."]}]},
+   sol:["Số 35 đứng một mình là 35 · 1.","Đặt 35 ra ngoài: 35 · (43 + 56 + 1) = 35 · 100 = <b>3500</b>."]}]},
 {t:"Bài 3 · Tìm x (làm ngược phép tính)",
  de:"Tìm số tự nhiên x, biết: 2x − 1 = 3<sup>2</sup> + 6. <i>(Đề tham khảo câu 19b)</i>",
- read:["Vế trái có x: 2x − 1, tức là “x nhân 2 rồi trừ 1”. Vế phải không có x: 3<sup>2</sup> + 6.",
- "Mục tiêu của mình: gỡ dần các phép tính quanh x cho đến khi còn một mình x. Gỡ theo thứ tự ngược: cái gì làm sau thì gỡ trước."],
- given:["2x − 1 = 3<sup>2</sup> + 6, với x là số tự nhiên."],
- ask:"x bằng bao nhiêu?",
- recog:["Dấu hiệu: đề ghi “tìm x, biết…” và x nằm trong một phép tính. Đây là dạng tìm x bằng <b>phép tính ngược</b>: đang trừ thì cộng, đang nhân thì chia.",
- "Khác với bài tìm x chia hết (Bài 8): ở đây x chỉ xuất hiện trong một đẳng thức tính toán, không có điều kiện chia hết hay khoảng."],
- steps:["<b>Bước 1 — Tính vế phải trước</b> cho gọn: 3<sup>2</sup> = 3 · 3 = 9, nên 3<sup>2</sup> + 6 = 9 + 6 = 15. Ta có 2x − 1 = 15.",
- "<b>Bước 2 — Gỡ phép trừ 1.</b> 2x đang bị trừ 1, muốn gỡ thì cộng 1 vào cả hai vế: 2x = 15 + 1 = 16. (Cô nói cho dễ nhớ: “chuyển vế đổi dấu” — số −1 chuyển sang vế phải thành +1.)",
- "<b>Bước 3 — Gỡ phép nhân 2.</b> 2x nghĩa là 2 · x, muốn gỡ thì chia cả hai vế cho 2: x = 16 : 2 = <b>8</b>.",
- "<b>Bước 4 — Kết luận.</b> Vậy x = <b>8</b> (là số tự nhiên, đúng điều kiện đề bài)."],
- check:["Thay x = 8 vào đề: 2 · 8 − 1 = 16 − 1 = 15; vế phải 3<sup>2</sup> + 6 = 15. Hai vế bằng nhau ✓. Thay ngược lại là cách kiểm tra chắc chắn nhất cho mọi bài tìm x."],
+ dang:"Tìm x → <b>làm ngược</b> phép tính: đang trừ thì cộng, đang nhân thì chia.",
+ steps:["Tính vế phải: 3<sup>2</sup> + 6 = 9 + 6 = 15 → 2x − 1 = 15.",
+ "Gỡ −1: 2x = 15 + 1 = 16.",
+ "Gỡ ×2: x = 16 : 2 = <b>8</b>.",
+ "Kiểm tra: 2·8 − 1 = 15 ✓"],
+ dap:"x = <b>8</b>.",
  mem:"Tìm x thì làm ngược: đang trừ 1 thì cộng 1, đang nhân 2 thì chia 2.",
- traps:["<b>Tính 3<sup>2</sup> thành 6</b> (lấy 3 · 2). Nhớ: 3<sup>2</sup> = 3 · 3 = 9 — lũy thừa là nhân lặp, không phải nhân với số mũ.",
- "<b>Chuyển vế không đổi dấu:</b> 2x − 1 = 15 mà viết 2x = 15 − 1 là sai. Số hạng chuyển vế phải đổi dấu: −1 thành +1.",
- "<b>Chia trước khi cộng:</b> phải gỡ phép trừ 1 trước, phép nhân 2 sau — ngược thứ tự tính toán thông thường."],
  practice:[
   {q:"Tìm x, biết: 21 · (x + 5) = 63. Gõ giá trị của x vào ô nhập.",a:-2,unit:"",
-   sol:["Coi (x + 5) là một thừa số chưa biết: x + 5 = 63 : 21 = 3.","x = 3 − 5 = <b>−2</b>. Kiểm tra: 21 · (−2 + 5) = 21 · 3 = 63 ✓."]},
+   sol:["x + 5 = 63 : 21 = 3.","x = 3 − 5 = <b>−2</b>. Kiểm tra: 21 · (−2 + 5) = 63 ✓"]},
   {q:"Tìm x, biết: (x + 5) − 7 = 118. Gõ giá trị của x vào ô nhập.",a:120,unit:"",
-   sol:["Gỡ phép trừ 7 trước: x + 5 = 118 + 7 = 125.","x = 125 − 5 = <b>120</b>. Kiểm tra: (120 + 5) − 7 = 118 ✓."]}]},
+   sol:["x + 5 = 118 + 7 = 125.","x = 125 − 5 = <b>120</b>. Kiểm tra: (120 + 5) − 7 = 118 ✓"]}]},
 {t:"Bài 4 · Chia phần quà nhiều nhất (ƯCLN)",
  de:"Có 108 bút chì màu và 144 chiếc thước. Người ta muốn chia thành các phần quà như nhau, mỗi phần quà có số bút chì màu bằng nhau và số thước bằng nhau, sao cho số phần quà chia được là nhiều nhất. Hỏi chia được nhiều nhất bao nhiêu phần quà? Mỗi phần quà có bao nhiêu bút, bao nhiêu thước?",
- read:["Có hai loại đồ: 108 bút và 144 thước. Chia thành các phần quà <b>giống hệt nhau</b>, không thừa chiếc nào.",
- "Đề hỏi số phần quà <b>nhiều nhất</b> có thể — hai chữ “nhiều nhất” là chìa khoá của bài này, con gạch chân nhé."],
- given:["108 bút chì màu và 144 chiếc thước.",
- "Chia thành các phần quà như nhau (mỗi phần số bút bằng nhau, số thước bằng nhau), không thừa."],
- ask:"Chia được <b>nhiều nhất bao nhiêu phần quà</b>? Mỗi phần có bao nhiêu bút, bao nhiêu thước?",
- recog:["Dấu hiệu: “chia thành các phần <b>bằng nhau</b>” + “<b>nhiều nhất</b>” → số phần quà phải chia hết cả 108 lẫn 144, tức là <b>ước chung</b> của 108 và 144; nhiều nhất thì lấy <b>ƯCLN</b>.",
- "Phân biệt với Bài 1: ở đó số cần tìm (học sinh) <b>lớn hơn</b> các số đã cho nên là bội chung; ở đây số phần quà <b>nhỏ hơn</b> 108 và 144 nên là ước chung. Con cứ so sánh độ lớn là phân biệt được."],
- steps:["<b>Bước 1 — Nhận xét.</b> Gọi số phần quà là n. Vì 108 bút chia đều cho n phần, không thừa, nên 108 chia hết cho n; tương tự 144 chia hết cho n. Vậy n là ước chung của 108 và 144. Muốn n lớn nhất thì n = ƯCLN(108, 144).",
- "<b>Bước 2 — Phân tích ra thừa số nguyên tố.</b> 108 = 2<sup>2</sup> · 3<sup>3</sup> (kiểm tra: 4 · 27 = 108 ✓). &nbsp;144 = 2<sup>4</sup> · 3<sup>2</sup> (16 · 9 = 144 ✓).",
- "<b>Bước 3 — Tìm ƯCLN.</b> Quy tắc ƯCLN: chỉ lấy thừa số nguyên tố <b>chung</b>, mỗi thừa số lấy số mũ <b>nhỏ nhất</b>. Thừa số 2 chung, mũ nhỏ nhất là 2 → 2<sup>2</sup>. Thừa số 3 chung, mũ nhỏ nhất là 2 → 3<sup>2</sup>. Vậy ƯCLN(108, 144) = 2<sup>2</sup> · 3<sup>2</sup> = 4 · 9 = <b>36</b>.",
- "<b>Bước 4 — Trả lời đủ hai ý.</b> Chia được nhiều nhất <b>36 phần quà</b>. Mỗi phần quà có: 108 : 36 = <b>3 bút chì màu</b> và 144 : 36 = <b>4 chiếc thước</b>."],
- check:["36 · 3 = 108 bút ✓ và 36 · 4 = 144 thước ✓ — chia hết, không thừa chiếc nào, và không thể chia nhiều phần hơn vì 36 đã là ước chung lớn nhất."],
- mem:"Chia đều thành nhiều phần nhất → ước chung lớn nhất (ƯCLN): thừa số chung, mũ nhỏ nhất.",
- traps:["<b>Nhầm sang BCNN</b> vì thấy hai số 108, 144 là tính BCNN. BCNN(108, 144) = 432 — chia 108 chiếc bút thành 432 phần quà thì mỗi phần chưa tới 1 chiếc bút, vô lí. Cứ thấy đáp số lớn hơn số đồ vật là biết mình nhầm dạng.",
- "<b>Lấy số mũ lớn nhất</b> như BCNN. ƯCLN là “chung mà nhỏ”: chỉ thừa số chung, mũ nhỏ nhất. BCNN là “hết mà lớn”: mọi thừa số, mũ lớn nhất.",
- "<b>Trả lời thiếu ý:</b> đề hỏi cả số phần quà lẫn số bút, số thước mỗi phần — thiếu một ý là mất điểm."],
+ dang:"Chia đều thành các phần bằng nhau, <b>nhiều nhất</b> → <b>ước chung lớn nhất (ƯCLN)</b>.",
+ steps:["Số phần quà chia hết cả 108 và 144 → là ƯCLN(108, 144).",
+ "108 = 2<sup>2</sup>·3<sup>3</sup>; 144 = 2<sup>4</sup>·3<sup>2</sup> → ƯCLN = 2<sup>2</sup>·3<sup>2</sup> = <b>36</b>.",
+ "Mỗi phần: 108 : 36 = 3 bút; 144 : 36 = 4 thước."],
+ dap:"Chia được nhiều nhất <b>36 phần quà</b>, mỗi phần <b>3 bút</b> và <b>4 thước</b>.",
+ mem:"Chia đều thành nhiều phần nhất → ƯCLN: thừa số chung, mũ nhỏ nhất.",
  practice:[
   {q:"Có 48 trái táo và 36 trái lê. Người ta muốn chia đều số táo và số lê vào các giỏ sao cho mỗi giỏ có số táo bằng nhau và số lê bằng nhau. Hỏi có thể chia được nhiều nhất bao nhiêu giỏ trái cây? Gõ đáp số (số giỏ) vào ô nhập.",a:12,unit:"giỏ",
-   sol:["Số giỏ là ước chung của 48 và 36; nhiều nhất thì lấy ƯCLN(48, 36).","48 = 2<sup>4</sup>·3; 36 = 2<sup>2</sup>·3<sup>2</sup> nên ƯCLN(48, 36) = 2<sup>2</sup>·3 = 12.","Vậy chia được nhiều nhất <b>12 giỏ</b> (mỗi giỏ 4 trái táo và 3 trái lê)."]},
+   sol:["Số giỏ là ƯCLN(48, 36).","48 = 2<sup>4</sup>·3; 36 = 2<sup>2</sup>·3<sup>2</sup> → ƯCLN = 2<sup>2</sup>·3 = <b>12 giỏ</b> (mỗi giỏ 4 táo, 3 lê)."]},
   {q:"Có 60 chiếc bút và 90 quyển vở. Người ta chia thành các phần quà như nhau, mỗi phần có số bút bằng nhau và số vở bằng nhau, sao cho số phần quà là nhiều nhất. Hỏi chia được nhiều nhất bao nhiêu phần quà? Gõ đáp số (số phần quà) vào ô nhập.",a:30,unit:"phần quà",
-   sol:["Số phần quà là ước chung của 60 và 90; nhiều nhất thì lấy ƯCLN(60, 90).","60 = 2<sup>2</sup>·3·5; 90 = 2·3<sup>2</sup>·5 nên ƯCLN(60, 90) = 2·3·5 = 30.","Vậy chia được nhiều nhất <b>30 phần quà</b> (mỗi phần 2 chiếc bút và 3 quyển vở)."]}]},
+   sol:["Số phần quà là ƯCLN(60, 90).","60 = 2<sup>2</sup>·3·5; 90 = 2·3<sup>2</sup>·5 → ƯCLN = 2·3·5 = <b>30 phần quà</b> (mỗi phần 2 bút, 3 vở)."]}]},
 {t:"Bài 5 · Chu vi và diện tích các hình phẳng (hình thoi làm mẫu)",
  de:"Một hình thoi có cạnh dài 10 cm, hai đường chéo dài 12 cm và 16 cm. Tính chu vi và diện tích của hình thoi đó.",
- read:["Hình thoi có <b>4 cạnh bằng nhau</b> — đề cho cạnh 10 cm là để tính chu vi.",
- "Hai đường chéo 12 cm và 16 cm là để tính diện tích. Mỗi dữ kiện dùng cho một ý, con đừng trộn lẫn nhé."],
- given:["Hình thoi: cạnh 10 cm; hai đường chéo 12 cm và 16 cm."],
- ask:"Chu vi (cm) và diện tích (cm<sup>2</sup>) của hình thoi?",
- recog:["Dấu hiệu: đề cho cạnh + đường chéo của hình thoi, hỏi chu vi và diện tích → dùng công thức hình thoi: chu vi P = 4 · cạnh; diện tích S = (tích hai đường chéo) : 2.",
- "Phân biệt đơn vị: chu vi là độ dài quanh hình nên đơn vị <b>cm</b>; diện tích là phần mặt phẳng nên đơn vị <b>cm<sup>2</sup></b>. Ghi sai đơn vị là mất điểm dù số đúng."],
- steps:["<b>Bước 1 — Chu vi.</b> Hình thoi có 4 cạnh bằng nhau, mỗi cạnh 10 cm: P = 4 · 10 = <b>40 cm</b>.",
- "<b>Bước 2 — Diện tích.</b> Diện tích hình thoi bằng tích độ dài hai đường chéo chia cho 2: S = (12 · 16) : 2 = 192 : 2 = <b>96 cm<sup>2</sup></b>.",
- "<b>Bước 3 — Kết luận.</b> Chu vi hình thoi là <b>40 cm</b>, diện tích là <b>96 cm<sup>2</sup></b>."],
- check:["Cô nhắc lại các công thức anh em để con đối chiếu: hình chữ nhật S = dài · rộng; hình vuông S = cạnh<sup>2</sup>; hình bình hành S = cạnh · chiều cao ứng với cạnh đó; hình thang S = (đáy lớn + đáy bé) · chiều cao : 2. Hình thoi và hình thang đều có “<b>chia 2</b>” ở cuối — con kiểm tra lại mình đã chia 2 chưa: 192 : 2 = 96 ✓."],
+ dang:"Hình thoi: chu vi = 4 × cạnh; diện tích = (tích hai đường chéo) : 2.",
+ steps:["Chu vi: P = 4 · 10 = <b>40 cm</b>.",
+ "Diện tích: S = (12 · 16) : 2 = <b>96 cm<sup>2</sup></b>."],
+ dap:"Chu vi <b>40 cm</b>, diện tích <b>96 cm<sup>2</sup></b>.",
  mem:"Diện tích hình thoi luôn có “chia 2”: S = (d<sub>1</sub> · d<sub>2</sub>) : 2 — quên chia 2 là mất điểm oan nhất.",
- traps:["<b>Quên chia 2</b>, ra diện tích 192 cm<sup>2</sup> — lỗi kinh điển, đề Đúng–Sai cũng gài bẫy đúng chỗ này.",
- "<b>Lấy cạnh nhân đường chéo</b> (10 · 12 = 120) — cạnh chỉ dùng cho chu vi, đường chéo chỉ dùng cho diện tích.",
- "<b>Sai đơn vị:</b> diện tích ghi cm thay vì cm<sup>2</sup>."],
  practice:[
   {q:"Một hình thang cân có hai đáy dài 4 cm và 10 cm, chiều cao bằng 4 cm. Tính diện tích của hình thang cân đó. Gõ đáp số (số đo diện tích theo cm<sup>2</sup>) vào ô nhập.",a:28,unit:"cm<sup>2</sup>",
-   sol:["Diện tích hình thang: S = (đáy lớn + đáy bé) · chiều cao : 2.","S = (10 + 4) · 4 : 2 = 14 · 4 : 2 = 28.","Vậy diện tích hình thang cân là <b>28 cm<sup>2</sup></b>. Nhớ câu thần chú: “Đáy lớn đáy bé ta mang cộng vào, nhân với chiều cao, chia đôi lấy nửa”."]},
+   sol:["S hình thang = (đáy lớn + đáy bé) · chiều cao : 2.","S = (10 + 4) · 4 : 2 = <b>28 cm<sup>2</sup></b>."]},
   {q:"Một hình bình hành có một cạnh dài 14 cm và chiều cao ứng với cạnh đó bằng 8 cm. Tính diện tích của hình bình hành đó. Gõ đáp số (số đo diện tích theo cm<sup>2</sup>) vào ô nhập.",a:112,unit:"cm<sup>2</sup>",
-   sol:["Diện tích hình bình hành: S = cạnh · chiều cao ứng với chính cạnh đó.","S = 14 · 8 = 112.","Vậy diện tích hình bình hành là <b>112 cm<sup>2</sup></b>. Cạnh nào thì nhân chiều cao ứng với cạnh đó, không lấy nhầm cạnh kề."]}]},
+   sol:["S hình bình hành = cạnh · chiều cao ứng với cạnh đó.","S = 14 · 8 = <b>112 cm<sup>2</sup></b>."]}]},
 {t:"Bài 6 · Khu vườn hình thang cân của cô Trang (diện tích ghép)",
  de:"Khu vườn của cô Trang là một hình thang cân có đáy nhỏ 16 m, đáy lớn 40 m và chiều cao 10 m. Trong vườn, cô dành một phần hình chữ nhật có chiều dài 16 m, chiều rộng 10 m để trồng hoa; phần còn lại để trồng cây ăn quả. a) Tính diện tích phần trồng cây ăn quả. b) Biết tiền đầu tư trồng cây ăn quả là 150 000 đồng cho mỗi mét vuông, hỏi cô Trang cần đầu tư bao nhiêu tiền?",
- read:["Vườn là hình thang cân, bên trong có một phần hình chữ nhật trồng hoa, phần còn lại trồng cây ăn quả.",
- "Muốn tính phần còn lại, cô tính <b>cả vườn</b> rồi <b>trừ đi phần hoa</b> — giống như cái bánh cắt mất một miếng, phần còn lại bằng cả bánh trừ miếng đã cắt."],
- given:["Vườn hình thang cân: đáy nhỏ 16 m, đáy lớn 40 m, chiều cao 10 m.",
- "Phần trồng hoa: hình chữ nhật 16 m × 10 m. Phần còn lại trồng cây ăn quả.",
- "Tiền đầu tư cây ăn quả: 150 000 đồng/m<sup>2</sup>."],
- ask:"a) Diện tích phần trồng cây ăn quả (m<sup>2</sup>)? &nbsp;b) Số tiền đầu tư trồng cây ăn quả (đồng)?",
- recog:["Dấu hiệu: một hình lớn chứa một hình nhỏ, hỏi phần còn lại → dạng <b>diện tích ghép</b>: S<sub>còn lại</sub> = S<sub>cả hình</sub> − S<sub>phần đã biết</sub>.",
- "Ý b là bài toán tỉ lệ đơn giản: tiền = diện tích · đơn giá mỗi mét vuông. Làm xong ý a mới có số để làm ý b — bài hai ý thường nối nhau như vậy."],
- steps:["<b>Bước 1 — Diện tích cả khu vườn</b> (hình thang cân): S = (16 + 40) · 10 : 2 = 56 · 10 : 2 = <b>280 m<sup>2</sup></b>.",
- "<b>Bước 2 — Diện tích phần trồng hoa</b> (hình chữ nhật): S = 16 · 10 = <b>160 m<sup>2</sup></b>.",
- "<b>Bước 3 — Diện tích phần trồng cây ăn quả:</b> 280 − 160 = <b>120 m<sup>2</sup></b>. (Xong ý a.)",
- "<b>Bước 4 — Tiền đầu tư:</b> 120 · 150 000 = <b>18 000 000 đồng</b>. Cô đếm chữ số 0 cùng con: 12 · 15 = 180, thêm 5 chữ số 0 (1 của 120 và 4 của 150 000) thành 18 000 000 ✓. (Xong ý b.)"],
- check:["160 + 120 = 280 m<sup>2</sup> đúng bằng diện tích cả vườn ✓. Tiền: 18 000 000 : 120 = 150 000 đồng/m<sup>2</sup> đúng đơn giá đề cho ✓."],
+ dang:"Hình lớn chứa hình nhỏ, hỏi phần còn lại → <b>cả vườn trừ phần hoa</b>.",
+ steps:["Cả vườn (hình thang): (16 + 40) · 10 : 2 = <b>280 m<sup>2</sup></b>.",
+ "Phần hoa (hình chữ nhật): 16 · 10 = <b>160 m<sup>2</sup></b>.",
+ "Phần cây ăn quả: 280 − 160 = <b>120 m<sup>2</sup></b>.",
+ "Tiền đầu tư: 120 · 150 000 = <b>18 000 000 đồng</b>."],
+ dap:"a) <b>120 m<sup>2</sup></b>. &nbsp;b) <b>18 000 000 đồng</b>.",
  mem:"Bài vườn hai phần: tính cả vườn, tính phần đã biết, phần còn lại là hiệu của hai diện tích.",
- traps:["<b>Quên chia 2</b> khi tính diện tích hình thang: (16 + 40) · 10 = 560 là sai, phải chia 2 còn 280.",
- "<b>Lấy đáy nhỏ nhân chiều cao làm diện tích vườn</b> — đó là diện tích phần hoa hình chữ nhật, không phải cả vườn.",
- "<b>Đếm thiếu chữ số 0</b> ở ý tiền: 1 800 000 thay vì 18 000 000. Nhân xong con chia ngược lại kiểm tra như cô vừa làm."],
  practice:[
   {q:"Phần trồng cây ăn quả trong khu vườn của cô Trang có diện tích 120 m<sup>2</sup>. Biết tiền đầu tư trồng cây ăn quả là 150 000 đồng cho mỗi mét vuông. Hỏi cô Trang cần đầu tư bao nhiêu tiền? Gõ đáp số (số tiền theo đồng, chỉ gõ số) vào ô nhập.",a:18000000,unit:"đồng",
-   sol:["Số tiền = diện tích · tiền đầu tư cho mỗi mét vuông.","120 · 150 000 = 18 000 000.","Vậy cô Trang cần đầu tư <b>18 000 000 đồng</b>. Đếm kĩ chữ số 0 nhé con."]},
+   sol:["Tiền = diện tích · đơn giá: 120 · 150 000 = <b>18 000 000 đồng</b>. Đếm kĩ chữ số 0 nhé con."]},
   {q:"Một khu vườn hình thang cân có đáy nhỏ 10 m, đáy lớn 30 m và chiều cao 8 m. Trong vườn, một phần hình chữ nhật 10 m × 8 m dùng để trồng hoa, phần còn lại trồng cây ăn quả. Tính diện tích phần trồng cây ăn quả. Gõ đáp số (số đo diện tích theo m<sup>2</sup>) vào ô nhập.",a:80,unit:"m<sup>2</sup>",
-   sol:["Diện tích cả vườn: (10 + 30) · 8 : 2 = 160 m<sup>2</sup>.","Diện tích phần hoa: 10 · 8 = 80 m<sup>2</sup>.","Diện tích phần cây ăn quả: 160 − 80 = <b>80 m<sup>2</sup></b>."]}]},
+   sol:["Cả vườn: (10 + 30) · 8 : 2 = 160 m<sup>2</sup>. Phần hoa: 10 · 8 = 80 m<sup>2</sup>.","Phần cây ăn quả: 160 − 80 = <b>80 m<sup>2</sup></b>."]}]},
 {t:"Bài 7 · Tìm hai số biết tổng và ƯCLN (đề tham khảo câu 22)",
  de:"Tìm các cặp số tự nhiên a &lt; b sao cho a + b = 60 và ƯCLN(a, b) = 12. <i>(Đề tham khảo câu 22)</i>",
- read:["Hai số a và b cộng lại bằng 60, và ước chung lớn nhất của chúng bằng 12. Vì ƯCLN bằng 12 nên cả a lẫn b đều <b>chia hết cho 12</b>.",
- "Cô sẽ “thu nhỏ” bài toán: chia cả hai số cho 12, bài toán trở thành tìm hai số nhỏ cộng lại bằng 5 — dễ liệt kê hơn nhiều."],
- given:["a + b = 60, a &lt; b, a và b là số tự nhiên.",
- "ƯCLN(a, b) = 12."],
- ask:"Tìm <b>tất cả</b> các cặp (a; b) thỏa mãn.",
- recog:["Dấu hiệu: đề cho <b>tổng</b> của hai số và <b>ƯCLN</b> của chúng → dạng đặt a = d · m, b = d · n với d là ƯCLN, rồi liệt kê các cặp (m; n) nguyên tố cùng nhau.",
- "Điều kiện ƯCLN(m, n) = 1 là phần hay bị quên nhất — thiếu nó sẽ thừa cặp sai."],
- steps:["<b>Bước 1 — Đặt ẩn thu nhỏ.</b> Vì ƯCLN(a, b) = 12 nên đặt a = 12m, b = 12n, trong đó ƯCLN(m, n) = 1 và m &lt; n.",
- "<b>Bước 2 — Thu nhỏ tổng.</b> a + b = 60 → 12m + 12n = 60 → m + n = 60 : 12 = 5.",
- "<b>Bước 3 — Liệt kê các cặp (m; n)</b> với m &lt; n, m + n = 5: (1; 4) và (2; 3). Kiểm tra ƯCLN: ƯCLN(1, 4) = 1 ✓; ƯCLN(2, 3) = 1 ✓. Cả hai cặp đều nhận.",
- "<b>Bước 4 — Nhân ngược lại với 12.</b> (m; n) = (1; 4) → (a; b) = (12; 48). &nbsp;(m; n) = (2; 3) → (a; b) = (24; 36). Vậy các cặp cần tìm là <b>(12; 48)</b> và <b>(24; 36)</b>."],
- check:["12 + 48 = 60 và ƯCLN(12, 48) = 12 ✓. &nbsp;24 + 36 = 60 và ƯCLN(24, 36) = 12 ✓. Cả hai cặp đều đúng cả tổng lẫn ƯCLN."],
+ dang:"Cho <b>tổng</b> hai số và <b>ƯCLN</b> → đặt a = 12m, b = 12n rồi liệt kê m + n.",
+ steps:["Đặt a = 12m, b = 12n (ƯCLN(m, n) = 1, m &lt; n).",
+ "m + n = 60 : 12 = 5 → (m; n) = (1; 4) hoặc (2; 3).",
+ "Nhân lại với 12: (a; b) = (12; 48) hoặc (24; 36)."],
+ dap:"Các cặp (a; b): <b>(12; 48)</b> và <b>(24; 36)</b>.",
  mem:"Tổng + ƯCLN: đặt a = d·m, b = d·n, liệt kê m + n rồi nhớ ƯCLN(m, n) = 1.",
- traps:["<b>Quên điều kiện ƯCLN(m, n) = 1</b> — ví dụ tổng thu nhỏ bằng 6 mà lấy cặp (2; 4) thì ƯCLN thật sẽ lớn hơn d, sai.",
- "<b>Liệt kê thiếu cặp</b> hoặc lấy cả cặp m &gt; n làm trùng đáp án (đề đã cho a &lt; b nên mỗi cặp chỉ tính một lần).",
- "<b>Quên nhân ngược lại với 12</b>, trả lời (1; 4) và (2; 3) — đó là m, n chứ chưa phải a, b."],
  practice:[
   {q:"Hai số tự nhiên a &lt; b có a + b = 40 và ƯCLN(a, b) = 8. Trong các cặp (a; b) thỏa mãn, giá trị nhỏ nhất của a bằng bao nhiêu? Gõ giá trị của a vào ô nhập.",a:8,unit:"",
-   sol:["Đặt a = 8m, b = 8n với ƯCLN(m, n) = 1, m &lt; n. Khi đó m + n = 40 : 8 = 5.","Các cặp (m; n): (1; 4) và (2; 3) — cả hai đều có ƯCLN bằng 1.","Vậy (a; b) là (8; 32) hoặc (16; 24). Giá trị nhỏ nhất của a là <b>8</b>."]},
+   sol:["Đặt a = 8m, b = 8n → m + n = 40 : 8 = 5 → (m; n) = (1; 4) hoặc (2; 3).","(a; b) = (8; 32) hoặc (16; 24) → a nhỏ nhất là <b>8</b>."]},
   {q:"Hai số tự nhiên a &lt; b có a + b = 90 và ƯCLN(a, b) = 15. Hỏi a bằng bao nhiêu? Gõ giá trị của a vào ô nhập.",a:15,unit:"",
-   sol:["Đặt a = 15m, b = 15n với ƯCLN(m, n) = 1, m &lt; n. Khi đó m + n = 90 : 15 = 6.","Các cặp (m; n) với m &lt; n: (1; 5) và (2; 4). Cặp (2; 4) có ƯCLN bằng 2 nên loại; chỉ còn (1; 5).","Vậy a = 15 · 1 = <b>15</b> (và b = 75). Kiểm tra: 15 + 75 = 90, ƯCLN(15, 75) = 15 ✓."]}]},
+   sol:["Đặt a = 15m, b = 15n → m + n = 90 : 15 = 6 → (m; n) = (1; 5) hoặc (2; 4).","(2; 4) có ƯCLN = 2 nên loại → a = 15 · 1 = <b>15</b> (b = 75)."]}]},
 {t:"Bài 8 · Tìm x chia hết cho nhiều số trong một khoảng",
  de:"Tìm số tự nhiên x, biết x chia hết cho 18, x chia hết cho 36, x chia hết cho 45 và 350 &lt; x &lt; 400.",
- read:["Bài này giống hệt Bài 1 xếp hàng, chỉ khác là đề nói thẳng bằng kí hiệu chia hết và khoảng viết dạng 350 &lt; x &lt; 400.",
- "x chia hết cho cả ba số 18, 36, 45 nên x là <b>bội chung</b> của chúng; khoảng giúp chọn đúng một số."],
- given:["x ⋮ 18, x ⋮ 36, x ⋮ 45 (x chia hết cho cả ba số).",
- "350 &lt; x &lt; 400 (x lớn hơn 350 và nhỏ hơn 400)."],
- ask:"x bằng bao nhiêu?",
- recog:["Dấu hiệu: “x chia hết cho…” nhiều số + một khoảng → bội chung – BCNN, giống Bài 1. Ngược lại, nếu đề nói “84 chia hết cho x và 108 chia hết cho x, x lớn nhất” thì x là <b>ước</b> chung lớn nhất — con nhìn xem x nằm ở phía nào của dấu chia hết: x bị chia → bội; x là số chia → ước.",
- "Khoảng dạng 350 &lt; x &lt; 400 nghĩa là không lấy hai đầu 350 và 400."],
- steps:["<b>Bước 1 — Nhận xét.</b> x là bội chung của 18, 36 và 45.",
- "<b>Bước 2 — Phân tích ra thừa số nguyên tố.</b> 18 = 2 · 3<sup>2</sup>; &nbsp;36 = 2<sup>2</sup> · 3<sup>2</sup>; &nbsp;45 = 3<sup>2</sup> · 5.",
- "<b>Bước 3 — BCNN.</b> Lấy mọi thừa số, mũ lớn nhất: BCNN(18, 36, 45) = 2<sup>2</sup> · 3<sup>2</sup> · 5 = 4 · 9 · 5 = <b>180</b>.",
- "<b>Bước 4 — Liệt kê bội chung và chọn trong khoảng.</b> Các bội của 180: 0; 180; <b>360</b>; 540; … Số nằm giữa 350 và 400 là 360. Vậy x = <b>360</b>."],
- check:["360 : 18 = 20 ✓; 360 : 36 = 10 ✓; 360 : 45 = 8 ✓ — chia hết cả ba số, và 350 &lt; 360 &lt; 400 ✓."],
+ dang:"x chia hết cho nhiều số + khoảng → <b>bội chung (BCNN)</b>, chọn bội trong khoảng.",
+ steps:["x là bội chung của 18, 36, 45.",
+ "18 = 2·3<sup>2</sup>; 36 = 2<sup>2</sup>·3<sup>2</sup>; 45 = 3<sup>2</sup>·5 → BCNN = 2<sup>2</sup>·3<sup>2</sup>·5 = <b>180</b>.",
+ "Bội của 180: 180, <b>360</b>, 540… → giữa 350 và 400 là 360.",
+ "Kiểm tra: 360 : 18 = 20; : 36 = 10; : 45 = 8 ✓"],
+ dap:"x = <b>360</b>.",
  mem:"x chia hết cho nhiều số → bội chung; nhiều số chia hết cho x → ước chung.",
- traps:["<b>Nhầm chiều chia hết:</b> “x ⋮ 18” (x là bội) khác hẳn “18 ⋮ x” (x là ước). Đọc ngược là sai cả bài.",
- "<b>Lấy luôn BCNN = 180 làm đáp số</b> mà quên khoảng 350 &lt; x &lt; 400 — 180 không nằm trong khoảng.",
- "<b>Phân tích 36 sai</b> thành 2 · 3<sup>2</sup> (thiếu một thừa số 2) làm BCNN ra 90. Nhân ngược kiểm tra: 2<sup>2</sup> · 3<sup>2</sup> = 36 ✓."],
  practice:[
   {q:"Tìm số tự nhiên x, biết x chia hết cho 6 và 40 &lt; x &lt; 45. Gõ giá trị của x vào ô nhập.",a:42,unit:"",
-   sol:["Các bội của 6 là: 36, 42, 48, …","Số nằm giữa 40 và 45 là <b>42</b>. Kiểm tra: 42 : 6 = 7 ✓."]},
+   sol:["Bội của 6: 36, <b>42</b>, 48… → giữa 40 và 45 là <b>42</b> ✓"]},
   {q:"Tìm số tự nhiên x lớn nhất khác 0, biết 84 chia hết cho x và 108 chia hết cho x. Gõ giá trị của x vào ô nhập.",a:12,unit:"",
-   sol:["Ở đây x là số chia: x là ước chung của 84 và 108; x lớn nhất nên x = ƯCLN(84, 108).","84 = 2<sup>2</sup>·3·7; 108 = 2<sup>2</sup>·3<sup>3</sup> nên ƯCLN(84, 108) = 2<sup>2</sup>·3 = <b>12</b>.","Kiểm tra: 84 : 12 = 7 ✓; 108 : 12 = 9 ✓."]}]}
+   sol:["x là số chia → x = ƯCLN(84, 108).","84 = 2<sup>2</sup>·3·7; 108 = 2<sup>2</sup>·3<sup>3</sup> → ƯCLN = 2<sup>2</sup>·3 = <b>12</b> ✓"]}]}
 ];
 
 /* ---- Tiến độ Dạy toán giải: khoá riêng, không đụng các khoá cũ ---- */
@@ -5736,14 +5658,12 @@ function mTeachUl(items){
   MTEACH.forEach(function(L,li){
     h+='<details class="essay mteachLesson"'+(li===0?" open":"")+'><summary><span class="tag math">👩‍🏫 DẠY TOÁN GIẢI</span> '+L.t+' <span style="color:var(--math)">▾</span></summary>';
     h+='<div class="deBox"><b>📌 Đề bài:</b> '+L.de+'</div>';
-    h+=mTeachPart("📖","1 · Đọc đề chậm rãi cùng cô", mTeachUl(L.read));
-    h+=mTeachPart("🤔","2 · Đề cho biết gì? Đề hỏi gì?",
-      '<p style="margin:4px 0"><b>Đề cho biết:</b></p>'+mTeachUl(L.given)+'<p style="margin:4px 0"><b>Đề hỏi:</b> '+L.ask+'</p>');
-    h+=mTeachPart("🔎","3 · Nhận dạng dạng bài", mTeachUl(L.recog));
-    h+=mTeachPart("✏️","4 · Giải từng bước — bài làm mẫu để con chép theo khi đi thi", mTeachUl(L.steps));
-    h+=mTeachPart("✅","5 · Kiểm tra lại đáp số", mTeachUl(L.check));
-    h+=mTeachPart("🧠","6 · Mẹo nhớ nhanh", memlineHTML(L.mem));
-    h+=mTeachPart("⚠️","7 · Lỗi các bạn hay mắc — con tránh nhé", mTeachUl(L.traps));
+    h+='<p class="tLine"><b>🔎 Dạng bài:</b> '+L.dang+'</p>';
+    h+='<p class="tLine"><b>✏️ Cách giải:</b></p><div class="tSteps">';
+    L.steps.forEach(function(st,si){ h+='<p><b>B'+(si+1)+'.</b> '+st+'</p>'; });
+    h+='</div>';
+    h+='<p class="tAns">✅ Đáp số: '+L.dap+'</p>';
+    h+=memlineHTML(L.mem);
     var ph="";
     L.practice.forEach(function(P,pi){
       var done=mTeachPractice[li+"_"+pi]===true;
@@ -5754,7 +5674,7 @@ function mTeachUl(items){
         +'<div class="res" id="mtp-r-'+li+'-'+pi+'">'+(done?'<span style="color:var(--ok)">🎉 Bài luyện này con đã làm đúng rồi!</span>':"")+'</div>'
         +'<div id="mtp-teach-'+li+'-'+pi+'"></div></div>';
     });
-    h+=mTeachPart("🎯","8 · Bài luyện tương tự — con tự làm nhé", ph);
+    h+=mTeachPart("🎯","Bài luyện tương tự — con tự làm nhé", ph);
     var known=mTeachKnown[li]===true;
     h+='<div class="btnrow"><button class="btn small sec2" data-mtknown="'+li+'"'
       +(known?' style="background:var(--ok);color:#fff;border-color:var(--ok)"':"")+'>'
@@ -5820,9 +5740,9 @@ document.getElementById("mTeachList").addEventListener("click",function(e){
   var holder=document.getElementById("mtp-teach-"+li2+"-"+pi);
   if(holder&&!holder.querySelector(".teach")){
     var box=document.createElement("div"); box.className="teach";
-    var solHtml=""; P.sol.forEach(function(s){ solHtml+="<p>"+s+"</p>"; });
-    box.innerHTML='<h4>👩‍🏫 Cô dạy lại bài luyện này nhé</h4>'
-      +'<p><b>Con sai ở chỗ này:</b> Con vừa gõ đáp số <b>'+mEsc(raw)+'</b> — chưa đúng rồi con. Đừng lo, mình làm lại từng bước với cô nhé.</p>'
+    var solHtml='<div class="tSteps">'; P.sol.forEach(function(s,si){ solHtml+="<p><b>B"+(si+1)+".</b> "+s+"</p>"; }); solHtml+="</div>";
+    box.innerHTML='<h4>👩‍🏫 Cô dạy lại nhé</h4>'
+      +'<p>Con gõ <b>'+mEsc(raw)+'</b> — chưa đúng. Xem các bước ngắn này rồi làm lại:</p>'
       +solHtml
       +memlineHTML(MTEACH[li2].mem)
       +'<div class="retryArea"></div>'
