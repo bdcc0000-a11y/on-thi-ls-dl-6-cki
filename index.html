@@ -775,7 +775,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
     <div class="plan">
       <div class="step"><div class="n" style="background:var(--math)">1</div><div><b>Chặng 1 · Nắm công thức (Học bài + Thẻ nhớ)</b><p>Đọc tóm tắt 8 mảng kiến thức, lật thẻ nhớ cho đến khi bấm “Đã thuộc” hết 16 thẻ. Công thức nào chưa thuộc thì cứ để đó, quay lại sau.</p></div></div>
       <div class="step"><div class="n" style="background:var(--math)">2</div><div><b>Chặng 2 · Luyện theo dạng đề (Trắc nghiệm · Đúng–Sai · Trả lời ngắn · Tự luận)</b><p>Làm từng câu, sai ở đâu cô dạy lại từng bước ở đó kèm mẹo nhớ. Câu sai tự chui vào “Sổ lỗi sai Toán” để ôn lại — phần tự luận nhớ học cách trình bày từng bước.</p></div></div>
-      <div class="step"><div class="n" style="background:var(--math)">3</div><div><b>Chặng 3 · Thi thử bấm giờ</b><p>Làm đề thi thử 20 câu trong 20 phút như thi thật. Trước ngày thi, chỉ cần ôn lại Sổ lỗi sai + 8 thẻ tự luận là đủ tự tin.</p></div></div>
+      <div class="step"><div class="n" style="background:var(--math)">3</div><div><b>Chặng 3 · Thi thử bấm giờ</b><p>Làm đề thi thử 35 phút như thi thật: Phần 1 gồm 20 câu trắc nghiệm, Phần 2 gồm 3 bài toán giải. Trước ngày thi, chỉ cần ôn lại Sổ lỗi sai + 8 thẻ tự luận là đủ tự tin.</p></div></div>
     </div>
     <div class="card" style="margin-top:12px">
       <h3 style="margin:0 0 6px">📌 Phạm vi thi (theo Hướng dẫn ôn tập Toán 6 cuối HK I 2026–2027 của trường, 03/12/2026)</h3>
@@ -843,11 +843,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
 
   <!-- TOÁN EXAM -->
   <section class="view" id="v-mexam">
-    <h2 class="sec">⏱ Toán — Thi thử: 20 câu · 20 phút</h2>
-    <p class="sub">20 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 27 câu Toán. Hết giờ máy tự nộp bài. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
+    <h2 class="sec">⏱ Toán — Thi thử: 20 câu trắc nghiệm + 3 bài toán giải · 35 phút</h2>
+    <p class="sub"><b>Phần 1 — Trắc nghiệm:</b> 20 câu bốc ngẫu nhiên từ ngân hàng 27 câu Toán, xáo thứ tự mỗi lần thi. <b>Phần 2 — Toán giải:</b> 3 bài bốc ngẫu nhiên từ ngân hàng bài giải — con làm ra giấy nháp rồi gõ <b>đáp số cuối</b> vào ô nhập (số âm gõ dấu trừ phía trước, số thập phân dùng dấu phẩy; đơn vị đã ghi rõ trong đề và cạnh ô nhập, con gõ kèm đơn vị cũng được — máy chấm theo số).<br><b>Cách tính điểm (thang 10):</b> trắc nghiệm 20 câu = 7 điểm (0,35 điểm/câu) · toán giải 3 bài = 3 điểm (1 điểm/bài, đúng đáp số cuối mới được điểm). Hai phần dùng chung một đồng hồ 35 phút; hết giờ máy tự nộp bài. Nộp xong mới hiện đáp án và lời giải mẫu từng bước. Ngồi ngay ngắn, không xem tài liệu nhé!</p>
     <div id="mExamIntro"><button class="btn" id="mBtnStartExam" style="width:100%;background:var(--math)">▶ Bắt đầu thi thử</button></div>
     <div id="mExamBody" style="display:none">
-      <div class="timer" id="mExamTimer">20:00</div>
+      <div class="timer" id="mExamTimer">35:00</div>
       <div id="mExamList"></div>
       <button class="btn" id="mBtnSubmitExam" style="width:100%;background:var(--math)">Nộp bài</button>
     </div>
@@ -3858,6 +3858,25 @@ var MESSAYS=[
  {t:"Tự luận 8 · Đề tham khảo câu 20 & 22: BCNN và ƯCLN",pts:["Câu 20: Số học sinh xếp hàng 18, 27 hoặc 30 đều vừa đủ → số học sinh là bội chung của 18, 27, 30. BCNN(18, 27, 30) = 270; các bội là 270, 540, 810, … Số nằm trong khoảng 500 đến 600 là <b>540 học sinh</b>.","Câu 22: Tìm các cặp số tự nhiên a < b sao cho a + b = 60 và ƯCLN(a, b) = 12.","Đặt a = 12m, b = 12n với ƯCLN(m, n) = 1 và m + n = 60 : 12 = 5, m < n.","Các cặp (m; n) thỏa mãn: (1; 4) và (2; 3) — cả hai cặp đều có ƯCLN bằng 1.","Vậy các cặp (a; b) cần tìm là <b>(12; 48)</b> và <b>(24; 36)</b>."]}
 ];
 
+/* Ngân hàng bài toán giải cho Phần 2 thi thử Toán — tách từ 8 thẻ tự luận trên,
+   mỗi bài đúng một đáp số cuối dạng số để máy chấm. */
+var MEXAMSOLVE=[
+ {t:"Tính hợp lí (đề tham khảo câu 19)",q:"Tính bằng cách hợp lí: (−23) + (123 − 27) + 27. Gõ đáp số cuối vào ô nhập.",a:100,unit:"",sol:["Bỏ dấu ngoặc: (−23) + (123 − 27) + 27 = (−23) + 123 − 27 + 27.","Ghép cặp cho nhanh: [(−23) + 123] + [(−27) + 27] = 100 + 0.","Vậy kết quả bằng <b>100</b>."],mem:"Ghép −27 với +27 thành 0 trước, bài tính ngắn đi một nửa."},
+ {t:"Tính giá trị biểu thức có dấu ngoặc",q:"Tính: (−461) + (−78) + 40 − (−461). Gõ đáp số cuối vào ô nhập.",a:-38,unit:"",sol:["Chú ý: −(−461) = +461.","Ghép cặp số đối nhau: [(−461) + 461] + [(−78) + 40] = 0 + (−38).","Vậy kết quả bằng <b>−38</b>."],mem:"Trừ một số âm là cộng số dương đối của nó; thấy cặp số đối nhau thì ghép ngay."},
+ {t:"Tính nhanh bằng tính chất phân phối",q:"Tính nhanh: 35 · 43 + 35 · 56 + 35. Gõ đáp số cuối vào ô nhập.",a:3500,unit:"",sol:["Số 35 ở cuối chính là 35 · 1.","Đặt thừa số chung 35 ra ngoài: 35 · (43 + 56 + 1) = 35 · 100.","Vậy kết quả bằng <b>3500</b>."],mem:"Thấy thừa số chung lặp lại thì đặt ra ngoài — đừng quên số đứng một mình là nhân với 1."},
+ {t:"Tìm x (đề tham khảo câu 19)",q:"Tìm số tự nhiên x, biết: 2x − 1 = 3<sup>2</sup> + 6. Gõ giá trị của x vào ô nhập.",a:8,unit:"",sol:["Tính vế phải trước: 3<sup>2</sup> + 6 = 9 + 6 = 15. Ta có 2x − 1 = 15.","2x = 15 + 1 = 16.","x = 16 : 2 = <b>8</b>."],mem:"Tìm x thì làm ngược: đang trừ 1 thì cộng 1, đang nhân 2 thì chia 2."},
+ {t:"Tìm x là bội chung trong một khoảng",q:"Tìm số tự nhiên x, biết x chia hết cho 18, x chia hết cho 36, x chia hết cho 45 và 350 &lt; x &lt; 400. Gõ giá trị của x vào ô nhập.",a:360,unit:"",sol:["x là bội chung của 18, 36 và 45.","18 = 2·3<sup>2</sup>; 36 = 2<sup>2</sup>·3<sup>2</sup>; 45 = 3<sup>2</sup>·5 nên BCNN(18, 36, 45) = 2<sup>2</sup>·3<sup>2</sup>·5 = 180.","Các bội chung là: 0, 180, 360, 540, … Số nằm giữa 350 và 400 là <b>360</b>."],mem:"Chia hết cho nhiều số → nghĩ ngay bội chung, rồi chọn bội nằm trong khoảng đề cho."},
+ {t:"Tìm số lớn nhất là ước của hai số (ƯCLN)",q:"Tìm số tự nhiên x lớn nhất khác 0, biết 84 chia hết cho x và 108 chia hết cho x. Gõ giá trị của x vào ô nhập.",a:12,unit:"",sol:["x là ước chung của 84 và 108; x lớn nhất nên x = ƯCLN(84, 108).","84 = 2<sup>2</sup>·3·7; 108 = 2<sup>2</sup>·3<sup>3</sup>.","ƯCLN(84, 108) = 2<sup>2</sup>·3 = <b>12</b>."],mem:"ƯCLN: lấy thừa số nguyên tố chung với số mũ nhỏ nhất — “chung mà nhỏ”."},
+ {t:"Bài toán trồng cây cà phê của bác Bình (BCNN)",q:"Bác Bình trồng cà phê thành các hàng. Nếu trồng mỗi hàng 30 cây, 40 cây hoặc 45 cây thì đều vừa đủ, không thừa cây nào. Biết số cây cà phê của bác Bình trong khoảng từ 500 đến 750 cây. Hỏi bác Bình có bao nhiêu cây cà phê? Gõ đáp số (số cây) vào ô nhập.",a:720,unit:"cây cà phê",sol:["Số cây trồng thành hàng 30, 40 hoặc 45 đều không thừa → số cây là bội chung của 30, 40 và 45.","30 = 2·3·5; 40 = 2<sup>3</sup>·5; 45 = 3<sup>2</sup>·5 nên BCNN(30, 40, 45) = 2<sup>3</sup>·3<sup>2</sup>·5 = 360.","Các bội của 360 là: 360, 720, 1080, … Số nằm trong khoảng từ 500 đến 750 là 720.","Vậy bác Bình có <b>720 cây cà phê</b>."],mem:"Xếp hàng vừa đủ, không thừa → bội chung (BCNN)."},
+ {t:"Bài toán chia phần quà (ƯCLN)",q:"Có 108 bút chì màu và 144 chiếc thước. Người ta muốn chia thành các phần quà như nhau, mỗi phần quà có số bút chì màu bằng nhau và số thước bằng nhau, sao cho số phần quà chia được là nhiều nhất. Hỏi chia được nhiều nhất bao nhiêu phần quà? Gõ đáp số (số phần quà) vào ô nhập.",a:36,unit:"phần quà",sol:["Số phần quà phải là ước chung của 108 và 144; muốn chia được nhiều nhất thì số phần quà bằng ƯCLN(108, 144).","108 = 2<sup>2</sup>·3<sup>3</sup>; 144 = 2<sup>4</sup>·3<sup>2</sup>.","ƯCLN(108, 144) = 2<sup>2</sup>·3<sup>2</sup> = 36.","Vậy chia được nhiều nhất <b>36 phần quà</b> (mỗi phần có 3 bút chì màu và 4 chiếc thước)."],mem:"Chia đều thành nhiều phần nhất → ước chung lớn nhất (ƯCLN)."},
+ {t:"Bài toán xếp hàng học sinh (đề tham khảo câu 20)",q:"Số học sinh của một trường khi xếp thành hàng 18 học sinh, 27 học sinh hoặc 30 học sinh thì đều vừa đủ hàng. Biết số học sinh của trường trong khoảng từ 500 đến 600 học sinh. Hỏi trường đó có bao nhiêu học sinh? Gõ đáp số (số học sinh) vào ô nhập.",a:540,unit:"học sinh",sol:["Số học sinh xếp hàng 18, 27 hoặc 30 đều vừa đủ → số học sinh là bội chung của 18, 27 và 30.","18 = 2·3<sup>2</sup>; 27 = 3<sup>3</sup>; 30 = 2·3·5 nên BCNN(18, 27, 30) = 2·3<sup>3</sup>·5 = 270.","Các bội của 270 là: 270, 540, 810, … Số nằm trong khoảng từ 500 đến 600 là 540.","Vậy trường đó có <b>540 học sinh</b>."],mem:"Xếp hàng vừa đủ → BCNN, rồi chọn bội trong khoảng đề cho."},
+ {t:"Diện tích hình thoi",q:"Một hình thoi có hai đường chéo dài 12 cm và 16 cm. Tính diện tích của hình thoi đó. Gõ đáp số (số đo diện tích theo cm<sup>2</sup>) vào ô nhập.",a:96,unit:"cm<sup>2</sup>",sol:["Diện tích hình thoi bằng tích độ dài hai đường chéo chia cho 2: S = (d<sub>1</sub> · d<sub>2</sub>) : 2.","S = (12 · 16) : 2 = 192 : 2 = 96.","Vậy diện tích hình thoi là <b>96 cm<sup>2</sup></b>."],mem:"Diện tích hình thoi luôn có “chia 2” — quên chia 2 là mất điểm oan nhất."},
+ {t:"Diện tích hình thang cân",q:"Một hình thang cân có hai đáy dài 4 cm và 10 cm, chiều cao bằng 4 cm. Tính diện tích của hình thang cân đó. Gõ đáp số (số đo diện tích theo cm<sup>2</sup>) vào ô nhập.",a:28,unit:"cm<sup>2</sup>",sol:["Diện tích hình thang bằng tổng độ dài hai đáy nhân với chiều cao rồi chia cho 2: S = (a + b) · h : 2.","S = (4 + 10) · 4 : 2 = 14 · 4 : 2 = 28.","Vậy diện tích hình thang cân là <b>28 cm<sup>2</sup></b>."],mem:"“Đáy lớn đáy bé ta mang cộng vào, nhân với chiều cao, chia đôi lấy nửa” — nhớ chia 2."},
+ {t:"Diện tích hình bình hành",q:"Một hình bình hành có một cạnh dài 14 cm và chiều cao ứng với cạnh đó bằng 8 cm. Tính diện tích của hình bình hành đó. Gõ đáp số (số đo diện tích theo cm<sup>2</sup>) vào ô nhập.",a:112,unit:"cm<sup>2</sup>",sol:["Diện tích hình bình hành bằng độ dài một cạnh nhân với chiều cao ứng với cạnh đó: S = a · h.","S = 14 · 8 = 112.","Vậy diện tích hình bình hành là <b>112 cm<sup>2</sup></b>."],mem:"Cạnh nào thì phải nhân với chiều cao ứng với chính cạnh đó, không lấy nhầm cạnh kề."},
+ {t:"Khu vườn hình thang cân của cô Trang",q:"Khu vườn của cô Trang là một hình thang cân có đáy nhỏ 16 m, đáy lớn 40 m và chiều cao 10 m. Trong vườn, cô dành một phần hình chữ nhật có chiều dài 16 m, chiều rộng 10 m để trồng hoa; phần còn lại để trồng cây ăn quả. Tính diện tích phần trồng cây ăn quả. Gõ đáp số (số đo diện tích theo m<sup>2</sup>) vào ô nhập.",a:120,unit:"m<sup>2</sup>",sol:["Diện tích khu vườn hình thang cân: S = (16 + 40) · 10 : 2 = 280 m<sup>2</sup>.","Diện tích phần trồng hoa hình chữ nhật: S = 16 · 10 = 160 m<sup>2</sup>.","Diện tích phần trồng cây ăn quả: 280 − 160 = 120 m<sup>2</sup>.","Vậy phần trồng cây ăn quả có diện tích <b>120 m<sup>2</sup></b>."],mem:"Bài vườn hai phần: tính cả vườn, tính phần đã biết, phần còn lại là hiệu của hai diện tích."},
+ {t:"Tiền đầu tư trồng cây ăn quả trong vườn cô Trang",q:"Phần trồng cây ăn quả trong khu vườn của cô Trang có diện tích 120 m<sup>2</sup>. Biết tiền đầu tư trồng cây ăn quả là 150 000 đồng cho mỗi mét vuông. Hỏi cô Trang cần đầu tư bao nhiêu tiền để trồng cây ăn quả? Gõ đáp số (số tiền theo đồng, chỉ gõ số) vào ô nhập.",a:18000000,unit:"đồng",sol:["Số tiền đầu tư bằng diện tích nhân với tiền đầu tư cho mỗi mét vuông.","120 × 150 000 = 18 000 000.","Vậy cô Trang cần đầu tư <b>18 000 000 đồng</b>."],mem:"Tiền theo mét vuông thì lấy diện tích nhân đơn giá; đếm kĩ số chữ số 0."}
+];
+
 /* ============ TRẠNG THÁI TOÁN — lưu riêng trên máy này ============ */
 var mKnown={}, mMcqAns={}, mMcqOrder=[], mDsPick={}, mDsDone={}, mShortDone={}, mEssayKnown={}, mErrMap={};
 var M_SAVE_KEY="onthi_toan6_cki_v1";
@@ -3868,6 +3887,34 @@ function mLoad(){ try{ var raw=localStorage.getItem(M_SAVE_KEY); if(!raw)return;
 mLoad();
 var mFlashOrder=shuffle(MFLASH.map(function(_,i){return i})), mFlashPos=0, mFlipped=false;
 var mExamTimer=null, mExamQs=[], mExamAns={}, mExamLeft=0, mExamDone=false;
+var mExamSolveQs=[], mExamSolveAns={}, mExamSolvePrevKey="";
+/* Đọc số con gõ: chấp nhận số âm, dấu phẩy thập phân, khoảng trắng/dấu chấm ngăn nghìn,
+   và đơn vị gõ kèm phía sau (chấm theo số). Trả về NaN nếu không có số hợp lệ. */
+function mParseNum(raw){
+  if(raw==null)return NaN;
+  var s=String(raw).trim().replace(/−/g,"-").replace(/\s+/g,"");
+  if(!s)return NaN;
+  if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s=s.replace(/\./g,"");
+  s=s.replace(",",".");
+  var m=s.match(/^-?\d+(\.\d+)?/);
+  if(!m)return NaN;
+  return parseFloat(m[0]);
+}
+function mFmtNum(v){
+  var s=String(v);
+  if(/^-?\d+$/.test(s)) s=s.replace(/\B(?=(\d{3})+(?!\d))/g," ");
+  return s.replace(".",",").replace(/^-/,"−");
+}
+function mFmtPoint(p){
+  var s=(Math.round(p*100)/100).toFixed(2).replace(/0+$/,"").replace(/\.$/,"");
+  if(s.indexOf(".")<0)s+=".0";
+  return s.replace(".",",");
+}
+function mEsc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function mSolveCorrect(si,raw){
+  var v=mParseNum(raw);
+  return !isNaN(v)&&Math.abs(v-MEXAMSOLVE[si].a)<=0.001;
+}
 function mAddErr(key,label,correct){ mErrMap[key]={label:label,correct:correct,fixed:false}; mRenderErrs(); mUpdateProgress(); }
 function mRemoveErr(key){ if(mErrMap[key]) mErrMap[key].fixed=true; mRenderErrs(); mUpdateProgress(); }
 function mMarkFixed(key){ if(mErrMap[key]) mErrMap[key].fixed=true; mSave(); mRenderErrs(); mUpdateProgress(); }
@@ -4010,17 +4057,34 @@ $("mEssayList").addEventListener("click",function(e){
   if(mEssayKnown[ei]){b.style.background="var(--ok)";b.style.color="#fff";b.style.borderColor="var(--ok)"}else{b.style.background="";b.style.color="";b.style.borderColor=""}
   mUpdateProgress();
 });
-/* ============ TOÁN: THI THỬ ============ */
+/* ============ TOÁN: THI THỬ (Phần 1 trắc nghiệm 20 câu = 7 điểm,
+   Phần 2 toán giải 3 bài = 3 điểm, chung đồng hồ 35 phút) ============ */
 function mStartExam(){
   mExamQs=shuffle(MMCQ.map(function(_,i){return i})).slice(0,20);
-  mExamAns={}; mExamDone=false; mExamLeft=20*60;
+  /* Bốc 3 bài giải ngẫu nhiên; tránh trùng nguyên bộ 3 bài của lần thi ngay trước */
+  var tries=0;
+  do{
+    mExamSolveQs=shuffle(MEXAMSOLVE.map(function(_,i){return i})).slice(0,3);
+    tries++;
+  }while(tries<20 && mExamSolveQs.slice().sort(function(a,b){return a-b}).join(",")===mExamSolvePrevKey);
+  mExamSolvePrevKey=mExamSolveQs.slice().sort(function(a,b){return a-b}).join(",");
+  mExamAns={}; mExamSolveAns={}; mExamDone=false; mExamLeft=35*60;
   $("mExamIntro").style.display="none"; $("mExamResult").innerHTML=""; $("mExamBody").style.display="block";
-  var h="";
+  var h='<h3 style="margin:4px 0 10px">Phần 1 — Trắc nghiệm (20 câu · 7 điểm, mỗi câu 0,35 điểm)</h3>';
   mExamQs.forEach(function(qi,pos){
     var Q=MMCQ[qi];
     h+='<div class="card"><span class="tag math">➗ '+Q.b+'</span><p class="qtext">Câu '+(pos+1)+'. '+Q.q+'</p><div class="opts">';
     Q.o.forEach(function(op,oi){ h+='<button class="opt" data-meq="'+qi+'" data-meo="'+oi+'">'+String.fromCharCode(65+oi)+'. '+op+'</button>'; });
     h+="</div></div>";
+  });
+  h+='<h3 style="margin:18px 0 6px">Phần 2 — Toán giải (3 bài · 3 điểm, mỗi bài 1 điểm)</h3>'
+    +'<p class="sub" style="margin-top:0">Con làm từng bài ra giấy nháp, trình bày đầy đủ các bước như bài thi thật, rồi gõ <b>đáp số cuối</b> vào ô nhập của bài đó. Số âm gõ dấu trừ phía trước, số thập phân dùng dấu phẩy; đơn vị đã ghi rõ trong đề và cạnh ô nhập, con gõ kèm đơn vị cũng được — máy chấm theo số. Đúng đáp số cuối mới được điểm của bài.</p>';
+  mExamSolveQs.forEach(function(si,pos){
+    var S=MEXAMSOLVE[si];
+    h+='<div class="card"><span class="tag math">➗ TOÁN GIẢI · BÀI '+(pos+1)+'</span><p class="qtext">Bài '+(pos+1)+'. '+S.q+'</p>'
+      +'<div class="numrow"><input type="text" inputmode="text" id="mex-solve-'+pos+'" data-mesolve="'+si+'" placeholder="Gõ đáp số cuối…" autocomplete="off" aria-label="Đáp số cuối bài toán giải '+(pos+1)+'">'
+      +(S.unit?'<span style="font-weight:700">'+S.unit+'</span>':"")
+      +'</div></div>';
   });
   $("mExamList").innerHTML=h;
   $("mExamTimer").textContent=fmtT(mExamLeft); $("mExamTimer").classList.remove("low");
@@ -4036,16 +4100,49 @@ $("mExamList").addEventListener("click",function(e){
   var sibs=b.parentElement.querySelectorAll(".opt"); sibs.forEach(function(x){x.style.borderColor="";x.style.background=""});
   b.style.borderColor="var(--math)"; b.style.background="var(--math-bg)";
 });
+$("mExamList").addEventListener("input",function(e){
+  if(mExamDone)return;
+  var inp=e.target.closest("[data-mesolve]"); if(!inp)return;
+  mExamSolveAns[inp.getAttribute("data-mesolve")]=inp.value;
+});
 function mSubmitExam(auto){
-  if(mExamDone)return; mExamDone=true; clearInterval(mExamTimer);
+  if(mExamDone)return;
+  /* Đọc đáp số toán giải đang gõ dở trước khi ẩn bài thi (kể cả khi hết giờ tự nộp) */
+  mExamSolveQs.forEach(function(si,pos){
+    var inp=$("mex-solve-"+pos);
+    if(inp)mExamSolveAns[si]=inp.value;
+  });
+  mExamDone=true; clearInterval(mExamTimer);
   var score=0, wrong=[];
   mExamQs.forEach(function(qi){ var Q=MMCQ[qi]; if(mExamAns[qi]===Q.c){score++; mRemoveErr("mmcq"+qi);} else { wrong.push(qi); mAddErr("mmcq"+qi, Q.q, Q.o[Q.c]); } });
-  var total=mExamQs.length||20;
-  var point=(score/total*10).toFixed(1).replace(".",",");
-  var ratio=total?score/total:0;
-  var h='<div class="card"><p style="text-align:center;margin:0 0 4px;font-weight:900;font-size:19px">➗ Kết quả đề thi thử TOÁN</p><div class="scoreBig">'+score+'/'+total+' câu · '+point+' điểm</div><p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+(ratio>=0.9?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":ratio>=0.7?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":ratio>=0.5?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai Toán và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
-  if(wrong.length){ h+="<h3>Các câu cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=MMCQ[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
-  else h+="<p style='text-align:center'>Không sai câu nào. Hoàn hảo! 🏆</p>";
+  var solveScore=0;
+  mExamSolveQs.forEach(function(si){
+    var S=MEXAMSOLVE[si];
+    if(mSolveCorrect(si,mExamSolveAns[si])){ solveScore++; mRemoveErr("msolve"+si); }
+    else mAddErr("msolve"+si, "Bài toán giải: "+S.q, mFmtNum(S.a)+(S.unit?" "+S.unit:""));
+  });
+  var pointNum=score*0.35+solveScore;
+  var point=mFmtPoint(pointNum);
+  var ratio=pointNum/10;
+  var h='<div class="card"><p style="text-align:center;margin:0 0 4px;font-weight:900;font-size:19px">➗ Kết quả đề thi thử TOÁN</p>'
+    +'<div class="scoreBig">'+point+'/10 điểm</div>'
+    +'<p style="text-align:center;margin:6px 0;font-weight:800;font-size:16.5px">Trắc nghiệm đúng '+score+'/20 · Toán giải đúng '+solveScore+'/3 · Điểm '+point+'/10</p>'
+    +'<p style="text-align:center;margin:6px 0">'+(auto?"⏰ Hết giờ — máy đã tự nộp bài. ":"")+(ratio>=0.9?"Xuất sắc! Sẵn sàng đi thi rồi 🎉":ratio>=0.7?"Khá tốt! Ôn lại các câu sai bên dưới là chắc điểm cao.":ratio>=0.5?"Đạt rồi, nhưng cần ôn lại Sổ lỗi sai Toán và thẻ nhớ thêm nhé.":"Đừng nản! Quay lại Chặng 1 học bài + thẻ nhớ, rồi thi thử lại.")+'</p>';
+  if(wrong.length){ h+="<h3>Phần 1 — Các câu trắc nghiệm cần ôn lại:</h3>"; wrong.forEach(function(qi){ var Q=MMCQ[qi]; h+='<p style="font-size:15px">• <b>'+Q.q+'</b><br>Đáp án đúng: <b style="color:var(--ok)">'+Q.o[Q.c]+'</b> — '+Q.e+'</p>'; }); }
+  else h+="<p style='text-align:center'>Phần 1 trắc nghiệm không sai câu nào. Hoàn hảo! 🏆</p>";
+  h+="<h3>Phần 2 — Xem lại 3 bài toán giải:</h3>";
+  mExamSolveQs.forEach(function(si,pos){
+    var S=MEXAMSOLVE[si];
+    var raw=(mExamSolveAns[si]==null?"":String(mExamSolveAns[si]).trim());
+    var ok=mSolveCorrect(si,raw);
+    h+='<div style="border-top:1px solid var(--line);padding:10px 0 4px">'
+      +'<p style="font-size:15.5px;margin:0 0 6px"><b>Bài '+(pos+1)+'.</b> '+S.q+'</p>'
+      +'<p style="font-size:15px;margin:0 0 6px">'+(ok?'<span style="color:var(--ok);font-weight:800">✅ Đúng (+1 điểm).</span>':(raw?'<span style="color:var(--bad);font-weight:800">✗ Chưa đúng (0 điểm).</span>':'<span style="color:var(--bad);font-weight:800">✗ Con chưa gõ đáp số (0 điểm).</span>'))
+      +' Đáp số con gõ: <b>'+(raw?mEsc(raw):"(bỏ trống)")+'</b> · Đáp án đúng: <b style="color:var(--ok)">'+mFmtNum(S.a)+(S.unit?" "+S.unit:"")+'</b></p>'
+      +'<p style="font-size:15px;margin:0 0 4px;font-weight:800">Lời giải mẫu từng bước:</p><ul style="margin:0 0 6px;padding-left:22px">';
+    S.sol.forEach(function(step){ h+='<li style="font-size:15px;margin:2px 0">'+step+'</li>'; });
+    h+='</ul>'+(S.mem?'<p style="font-size:15px;margin:0 0 6px">💡 Mẹo nhớ: '+S.mem+'</p>':"")+'</div>';
+  });
   h+='<div class="btnrow"><button class="btn" style="background:var(--math)" onclick="mStartExam()">Thi thử lại</button><button class="btn sec2" onclick="goM(\'merrors\')">Xem sổ lỗi sai Toán</button></div></div>';
   $("mExamResult").innerHTML=h; $("mExamBody").style.display="none"; $("mExamIntro").style.display="block";
   $("mExamIntro").innerHTML='<button class="btn" style="width:100%;background:var(--math)" onclick="mStartExam()">▶ Thi thử lần nữa</button>';
@@ -4182,6 +4279,7 @@ function memForMErr(k){
   if((m=k.match(/^mmcq(\d+)$/))) return MEM_MMCQ[+m[1]]||"";
   if((m=k.match(/^mds(\d+)_/))) return MEM_MDS[+m[1]]||"";
   if((m=k.match(/^msh(\d+)$/))) return MEM_MSHORT[+m[1]]||"";
+  if((m=k.match(/^msolve(\d+)$/))) return (MEXAMSOLVE[+m[1]]||{}).mem||"";
   return "";
 }
 /* Mẹo nhớ hiện sẵn trong phần giải thích Đúng–Sai / Trả lời ngắn / Tự luận Toán */
@@ -4256,6 +4354,19 @@ function buildMShortRetry(area,si,onSuccess){
       if(onSuccess)onSuccess();
     }else{
       pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Xem lại cách tính cô ghi ở trên rồi nhập lại nhé!";
+    }
+  });
+}
+function buildMSolveRetry(area,si,onSuccess){
+  var S=MEXAMSOLVE[si];
+  area.innerHTML='<p style="font-weight:800;margin:4px 0 8px">Con tính lại từng bước rồi gõ đáp số cuối đúng vào đây nhé:</p><div class="numrow"><input type="text" inputmode="text" placeholder="Gõ đáp số cuối…" autocomplete="off" aria-label="Tính lại bài toán giải">'+(S.unit?'<span style="font-weight:700">'+S.unit+'</span>':"")+'<button class="btn" type="button" style="background:var(--math)">Kiểm tra</button></div><div class="praise" style="display:none"></div>';
+  var inp=area.querySelector("input"), btn=area.querySelector("button"), pr=area.querySelector(".praise");
+  btn.addEventListener("click",function(){
+    if(mSolveCorrect(si,inp.value)){
+      pr.style.display="block"; pr.style.color=""; pr.textContent=praise();
+      if(onSuccess)onSuccess();
+    }else{
+      pr.style.display="block"; pr.style.color="var(--bad)"; pr.textContent="Chưa đúng rồi con. Xem lại lời giải mẫu từng bước ở trên rồi tính lại nhé!";
     }
   });
 }
@@ -4400,6 +4511,29 @@ mSubmitExam=function(auto){
     });
     card.appendChild(box);
   });
+  mExamSolveQs.forEach(function(si,pos){
+    if(mSolveCorrect(si,mExamSolveAns[si]))return;
+    var S=MEXAMSOLVE[si];
+    var raw=(mExamSolveAns[si]==null?"":String(mExamSolveAns[si]).trim());
+    var box=document.createElement("div"); box.className="teach";
+    box.innerHTML='<h4>👩‍🏫 Cô dạy lại bài toán giải '+(pos+1)+' nhé</h4>'
+      +'<p><b>Con sai ở chỗ này:</b> '+(raw?('Con đã gõ đáp số <b>'+mEsc(raw)+'</b> — chưa đúng rồi con.'):'Con chưa gõ đáp số cho bài này.')+' Đáp án đúng là <b>'+mFmtNum(S.a)+(S.unit?" "+S.unit:"")+'</b>.</p>'
+      +'<p><b>Cô giảng lại từng bước:</b></p><ul style="margin:0 0 6px;padding-left:22px">'
+      +S.sol.map(function(step){return '<li style="margin:2px 0">'+step+'</li>';}).join("")
+      +'</ul>'
+      +memlineHTML(S.mem)
+      +'<div class="retryArea"></div>'
+      +'<div class="btnrow"><button class="btn warn" type="button">🔁 Con tính lại</button></div>';
+    var btn=box.querySelector("button");
+    btn.addEventListener("click",function(){
+      btn.parentElement.style.display="none";
+      buildMSolveRetry(box.querySelector(".retryArea"),si,function(){
+        mMarkFixed("msolve"+si);
+        var n=document.createElement("p"); n.className="praise"; n.textContent="✅ Bài này đã được sửa trong Sổ lỗi sai rồi đấy con!"; box.appendChild(n);
+      });
+    });
+    card.appendChild(box);
+  });
 };
 /* Sổ lỗi sai Toán: mẹo nhớ + trạng thái + Học lại câu này */
 function mAfterErrFixed(){
@@ -4417,7 +4551,7 @@ function mAugmentErrList(){
   }else{
     banner.innerHTML='<p style="margin:0"><b>⏳ Còn '+unfixed.length+' câu chưa sửa.</b> Bấm “Học lại câu này” để nghe cô dạy lại và trả lời lại cho nhớ nhé con.</p>';
   }
-  var kindNames={mmcq:"Trắc nghiệm",mds:"Đúng – Sai",msh:"Trả lời ngắn"};
+  var kindNames={mmcq:"Trắc nghiệm",mds:"Đúng – Sai",msh:"Trả lời ngắn",msolve:"Toán giải"};
   var kinds={};
   keys.forEach(function(k){ var km=k.match(/^[a-z]+/)[0]; kinds[km]=kinds[km]||{all:true,any:false}; kinds[km].any=true; if(!mErrMap[k].fixed)kinds[km].all=false; });
   Object.keys(kinds).forEach(function(km){ if(kinds[km].any&&kinds[km].all){ var p=document.createElement("p"); p.className="praise"; p.textContent="✅ Dạng "+(kindNames[km]||km)+": con đã sửa hết các câu sai — giỏi lắm!"; banner.appendChild(p); } });
@@ -4442,6 +4576,8 @@ function mAugmentErrList(){
         buildMDsItemRetry(area,+mm[1],+mm[2],function(){ mMarkFixed(k); mAfterErrFixed(); });
       }else if((mm=k.match(/^msh(\d+)$/))){
         buildMShortRetry(area,+mm[1],function(){ mMarkFixed(k); mAfterErrFixed(); });
+      }else if((mm=k.match(/^msolve(\d+)$/))){
+        buildMSolveRetry(area,+mm[1],function(){ mMarkFixed(k); mAfterErrFixed(); });
       }
     });
   });
@@ -5547,7 +5683,8 @@ function tkRenderHomeLines(){
     Object.keys(tkStore).forEach(function(k){ var r=tkStore[k]; if(r&&r.subj===subj&&(!best||r.ts>best.ts))best=r; });
     if(!best){ el.style.display="none"; el.innerHTML=""; return; }
     var txt;
-    if(best.point!=null) txt="📋 Tổng kết gần nhất: <b>"+best.label+"</b> — <b>"+best.point+" điểm</b> (đúng "+best.correct+"/"+best.total+" câu) · "+tkFmtDT(best.ts);
+    if(best.point!=null&&best.line1) txt="📋 Tổng kết gần nhất: <b>"+best.label+"</b> — <b>"+best.point+" điểm</b> ("+best.line1+") · "+tkFmtDT(best.ts);
+    else if(best.point!=null) txt="📋 Tổng kết gần nhất: <b>"+best.label+"</b> — <b>"+best.point+" điểm</b> (đúng "+best.correct+"/"+best.total+" câu) · "+tkFmtDT(best.ts);
     else if(best.kind==="flash") txt="📋 Tổng kết gần nhất: <b>"+best.label+"</b> — thuộc <b>"+best.correct+"/"+best.total+"</b> thẻ ("+best.pct+"%) · "+tkFmtDT(best.ts);
     else if(best.kind==="known") txt="📋 Tổng kết gần nhất: <b>"+best.label+"</b> — đã thuộc <b>"+best.correct+"/"+best.total+"</b> ("+best.pct+"%) · "+tkFmtDT(best.ts);
     else txt="📋 Tổng kết gần nhất: <b>"+best.label+"</b> — đúng <b>"+best.correct+"/"+best.total+"</b> câu ("+best.pct+"%) · "+tkFmtDT(best.ts);
@@ -5592,13 +5729,14 @@ function tkShowModel(m){
   document.getElementById("tkOverlay").style.display="flex";
 }
 function tkModelFromStats(sec, st, o){
-  var pct=st.total? Math.round(st.correct/st.total*100):0;
+  var pct=(st.pct!=null? st.pct : (st.total? Math.round(st.correct/st.total*100):0));
   var line1, missing=null;
   if(st.kind==="flash") line1="Thuộc "+st.correct+"/"+st.total+" thẻ · Chưa thuộc "+st.wrong.length+" · Chưa xem "+(st.total-st.done);
   else if(st.kind==="known"){ line1="Đã "+(sec.sec==="speak"?"luyện":"thuộc")+" "+st.done+"/"+st.total+" "+st.unit+" · Chưa thuộc "+(st.total-st.done)+" "+st.unit; missing=st.missing; }
   else line1="Đúng "+st.correct+"/"+st.total+" câu · Sai "+(st.wrongPick!=null?st.wrongPick:st.wrong.length)+" · Chưa làm "+(st.total-st.done);
+  if(st.line1)line1=st.line1;
   return { subj:sec.subj, subjLabel:TK_SUBJ[sec.subj], label:sec.label, complete:!!o.complete, ts:o.ts||Date.now(), whenText:o.whenText||null, dur:(o.dur!=null?o.dur:null),
-    big:pct+"%", pct:pct, line1:line1, wrong:st.wrong, missing:missing, kind:st.kind, hasErr:(st.kind==="graded") };
+    big:(st.big||pct+"%"), pct:pct, line1:line1, wrong:st.wrong, missing:missing, kind:st.kind, hasErr:(st.kind==="graded") };
 }
 function tkModelFromRec(sec, rec){
   var line1;
@@ -5606,6 +5744,7 @@ function tkModelFromRec(sec, rec){
   else if(rec.kind==="known") line1="Đã thuộc "+rec.correct+"/"+rec.total+" · Chưa thuộc "+(rec.total-rec.correct);
   else if(rec.point!=null) line1="Đúng "+rec.correct+"/"+rec.total+" câu · Sai "+(rec.wrongPick!=null?rec.wrongPick:(rec.wrong?rec.wrong.length:0))+" · Chưa làm "+(rec.total-(rec.done||0));
   else line1="Đúng "+rec.correct+"/"+rec.total+" câu · Sai "+(rec.wrong?rec.wrong.length:0)+" · Chưa làm "+(rec.total-(rec.done||0));
+  if(rec.line1)line1=rec.line1;
   return { subj:rec.subj, subjLabel:TK_SUBJ[rec.subj], label:rec.label, complete:true, ts:rec.ts, dur:(rec.dur!=null?rec.dur:null),
     big:(rec.point!=null? rec.point+" điểm" : rec.pct+"%"), pct:rec.pct, line1:line1, wrong:rec.wrong||[], missing:rec.missing||null, kind:rec.kind, hasErr:(rec.kind==="graded"||rec.point!=null) };
 }
@@ -5670,7 +5809,7 @@ function tkRefreshBanners(){
     var best=null;
     cfg.recKeys.forEach(function(k){ var r=tkStore[k]; if(r&&(!best||r.ts>best.ts))best=r; });
     if(best&&!taking){
-      cfg._bannerText.textContent="✅ "+best.label+" gần nhất: "+best.point+" điểm (đúng "+best.correct+"/"+best.total+" câu)";
+      cfg._bannerText.textContent="✅ "+best.label+" gần nhất: "+best.point+" điểm ("+(best.line1||("đúng "+best.correct+"/"+best.total+" câu"))+")";
       cfg._banner.style.display="flex";
     } else cfg._banner.style.display="none";
   });
@@ -5749,7 +5888,8 @@ var TK_EXAMS=[
  { subj:"e", view:"v-eexam", wrapName:"eSubmitExam", limit:1200, label:function(){ return "Thi thử"; }, secKey:function(){ return "exam"; }, recKeys:["e|exam"],
    qs:function(){ return eExamQs; }, ans:function(){ return eExamAns; }, data:function(){ return EALL; },
    left:function(){ return eExamLeft; }, doneFlag:function(){ return eExamDone; } },
- { subj:"m", view:"v-mexam", wrapName:"mSubmitExam", limit:1200, label:function(){ return "Thi thử"; }, secKey:function(){ return "exam"; }, recKeys:["m|exam"],
+ { subj:"m", view:"v-mexam", wrapName:"mSubmitExam", limit:2100, label:function(){ return "Thi thử"; }, secKey:function(){ return "exam"; }, recKeys:["m|exam"],
+   statsFn:function(){ return tkMathExamStats(); },
    qs:function(){ return mExamQs; }, ans:function(){ return mExamAns; }, data:function(){ return MMCQ; },
    left:function(){ return mExamLeft; }, doneFlag:function(){ return mExamDone; } },
  { subj:"k", view:"v-kexam", wrapName:"kSubmitExam", limit:1200, label:function(){ return "Thi thử"; }, secKey:function(){ return "exam"; }, recKeys:["k|exam"],
@@ -5759,7 +5899,36 @@ var TK_EXAMS=[
    qs:function(){ return window.nExamQs; }, ans:function(){ return window.nExamAns; }, data:function(){ return NMCQ; },
    left:function(){ return window.nExamLeft; }, doneFlag:function(){ return window.nExamDone; } }
 ];
+function tkMathExamStats(){
+  var doneMcq=0, correctMcq=0, wrong=[], wrongPick=0;
+  mExamQs.forEach(function(qi,pos){
+    var Q=MMCQ[qi]; if(!Q)return;
+    if(tkHas(mExamAns,qi)){ doneMcq++; if(mExamAns[qi]===Q.c)correctMcq++; else { wrongPick++; wrong.push({n:"Phần 1 · Câu "+(pos+1), c:tkText(Q.o[Q.c])}); } }
+    else wrong.push({n:"Phần 1 · Câu "+(pos+1)+" (chưa làm)", c:tkText(Q.o[Q.c])});
+  });
+  var doneSolve=0, correctSolve=0;
+  mExamSolveQs.forEach(function(si,pos){
+    var S=MEXAMSOLVE[si]; if(!S)return;
+    var raw=(mExamSolveAns[si]==null?"":String(mExamSolveAns[si]).trim());
+    if(raw){ doneSolve++; if(mSolveCorrect(si,raw))correctSolve++; else { wrongPick++; wrong.push({n:"Phần 2 · Bài toán giải "+(pos+1), c:tkText(mFmtNum(S.a)+(S.unit?" "+S.unit:""))}); } }
+    else wrong.push({n:"Phần 2 · Bài toán giải "+(pos+1)+" (bỏ trống)", c:tkText(mFmtNum(S.a)+(S.unit?" "+S.unit:""))});
+  });
+  var done=doneMcq+doneSolve, total=mExamQs.length+mExamSolveQs.length;
+  if(!mExamDone){
+    /* Đang thi: chỉ báo tiến độ, không lộ đúng/sai hay đáp án phần toán giải */
+    var pctD=total? Math.round(done/total*100):0;
+    return {kind:"graded", total:total, done:done, correct:correctMcq+correctSolve, wrong:[], wrongPick:0,
+      pct:pctD, big:pctD+"%",
+      line1:"Đang thi — Trắc nghiệm đã làm "+doneMcq+"/"+mExamQs.length+" · Toán giải đã điền "+doneSolve+"/"+mExamSolveQs.length+" (nộp bài xong mới chấm điểm)"};
+  }
+  var pointNum=correctMcq*0.35+correctSolve;
+  var point=mFmtPoint(pointNum);
+  return {kind:"graded", total:total, done:done, correct:correctMcq+correctSolve, wrong:wrong, wrongPick:wrongPick,
+    pct:Math.round(pointNum/10*100), point:point,
+    line1:"Trắc nghiệm đúng "+correctMcq+"/"+mExamQs.length+" · Toán giải đúng "+correctSolve+"/"+mExamSolveQs.length+" · Điểm "+point+"/10"};
+}
 function tkExamStats(cfg){
+  if(cfg.statsFn)return cfg.statsFn();
   var qs=cfg.qs(), ans=cfg.ans(), data=cfg.data(), total=qs.length, done=0, correct=0, wrong=[], wrongPick=0;
   qs.forEach(function(qi,pos){
     var Q=data[qi]; if(!Q)return;
@@ -5770,10 +5939,10 @@ function tkExamStats(cfg){
 }
 function tkExamFinish(cfg){
   var st=tkExamStats(cfg); if(!st.total)return;
-  var point=(st.correct/st.total*10).toFixed(1).replace(".",",");
+  var point=(st.point!=null? st.point : (st.correct/st.total*10).toFixed(1).replace(".",","));
   var dur=Math.max(0, cfg.limit-Math.max(cfg.left(),0));
   var rec={ subj:cfg.subj, sec:cfg.secKey(), label:cfg.label(), kind:"graded", correct:st.correct, total:st.total, done:st.done, wrongPick:st.wrongPick,
-    pct:Math.round(st.correct/st.total*100), point:point, dur:dur, ts:Date.now(), wrong:st.wrong, missing:[] };
+    pct:(st.pct!=null? st.pct : Math.round(st.correct/st.total*100)), point:point, line1:(st.line1||null), dur:dur, ts:Date.now(), wrong:st.wrong, missing:[] };
   tkStore[cfg.subj+"|"+cfg.secKey()]=rec; tkSaveStore(); tkRenderHomeLines(); tkRefreshBanners();
   /* Chờ màn hình kết quả cuộn tới nơi rồi mới hiện popup, đóng popup là thấy kết quả */
   setTimeout(function(){ tkQueueModel(tkModelFromRec({subj:cfg.subj}, rec)); },550);
